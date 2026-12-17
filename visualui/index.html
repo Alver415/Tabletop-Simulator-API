@@ -1,0 +1,1741 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      <link rel="icon" href="../img/Icon-Dice.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.0.7">
+    
+    
+      
+        <title>VisualUI - Tabletop Simulator API (unofficial 2.0)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.c772ddf0.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.7fa14f5b.min.css">
+        
+          
+          
+          <meta name="theme-color" content="#4051b5">
+        
+      
+    
+    
+    
+      
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
+      
+    
+    
+    
+      <link rel="stylesheet" href="../css/theme.css">
+    
+      <link rel="stylesheet" href="../css/table.css">
+    
+      <link rel="stylesheet" href="../css/type_icons.css">
+    
+      <link rel="stylesheet" href="../css/i_icons.css">
+    
+      <link rel="stylesheet" href="../css/player_color_table.css">
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="indigo" data-md-color-accent="indigo">
+      
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#visualui" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Tabletop Simulator API (unofficial 2.0)" class="md-header__button md-logo" aria-label="Tabletop Simulator API (unofficial 2.0)" data-md-component="logo">
+      
+  <img src="../img/TSIcon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tabletop Simulator API (unofficial 2.0)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VisualUI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        
+<a href="https://github.com/Alver415/Tabletop-Simulator-API" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Source
+  </div>
+</a>
+      </div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <!--
+  Copyright (c) 2016-2021 Martin Donath <martin.donath@squidfunk.com>
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine class according to configuration -->
+
+
+
+
+<!-- Main navigation -->
+<nav
+  class="md-nav md-nav--primary"
+  aria-label="Navigation"
+  data-md-level="0"
+>
+
+  <!-- Site title -->
+  <label class="md-nav__title" for="__drawer">
+    <a
+      href=".."
+      title="Tabletop Simulator API (unofficial 2.0)"
+      class="md-nav__button md-logo"
+      aria-label="Tabletop Simulator API (unofficial 2.0)"
+      data-md-component="logo"
+    >
+      
+  <img src="../img/TSIcon.png" alt="logo">
+
+    </a>
+    Tabletop Simulator API (unofficial 2.0)
+  </label>
+
+  <!-- Repository information -->
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/Alver415/Tabletop-Simulator-API" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Source
+  </div>
+</a>
+    </div>
+  
+
+  <!-- Render item list -->
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1" type="checkbox" id="__nav_1" >
+      
+      <label class="md-nav__link" for="__nav_1">
+        Getting Started
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Getting Started" data-md-level="1">
+        <label class="md-nav__title" for="__nav_1">
+          <span class="md-nav__icon md-icon"></span>
+          Getting Started
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atom/" class="md-nav__link">
+        Atom
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lua-in-tabletop-simulator/" class="md-nav__link">
+        Lua in Tabletop Simulator
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../systemconsole/" class="md-nav__link">
+        System Console
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr/" class="md-nav__link">
+        Virtual Reality
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../externaleditorapi/" class="md-nav__link">
+        External Editor API
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.tabletopsimulator.com/news/patch-notes" class="md-nav__link">
+        Patch Notes
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" checked>
+      
+      <label class="md-nav__link" for="__nav_2">
+        Scripting API
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Scripting API" data-md-level="1">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Scripting API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types/" class="md-nav__link">
+        Types
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        Events
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../base/" class="md-nav__link">
+        Base
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../object/" class="md-nav__link">
+        Object
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_6" type="checkbox" id="__nav_2_6" >
+      
+      <label class="md-nav__link" for="__nav_2_6">
+        Object Behaviors
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Object Behaviors" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_6">
+          <span class="md-nav__icon md-icon"></span>
+          Object Behaviors
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/assetbundle/" class="md-nav__link">
+        AssetBundle
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/book/" class="md-nav__link">
+        Book
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/browser/" class="md-nav__link">
+        Browser
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/clock/" class="md-nav__link">
+        Clock
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/container/" class="md-nav__link">
+        Container
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/counter/" class="md-nav__link">
+        Counter
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/layoutzone/" class="md-nav__link">
+        LayoutZone
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/rpgfigurine/" class="md-nav__link">
+        RPGFigurine
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/texttool/" class="md-nav__link">
+        TextTool
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/effects/" class="md-nav__link">
+        Effects
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_7" type="checkbox" id="__nav_2_7" >
+      
+      <label class="md-nav__link" for="__nav_2_7">
+        Object Components
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Object Components" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_7">
+          <span class="md-nav__icon md-icon"></span>
+          Object Components
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/introduction/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/gameobject/" class="md-nav__link">
+        GameObject
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/component/" class="md-nav__link">
+        Component
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/material/" class="md-nav__link">
+        Material
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/examples/" class="md-nav__link">
+        Examples
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backgrounds/" class="md-nav__link">
+        Backgrounds
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../color/" class="md-nav__link">
+        Color
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/" class="md-nav__link">
+        Debug
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grid/" class="md-nav__link">
+        Grid
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hands/" class="md-nav__link">
+        Hands
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../info/" class="md-nav__link">
+        Info
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../json/" class="md-nav__link">
+        JSON
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lighting/" class="md-nav__link">
+        Lighting
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../musicplayer/" class="md-nav__link">
+        Music Player
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/" class="md-nav__link">
+        Notes
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        Physics
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_19" type="checkbox" id="__nav_2_19" >
+      
+      <label class="md-nav__link" for="__nav_2_19">
+        Player
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Player" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_19">
+          <span class="md-nav__icon md-icon"></span>
+          Player
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../player/colors/" class="md-nav__link">
+        Colors
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../player/instance/" class="md-nav__link">
+        Instance
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../player/manager/" class="md-nav__link">
+        Manager
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_20" type="checkbox" id="__nav_2_20" >
+      
+      <label class="md-nav__link" for="__nav_2_20">
+        Spawnable Objects
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Spawnable Objects" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_20">
+          <span class="md-nav__icon md-icon"></span>
+          Spawnable Objects
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../built-in-object/" class="md-nav__link">
+        Built-in
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-game-objects/" class="md-nav__link">
+        Custom
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        Tables
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../time/" class="md-nav__link">
+        Time
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timer/" class="md-nav__link">
+        Timer
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../turns/" class="md-nav__link">
+        Turns
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/" class="md-nav__link">
+        UI
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          VisualUI
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        VisualUI
+      </a>
+      
+        
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#screen-placement" class="md-nav__link">
+    Screen placement
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-an-object-panel-from-legacy-xml" class="md-nav__link">
+    Moving an object panel from Legacy XML
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#document-data-and-edits" class="md-nav__link">
+    Document data and edits
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vector/" class="md-nav__link">
+        Vector
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wait/" class="md-nav__link">
+        Wait
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_29" type="checkbox" id="__nav_2_29" >
+      
+      <label class="md-nav__link" for="__nav_2_29">
+        Web Request
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Web Request" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_29">
+          <span class="md-nav__icon md-icon"></span>
+          Web Request
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webrequest/instance/" class="md-nav__link">
+        Instance
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webrequest/manager/" class="md-nav__link">
+        Manager
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      <label class="md-nav__link" for="__nav_3">
+        UI API
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="UI API" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          UI API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/introUI/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/attributes/" class="md-nav__link">
+        Attributes
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/basicelements/" class="md-nav__link">
+        Basic Elements
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/inputelements/" class="md-nav__link">
+        Input Elements
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/layoutgrouping/" class="md-nav__link">
+        Layout/Grouping
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/defaults/" class="md-nav__link">
+        Defaults
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+      
+      <label class="md-nav__link" for="__nav_4">
+        User Actions
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="User Actions" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          User Actions
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros/overview/" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros/editor/" class="md-nav__link">
+        Editors
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros/actions/" class="md-nav__link">
+        Editor Actions
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros/files/" class="md-nav__link">
+        Files and User Actions
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+
+  <!-- Link to Knowledge Base -->
+  <hr class="custom-line">
+  <a href="https://kb.tabletopsimulator.com/" class="custom-link">Go To Knowledge Base &#8617</a>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#screen-placement" class="md-nav__link">
+    Screen placement
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-an-object-panel-from-legacy-xml" class="md-nav__link">
+    Moving an object panel from Legacy XML
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#document-data-and-edits" class="md-nav__link">
+    Document data and edits
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content" data-md-component="content">
+            <article class="md-content__inner md-typeset">
+              
+
+  <a
+    href="https://github.com/Alver415/Tabletop-Simulator-API/edit/master/docs/visualui.md"
+    title="Edit this page"
+    class="md-content__button md-icon"
+  >
+  </a>
+
+
+<!--
+  Hack: check whether the content contains a h1 headline. If it
+  doesn't, the page title (or respectively site name) is used
+  as the main headline.
+-->
+
+
+<!-- Markdown content -->
+<h1 id="visualui">VisualUI<a class="headerlink" href="#visualui" title="Permanent link">&para;</a></h1>
+<p>Use <code>VisualUI</code> for the Global document and <code>self.VisualUI</code> for an object document. <a href="../ui/">UI</a> / <code>self.UI</code> operates on Legacy XML.</p>
+<p>Define event callbacks in the script that owns the document. For example, when Global calls <code>piece.VisualUI.setDocument(document)</code>, the callback belongs in the script on <code>piece</code>. A missing callback produces a warning in the host's Unity log naming the control, callback and owner.</p>
+<p>These functions own a custom screen or object document. They do not replace built-in menus or change legacy XML. The document comes from the visual UI editor. Colors and styles for built-in menus are separate local preferences.</p>
+<p>Every document control can declare <code>pointer-enter</code>, <code>pointer-exit</code>, <code>pointer-down</code> and <code>pointer-up</code> in its <code>events</code> map with a named Lua <code>callback</code> (in a Lua table: <code>events = {["pointer-down"] = {callback = "pressed"}}</code>). The function receives <code>(player, event)</code>. The event table contains <code>kind="event"</code>, <code>id</code>, <code>event</code>, <code>items</code> and optional <code>value</code>: enter/exit leave <code>event.value</code> nil, and down/up pass button 0 (primary/left), 1 (secondary/right) or 2 (middle). Down/up observers run on declared ancestors as well as the target before native handling, preserving normal activation and editing. Pointer callbacks require a visible, enabled control and a current item/publication. Hiding or removing a control stops callbacks without synthesizing exit/up; use <code>activate</code> for completed clicks. Preview never executes the owning Lua script.</p>
+<p>Read <code>VisualUI.loading</code> or <code>self.VisualUI.loading</code> to check whether the local view is loading. For example, <code>if self.VisualUI.loading then return end</code> reads the boolean on an object.</p>
+<table>
+<thead>
+<tr>
+<th>Member Name</th>
+<th>Description</th>
+<th>Return</th>
+<th>&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>setDocument(<a href="../types/"><span class="tag str"></span></a> <a href="../types/"><span class="tag tab"></span></a> source, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Sets a visual-editor custom document on this Global or object UI owner. An empty source removes it; legacy XML is unchanged. Placement is optional; image sources are direct HTTP(S) URLs in the document. Lists start empty. Define callback(player, event) in the script that owns the document, even when a different script calls setDocument.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getDocument(<a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Returns document JSON and placement/options as two values. By default returns the saved design; options.runtime=true includes current control/style/placement edits. List rows stay separate. Returns an empty string and empty table when detached.</td>
+<td>string, table</td>
+<td></td>
+</tr>
+<tr>
+<td>setItems(<a href="../types/"><span class="tag str"></span></a> list, <a href="../types/"><span class="tag tab"></span></a> rows, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Sets the rows of a list control, named by its collection property. Each row is a table with a unique key and the values its item controls read (bindings name them); a nested list's rows go under that list's name. Controls inside a row call their callbacks with event.key set to the row's key. Rows are not saved: set them again in onLoad.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getItems(<a href="../types/"><span class="tag str"></span></a> list, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Returns a copy of a list's rows as plain tables: {key=..., name=value, ...}, with nested lists under their names.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>scrollTo(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag flo"></span></a> x, <a href="../types/"><span class="tag flo"></span></a> y, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Scrolls a document-level tts.scroll for the current viewers of a player color. Offsets are measured in panel units from the top left and clamp to the content. Returns true if dispatched to any viewer. An empty seat returns false, and later occupants start at the usual position.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getProperty(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag str"></span></a> name, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Reads a typed Visual UI control property. Inside a list, a property bound to a row value reads that row; items names the row. Does not target Legacy XML.</td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td>setProperty(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag str"></span></a> name, any value, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Sets or removes one unbound Visual UI property at runtime. Only the change is sent to players. Nil removes the local literal, revealing the component default; it does not restore the saved value. Rejects properties bound to a row value. Preserves list rows and the saved design; call save() to keep runtime changes.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>show(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Shows a control: sets its visible property to true. With options.player_color, for that color only, whoever sits there.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>hide(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Hides a control: sets its visible property to false. A hidden control and its children accept no input. With options.player_color, for that color only, whoever sits there.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>add(<a href="../types/"><span class="tag str"></span></a> parent, <a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> control, <a href="../types/"><span class="tag int"></span></a> index)</td>
+<td>Adds one control to the runtime document as a child of parent. Add its own children with further calls, or several controls at once with edit. The saved design is unchanged; reset() removes it again.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>remove(<a href="../types/"><span class="tag str"></span></a> id)</td>
+<td>Removes a control and everything inside it from the runtime document. The root cannot be removed.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>move(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag str"></span></a> parent, <a href="../types/"><span class="tag int"></span></a> index)</td>
+<td>Moves a control, with everything inside it, to another container or position in the runtime document.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getProperties(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Reads all typed properties of a control, including defaults, row values and authored text. Returns an independent table; a control inside a list needs its row in items.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setProperties(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> properties, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Atomically sets a table of unbound typed properties. An invalid member rejects the whole update. Use edit for explicit nil/removal entries.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getStyle(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag str"></span></a> name, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Reads one style from the portable document cascade, including classes and defaults at the attachment width. It does not query a player's local theme or actual pointer state. Theme/color tokens remain strings; linked values remain {base,offset} tables, not computed numbers.</td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td>getStyles(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Reads all styles using the same portable cascade as getStyle. Returns authored numbers/strings or linked {base,offset} values; theme tokens remain strings. No client geometry or local player theme is resolved. Returns an independent table.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setStyle(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag str"></span></a> name, any value, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Sets one runtime style, optionally for a state or part. Nil removes that local override. Preserves list rows and the saved design.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setStyles(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> styles, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Atomically sets a map of typed styles, optionally for a state or part. Use edit for explicit nil/removal entries.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getClasses(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Returns a copy of a control's ordered named-style list.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setClasses(<a href="../types/"><span class="tag str"></span></a> id, <a href="../types/"><span class="tag tab"></span></a> classes, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Replaces a control's named-style list at runtime. Styles must exist and match its component. Empty or nil clears the list; local styles still take precedence.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getAssets()</td>
+<td>Returns a copy of the runtime document's declared image library: asset IDs map to name/url tables. Declarations do not preload images.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setAssets(<a href="../types/"><span class="tag tab"></span></a> assets)</td>
+<td>Replaces the runtime document's declared image library with up to 128 name/url entries. Nil clears it. Controls still use direct URLs; use setProperty or a row value to select an asset URL. Saved design and list rows are preserved.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>getAppearance()</td>
+<td>Returns a copy of the runtime document's local appearance map. Inherited embedded/player theme values are not injected.</td>
+<td><a href="../types/"><span class="ret tab"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>setAppearance(<a href="../types/"><span class="tag tab"></span></a> appearance)</td>
+<td>Replaces this Visual UI document's local appearance map: controls, palette, blur, styles, rules and responsive. Nil removes it, revealing inherited appearance. Preserves the saved design and list rows. Does not edit the player's menu theme.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>edit(<a href="../types/"><span class="tag tab"></span></a> edits, <a href="../types/"><span class="tag tab"></span></a> options)</td>
+<td>Atomically applies one to 128 Visual UI runtime edits (up to 64 KiB) and sends players only those edits. Ops: property, style, binding, event, placement, classes, assets, appearance, add, remove, move and restore. add takes id, parent, optional index and a control table as value; remove takes id and removes everything inside it; move takes id, parent and optional index. Restore uses target plus ordinary selectors and no value to restore a saved field/map. Placement names use the setDocument option keys (units_per_pixel). Appearance replaces the complete local map. Style accepts optional state/part. Classes omit name; assets omit id/name. Nil removes an override. Remove a binding before writing a literal to that property. List rows and the saved design are preserved.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>reset()</td>
+<td>Restores the attached Visual UI design and placement, clearing runtime control edits and every player's own values while keeping list rows. Legacy XML is unchanged.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>save()</td>
+<td>Makes the current runtime design and placement the saved design: it is stored with the game save, getDocument() returns it and reset() returns to it. Runtime edits are otherwise not saved. A player's own values and list rows are never saved; set those again in onLoad.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+<tr>
+<td>loading</td>
+<td>Whether this owner's local Visual UI view is building or visible images/backgrounds are loading. False after completion, failure, cancellation or detachment. Hidden/offscreen/unused assets are not preloaded. This does not report remote players' loading state or Legacy XML loading.</td>
+<td><a href="../types/"><span class="ret boo"></span></a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A script works with controls directly. Give a control an event with a named <code>callback</code>, and change controls by ID. A change reaches players as that one change, so update a label or a score whenever the game changes.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">function</span><span class="w"> </span><span class="nf">onLoad</span><span class="p">()</span>
+<span class="w">    </span><span class="nv">VisualUI</span><span class="p">.</span><span class="nf">setDocument</span><span class="p">({</span><span class="nv">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tts-ui&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;score&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;root&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nv">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tts.stack&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">children</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;points&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="p">}},</span>
+<span class="w">        </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tts.text&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">transition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="p">}},</span>
+<span class="w">        </span><span class="nv">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tts.button&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Add Point&quot;</span><span class="p">},</span><span class="w"> </span><span class="nv">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">activate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;addPoint&quot;</span><span class="p">}}}</span>
+<span class="w">    </span><span class="p">}})</span>
+<span class="kr">end</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="kr">function</span><span class="w"> </span><span class="nf">addPoint</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nv">event</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="nv">VisualUI</span><span class="p">.</span><span class="nf">setProperty</span><span class="p">(</span><span class="s2">&quot;points&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">points</span><span class="p">))</span>
+<span class="kr">end</span>
+</code></pre></div>
+<p>Add <code>{player_color = "Red"}</code> to <code>setProperty</code>, <code>setProperties</code>, <code>setStyle</code>, <code>setStyles</code>, <code>setClasses</code>, <code>show</code>, <code>hide</code> or <code>edit</code> to change a control for that color only. Whoever sits at that color receives the value, even if the seat was empty when it was set; it stays with the color over the shared value until it is set to nil or <code>reset</code> runs. To simply show a control to some colors, set its <code>visibleTo</code> property (Visible To in the UI Builder) to names such as <code>"Red, Blue"</code>; no script is needed. <code>add</code>, <code>remove</code> and <code>move</code> change the control tree for everyone. A <code>transition</code> style (seconds) makes later style changes of that control ease instead of jump.</p>
+<p>Checkboxes, text fields, numbers, sliders and dropdowns keep their value by default (the <code>keepValue</code> property, <strong>Keep Value</strong> in the UI Builder). When a player changes one, every player sees the new value and the game save keeps it, with no script; a slider reports while it is dragged (at most 30 times a second) and where it is released, and other players see the control glow in the changing player's color. A <code>change</code> callback, if any, runs after each report and can still set another value with <code>setProperty</code>. The change stays the player's color's own value (not shared, not saved) when the script gave that color its own value or dropdown options, or when the control is hidden from some colors with <code>visibleTo</code> or <code>hide</code>. Set <code>keepValue = false</code> when the script decides the value itself. Controls inside a list never keep their value; their rows belong to the script. Other runtime changes are not saved unless the script calls <code>save()</code>.</p>
+<p>Use <code>VisualUI.scrollTo("details", 0, 0, {player_color = player.color})</code> after updating a details pane to scroll the callback player's color to the top. Grey targets every current spectator who can see the document. The offset is local to each view. An empty seat returns false.</p>
+<p>A list is a <code>tts.collection</code> control named by its <code>collection</code> property. The controls in its <code>item</code> slot read row values with bindings such as <code>bindings = {text = {field = "name"}}</code>, and <code>setItems("stock", {{key = "sword", name = "Sword"}})</code> fills it. No data model is declared. A callback from a control inside a row receives the row in <code>event.key</code>. A button's <code>activate</code> event may name a game action instead of a callback: <code>events = {activate = {gameAction = "object.flip"}}</code> (object-owned documents).</p>
+<p>Use <code>self.VisualUI</code> for an object's document. <code>setItems(name, rows, {player_color="Red"})</code> gives one seat its own rows, and <code>getItems</code> reads them back; each row needs a unique string <code>key</code>. Row values are script state: keep them in your script and use <code>onSave</code>/<code>onLoad</code> to persist them. The game saves the document and placement separately. Use <code>{player_color="Red"}</code> as the optional context table on property and style reads to see that seat's view. A color's own values and rows stay with the color when players change seats or leave. The document source and asset URLs are public mod content; put secrets only in seat-specific values or rows.</p>
+<h2 id="screen-placement">Screen placement<a class="headerlink" href="#screen-placement" title="Permanent link">&para;</a></h2>
+<p>Global documents default to <code>space = "screen"</code>. An object's document can also use screen placement. The attachment's <code>width</code>, <code>height</code>, <code>x</code> and <code>y</code> use logical HUD pixels. On desktop the HUD uses a 1200 × 800 reference, scales to fit the display, and follows each player's Interface Scale. At 1920 × 1080 and Interface Scale 1, a 1200 × 850 panel draws at approximately 1620 × 1148 screen pixels. Global Legacy XML uses a 1920 × 1080 reference matched to screen height.</p>
+<p>Choose <strong>Fit to Screen</strong> in UI Builder or use the following placement to keep the entire attachment rectangle visible on each player's screen. It shrinks the panel and its controls together when necessary and keeps their authored proportions. Smaller panels keep their usual HUD size.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">VisualUI</span><span class="p">.</span><span class="nf">setDocument</span><span class="p">(</span><span class="nv">document</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;screen-fit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">850</span><span class="p">})</span>
+</code></pre></div>
+<p>Both screen modes accept <code>anchor</code> values <code>center</code> (default), <code>top-left</code>, <code>top-right</code>, <code>bottom-left</code> and <code>bottom-right</code>. The default offsets are zero at the center and 72 inward at a corner. With a center anchor, positive <code>x</code> moves right and positive <code>y</code> moves down. Fit to Screen limits offsets at the viewport edges.</p>
+<h2 id="moving-an-object-panel-from-legacy-xml">Moving an object panel from Legacy XML<a class="headerlink" href="#moving-an-object-panel-from-legacy-xml" title="Permanent link">&para;</a></h2>
+<p>An object's Visual UI defaults to <code>space = "object"</code>. Its attachment is centered on <code>position</code> in object-local inches, with <code>rotation</code> in local degrees. The default <code>units_per_pixel</code> is 0.01 inches per design pixel (saved as <code>unitsPerPixel</code>). The object supplies its own world rotation and scale.</p>
+<p>For a centered, top-level XML panel with <code>position="x y z"</code>, use <code>position = {0.01*x, -0.01*z, 0.01*y}</code>. For a positive uniform XML scale <code>s</code>, keep the XML width and height and use <code>units_per_pixel = 0.01*s</code> when the values fit the Visual UI ranges. Each dimension accepts 32–4096 design pixels, and <code>units_per_pixel</code> accepts 0.0001–1. For example, this XML panel is one inch above the object origin.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;Panel</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;760&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;112&quot;</span><span class="w"> </span><span class="na">position=</span><span class="s">&quot;0 0 -100&quot;</span><span class="w"> </span><span class="na">rotation=</span><span class="s">&quot;0 0 180&quot;</span><span class="w"> </span><span class="na">scale=</span><span class="s">&quot;0.5 0.5 0.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+<p>The following placement gives the same 3.8 × 0.56 inch face, center and reading direction before the object's own scale.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">self</span><span class="p">.</span><span class="py">VisualUI</span><span class="p">.</span><span class="nf">setDocument</span><span class="p">(</span><span class="nv">document</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">760</span><span class="p">,</span><span class="w"> </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">112</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="nv">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">},</span><span class="w"> </span><span class="nv">units_per_pixel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.005</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>With zero XML rotation, use Visual UI rotation <code>{90, 0, 0}</code>. For a general XML rotation, compose the XML host's 90° X rotation with the panel rotation in Unity order (<code>Quaternion.Euler(90,0,0) * Quaternion.Euler(xmlX,xmlY,xmlZ)</code>), then use the result's Euler angles. Nested XML transforms, offsets and non-centered pivots must first be resolved into the panel's center and orientation.</p>
+<p>If a dimension exceeds the limit, choose a design size and pixel scale that preserve the physical dimensions. For example, 5000 × 200 XML pixels at scale 1 occupy 50 × 2 inches. A 2500 × 100 Visual UI design at 0.02 inches per pixel has that footprint. Halve child positions, sizes and font sizes as well to preserve the layout. For unequal or mirrored XML axes, reproduce the stretch or reflection in the artwork and child layout.</p>
+<p>To resize the centered attachment, change its width or height and keep its position. To keep a child centered inside it, use a column stack with <code>style = {align = "center", justify = "center"}</code>. An absolutely positioned child uses its top-left corner, so recalculate <code>left = (parentWidth - childWidth) / 2</code> for horizontal centering in an unpadded parent.</p>
+<h2 id="document-data-and-edits">Document data and edits<a class="headerlink" href="#document-data-and-edits" title="Permanent link">&para;</a></h2>
+<p>An object's <code>getData()</code> includes its Visual UI. You can edit the table and pass it to <code>spawnObjectData()</code>, or use <code>JSON.encode()</code> and <code>spawnObjectJSON()</code>. Saved numbers become ordinary Lua numbers. Store long IDs as strings when every digit matters.</p>
+<p>Images use direct HTTP(S) URLs in document image properties or row values. Documents may declare a portable <code>assets</code> image library. Named UI Assets belong to Legacy XML.</p>
+<p><code>setDocument</code> also accepts an ordinary Lua document table; like JSON it needs <code>format = "tts-ui"</code> and <code>version = 1</code> and keeps JSON spellings (for example <code>$theme.text</code>). <code>getDocument({runtime=true})</code> returns runtime edits; omit options for the saved design. Use <code>JSON.decode</code> to inspect either JSON result as a table.</p>
+<p><code>getProperties</code>/<code>setProperties</code> provide atomic bulk property workflows. Styles use <code>getStyle</code>/<code>setStyle</code> or their plural forms and an optional <code>{state="hovered",part="label"}</code> table. Style reads return authored strings/numbers or linked <code>{base,offset}</code> tables, with no client geometry or player-theme resolution. <code>getClasses</code>/<code>setClasses</code> switch ordered named styles. <code>getAssets</code>/<code>setAssets</code> manage the runtime image library; declarations do not preload or rewrite direct image URLs. <code>loading</code> reports this owner's local view and visible image work, not remote clients.</p>
+<p><code>getProperty</code> reads typed control properties. For player-facing text, pass an ordinary string or inline variants such as <code>{en}Draw{fr}Piocher</code>. Each player sees their language. A dropdown option such as <code>scout{en}Scout ahead{fr}Explorer</code> passes <code>scout</code> to Lua in every language. Object names, descriptions, scripted world labels and broadcasts accept the same text tags.</p>
+<p><code>setProperty</code> changes an unbound literal; <code>edit</code> applies an atomic batch of property, style, binding, event, placement, add, remove or move edits. Nil removes a local property/style and reveals the default/inherited value; it does not restore saved text. <code>edit({{op="restore",target="property",id="button",name="label"}})</code> restores one saved field. Restore takes no value, and can also target styles (with state/part), classes, events, bindings, assets, appearance or placement. <code>getAppearance</code>/<code>setAppearance</code> read/replace the document's complete local appearance map; nil removes it, and <code>{op="restore",target="appearance"}</code> restores it. <code>reset</code> restores the attached design and clears every seat's own values; list rows stay. Runtime edits preserve the saved document until <code>save()</code> makes the current design the saved one.</p>
+
+<!-- Last update of source file -->
+
+
+              
+                
+
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        <!--
+  Copyright (c) 2016-2018 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+
+
+<!-- Application footer -->
+<footer class="md-footer">
+
+  <!-- Further information -->
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+
+        <!-- Copyright and theme information -->
+        <div class="md-footer-copyright">
+          
+          powered by
+          <a href="https://www.mkdocs.org">MkDocs</a>
+          and
+          <a href="https://squidfunk.github.io/mkdocs-material/">
+            Material for MkDocs</a>
+        </div>
+
+      <!-- Social links -->
+      
+        
+  <div class="md-footer-social">
+    
+      
+      
+        
+        
+      
+      <a href="https://www.reddit.com/r/tabletopsimulator/" target="_blank" rel="noopener" title="www.reddit.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M201.5 305.5c-13.8 0-24.9-11.1-24.9-24.6 0-13.8 11.1-24.9 24.9-24.9 13.6 0 24.6 11.1 24.6 24.9 0 13.6-11.1 24.6-24.6 24.6zM504 256c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248zm-132.3-41.2c-9.4 0-17.7 3.9-23.8 10-22.4-15.5-52.6-25.5-86.1-26.6l17.4-78.3 55.4 12.5c0 13.6 11.1 24.6 24.6 24.6 13.8 0 24.9-11.3 24.9-24.9s-11.1-24.9-24.9-24.9c-9.7 0-18 5.8-22.1 13.8l-61.2-13.6c-3-.8-6.1 1.4-6.9 4.4l-19.1 86.4c-33.2 1.4-63.1 11.3-85.5 26.8-6.1-6.4-14.7-10.2-24.1-10.2-34.9 0-46.3 46.9-14.4 62.8-1.1 5-1.7 10.2-1.7 15.5 0 52.6 59.2 95.2 132 95.2 73.1 0 132.3-42.6 132.3-95.2 0-5.3-.6-10.8-1.9-15.8 31.3-16 19.8-62.5-14.9-62.5zM302.8 331c-18.2 18.2-76.1 17.9-93.6 0-2.2-2.2-6.1-2.2-8.3 0-2.5 2.5-2.5 6.4 0 8.6 22.8 22.8 87.3 22.8 110.2 0 2.5-2.2 2.5-6.1 0-8.6-2.2-2.2-6.1-2.2-8.3 0zm7.7-75c-13.6 0-24.6 11.1-24.6 24.9 0 13.6 11.1 24.6 24.6 24.6 13.8 0 24.9-11.1 24.9-24.6 0-13.8-11-24.9-24.9-24.9z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://twitter.com/tabletopsim" target="_blank" rel="noopener" title="twitter.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://www.facebook.com/tabletopsimulator" target="_blank" rel="noopener" title="www.facebook.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://www.youtube.com/user/berserkgames" target="_blank" rel="noopener" title="www.youtube.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+      </a>
+    
+  </div>
+
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.fe42c31b.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.65ce87ac.min.js"></script>
+      
+    
+  </body>
+</html>

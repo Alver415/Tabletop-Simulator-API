@@ -1,0 +1,2174 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/Icon-Dice.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-7.0.7">
+    
+    
+      
+        <title>Editor Actions - Tabletop Simulator API (unofficial 2.0)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.c772ddf0.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.7fa14f5b.min.css">
+        
+          
+          
+          <meta name="theme-color" content="#4051b5">
+        
+      
+    
+    
+    
+      
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+      <link rel="stylesheet" href="../../css/table.css">
+    
+      <link rel="stylesheet" href="../../css/type_icons.css">
+    
+      <link rel="stylesheet" href="../../css/i_icons.css">
+    
+      <link rel="stylesheet" href="../../css/player_color_table.css">
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="indigo" data-md-color-accent="indigo">
+      
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#editor-actions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tabletop Simulator API (unofficial 2.0)" class="md-header__button md-logo" aria-label="Tabletop Simulator API (unofficial 2.0)" data-md-component="logo">
+      
+  <img src="../../img/TSIcon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tabletop Simulator API (unofficial 2.0)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Editor Actions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        
+<a href="https://github.com/Alver415/Tabletop-Simulator-API" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Source
+  </div>
+</a>
+      </div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <!--
+  Copyright (c) 2016-2021 Martin Donath <martin.donath@squidfunk.com>
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine class according to configuration -->
+
+
+
+
+<!-- Main navigation -->
+<nav
+  class="md-nav md-nav--primary"
+  aria-label="Navigation"
+  data-md-level="0"
+>
+
+  <!-- Site title -->
+  <label class="md-nav__title" for="__drawer">
+    <a
+      href="../.."
+      title="Tabletop Simulator API (unofficial 2.0)"
+      class="md-nav__button md-logo"
+      aria-label="Tabletop Simulator API (unofficial 2.0)"
+      data-md-component="logo"
+    >
+      
+  <img src="../../img/TSIcon.png" alt="logo">
+
+    </a>
+    Tabletop Simulator API (unofficial 2.0)
+  </label>
+
+  <!-- Repository information -->
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/Alver415/Tabletop-Simulator-API" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Source
+  </div>
+</a>
+    </div>
+  
+
+  <!-- Render item list -->
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1" type="checkbox" id="__nav_1" >
+      
+      <label class="md-nav__link" for="__nav_1">
+        Getting Started
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Getting Started" data-md-level="1">
+        <label class="md-nav__title" for="__nav_1">
+          <span class="md-nav__icon md-icon"></span>
+          Getting Started
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atom/" class="md-nav__link">
+        Atom
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lua-in-tabletop-simulator/" class="md-nav__link">
+        Lua in Tabletop Simulator
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systemconsole/" class="md-nav__link">
+        System Console
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vr/" class="md-nav__link">
+        Virtual Reality
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../externaleditorapi/" class="md-nav__link">
+        External Editor API
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.tabletopsimulator.com/news/patch-notes" class="md-nav__link">
+        Patch Notes
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" >
+      
+      <label class="md-nav__link" for="__nav_2">
+        Scripting API
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Scripting API" data-md-level="1">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Scripting API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../types/" class="md-nav__link">
+        Types
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        Events
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../base/" class="md-nav__link">
+        Base
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../object/" class="md-nav__link">
+        Object
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_6" type="checkbox" id="__nav_2_6" >
+      
+      <label class="md-nav__link" for="__nav_2_6">
+        Object Behaviors
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Object Behaviors" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_6">
+          <span class="md-nav__icon md-icon"></span>
+          Object Behaviors
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/assetbundle/" class="md-nav__link">
+        AssetBundle
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/book/" class="md-nav__link">
+        Book
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/browser/" class="md-nav__link">
+        Browser
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/clock/" class="md-nav__link">
+        Clock
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/container/" class="md-nav__link">
+        Container
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/counter/" class="md-nav__link">
+        Counter
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/layoutzone/" class="md-nav__link">
+        LayoutZone
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/rpgfigurine/" class="md-nav__link">
+        RPGFigurine
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/texttool/" class="md-nav__link">
+        TextTool
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behavior/effects/" class="md-nav__link">
+        Effects
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_7" type="checkbox" id="__nav_2_7" >
+      
+      <label class="md-nav__link" for="__nav_2_7">
+        Object Components
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Object Components" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_7">
+          <span class="md-nav__icon md-icon"></span>
+          Object Components
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../components/introduction/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../components/gameobject/" class="md-nav__link">
+        GameObject
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../components/component/" class="md-nav__link">
+        Component
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../components/material/" class="md-nav__link">
+        Material
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../components/examples/" class="md-nav__link">
+        Examples
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backgrounds/" class="md-nav__link">
+        Backgrounds
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../color/" class="md-nav__link">
+        Color
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../debug/" class="md-nav__link">
+        Debug
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grid/" class="md-nav__link">
+        Grid
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hands/" class="md-nav__link">
+        Hands
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        Info
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../json/" class="md-nav__link">
+        JSON
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lighting/" class="md-nav__link">
+        Lighting
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../musicplayer/" class="md-nav__link">
+        Music Player
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/" class="md-nav__link">
+        Notes
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../physics/" class="md-nav__link">
+        Physics
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_19" type="checkbox" id="__nav_2_19" >
+      
+      <label class="md-nav__link" for="__nav_2_19">
+        Player
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Player" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_19">
+          <span class="md-nav__icon md-icon"></span>
+          Player
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../player/colors/" class="md-nav__link">
+        Colors
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../player/instance/" class="md-nav__link">
+        Instance
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../player/manager/" class="md-nav__link">
+        Manager
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_20" type="checkbox" id="__nav_2_20" >
+      
+      <label class="md-nav__link" for="__nav_2_20">
+        Spawnable Objects
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Spawnable Objects" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_20">
+          <span class="md-nav__icon md-icon"></span>
+          Spawnable Objects
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../built-in-object/" class="md-nav__link">
+        Built-in
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../custom-game-objects/" class="md-nav__link">
+        Custom
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tables/" class="md-nav__link">
+        Tables
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../time/" class="md-nav__link">
+        Time
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../timer/" class="md-nav__link">
+        Timer
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../turns/" class="md-nav__link">
+        Turns
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/" class="md-nav__link">
+        UI
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualui/" class="md-nav__link">
+        VisualUI
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vector/" class="md-nav__link">
+        Vector
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wait/" class="md-nav__link">
+        Wait
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_29" type="checkbox" id="__nav_2_29" >
+      
+      <label class="md-nav__link" for="__nav_2_29">
+        Web Request
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="Web Request" data-md-level="2">
+        <label class="md-nav__title" for="__nav_2_29">
+          <span class="md-nav__icon md-icon"></span>
+          Web Request
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webrequest/instance/" class="md-nav__link">
+        Instance
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webrequest/manager/" class="md-nav__link">
+        Manager
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      <label class="md-nav__link" for="__nav_3">
+        UI API
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="UI API" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          UI API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/introUI/" class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/attributes/" class="md-nav__link">
+        Attributes
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/basicelements/" class="md-nav__link">
+        Basic Elements
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/inputelements/" class="md-nav__link">
+        Input Elements
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/layoutgrouping/" class="md-nav__link">
+        Layout/Grouping
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/defaults/" class="md-nav__link">
+        Defaults
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" checked>
+      
+      <label class="md-nav__link" for="__nav_4">
+        User Actions
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+      <nav class="md-nav" aria-label="User Actions" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          User Actions
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        Overview
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/" class="md-nav__link">
+        Editors
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Editor Actions
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Editor Actions
+      </a>
+      
+        
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+          
+            
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        Files and User Actions
+      </a>
+    </li>
+  
+
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+
+  <!-- Link to Knowledge Base -->
+  <hr class="custom-line">
+  <a href="https://kb.tabletopsimulator.com/" class="custom-link">Go To Knowledge Base &#8617</a>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content" data-md-component="content">
+            <article class="md-content__inner md-typeset">
+              
+
+  <a
+    href="https://github.com/Alver415/Tabletop-Simulator-API/edit/master/docs/macros/actions.md"
+    title="Edit this page"
+    class="md-content__button md-icon"
+  >
+  </a>
+
+
+<!--
+  Hack: check whether the content contains a h1 headline. If it
+  doesn't, the page title (or respectively site name) is used
+  as the main headline.
+-->
+
+
+<!-- Markdown content -->
+<h1 id="editor-actions">Editor Actions<a class="headerlink" href="#editor-actions" title="Permanent link">&para;</a></h1>
+<p>Every editor action, as a global on the active editor (<code>move_down()</code>) and as a method of each editor (<code>editors[2]:move_down()</code>). Run with no values, each does what its key does; those that ask for something (a line, a search's text, a new name) take it instead.</p>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<p>A function marked <em>writes</em> changes text or files: only an <code>Action: Edit</code> can call one, and not while the code can't be edited (the mod running, say).</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="file_open">file_open([name: string])</td>
+<td>Opens a file (named as the file tree has it: "global.lua", "utils/cards.lua", an object's by its GUID first, "a1b2c3/Deck.lua", a developer file "developer/recorded_macro.lua"); with no name, the file picker.</td>
+</tr>
+<tr>
+<td id="go_to_line">go_to_line([line: int]) → bool</td>
+<td>The cursor goes to the start of a line, and whether it's one of the file's (outside them: to the nearest, and false); with none, Go to Line asks.</td>
+</tr>
+<tr>
+<td id="go_to_character">go_to_character([character: int]) → bool</td>
+<td>The cursor goes to a character of the file (from 0), and whether it's in the file (outside it: to its start or end, and false); with none, Go to Character asks.</td>
+</tr>
+<tr>
+<td id="find_in_file">find_in_file([text: string])</td>
+<td>Finds text in the file (the search's settings as they are), the cursor going to the first match; with none, the search opens.</td>
+</tr>
+<tr>
+<td id="find_in_files">find_in_files([text: string])</td>
+<td>Finds text in every file; with none, the search opens.</td>
+</tr>
+<tr>
+<td id="replace_in_file">replace_in_file([text: string, replacement: string])</td>
+<td>Replaces every match in the file; with none, the search opens to replace. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="replace_in_files">replace_in_files([text: string, replacement: string])</td>
+<td>Replaces every match in every file; with none, the search opens to replace. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="rename_reference">rename_reference([name: string])</td>
+<td>Renames the name at the cursor everywhere it's referenced; with none, Rename asks. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="move_up">move_up([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Up</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_up(5)</code>, <code>move_up(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_down">move_down([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Down</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_down(5)</code>, <code>move_down(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_left">move_left([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Left</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_left(5)</code>, <code>move_left(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_right">move_right([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Right</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_right(5)</code>, <code>move_right(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_to_line_start">move_to_line_start([extend: bool])</td>
+<td>Runs <code>Move To Line Start</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_line_end">move_to_line_end([extend: bool])</td>
+<td>Runs <code>Move To Line End</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_line_start_absolute">move_to_line_start_absolute([extend: bool])</td>
+<td>Runs <code>Move To Absolute Line Start</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_line_end_absolute">move_to_line_end_absolute([extend: bool])</td>
+<td>Runs <code>Move To Absolute Line End</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_file_start">move_to_file_start([extend: bool])</td>
+<td>Runs <code>Move To File Start</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_file_end">move_to_file_end([extend: bool])</td>
+<td>Runs <code>Move To File End</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_right_by_word">move_right_by_word([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Right By Word</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_right_by_word(5)</code>, <code>move_right_by_word(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_right_by_word_part">move_right_by_word_part([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Right By Word Part</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_right_by_word_part(5)</code>, <code>move_right_by_word_part(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_left_by_word">move_left_by_word([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Left By Word</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_left_by_word(5)</code>, <code>move_left_by_word(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_left_by_word_part">move_left_by_word_part([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Left By Word Part</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_left_by_word_part(5)</code>, <code>move_left_by_word_part(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_up_by_block">move_up_by_block([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Up By Block</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_up_by_block(5)</code>, <code>move_up_by_block(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_up_by_page">move_up_by_page([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Up By Page</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_up_by_page(5)</code>, <code>move_up_by_page(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_down_by_block">move_down_by_block([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Down By Block</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_down_by_block(5)</code>, <code>move_down_by_block(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_down_by_page">move_down_by_page([extend: bool] [, count: int])</td>
+<td>Runs <code>Move Down By Page</code>, as its key does (extend: true, extending the selection, as with Shift held). With a count, it runs that many times, up to 10000 (<code>move_down_by_page(5)</code>, <code>move_down_by_page(true, 5)</code>).</td>
+</tr>
+<tr>
+<td id="move_to_center_of_view">move_to_center_of_view([extend: bool])</td>
+<td>Runs <code>Move To Center Of View</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="move_to_matching_symbol">move_to_matching_symbol([extend: bool])</td>
+<td>Runs <code>Move To Matching Symbol</code>, as its key does (extend: true, extending the selection, as with Shift held).</td>
+</tr>
+<tr>
+<td id="view_center_on_cursor">view_center_on_cursor()</td>
+<td>Runs <code>View Center On Cursor</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="view_up">view_up([count: int])</td>
+<td>Runs <code>View Up</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>view_up(5)</code>).</td>
+</tr>
+<tr>
+<td id="view_down">view_down([count: int])</td>
+<td>Runs <code>View Down</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>view_down(5)</code>).</td>
+</tr>
+<tr>
+<td id="view_left">view_left([count: int])</td>
+<td>Runs <code>View Left</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>view_left(5)</code>).</td>
+</tr>
+<tr>
+<td id="view_right">view_right([count: int])</td>
+<td>Runs <code>View Right</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>view_right(5)</code>).</td>
+</tr>
+<tr>
+<td id="delete_line">delete_line([count: int])</td>
+<td>Runs <code>Delete Line</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_line(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_left">delete_left([count: int])</td>
+<td>Runs <code>Delete Left</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_left(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_right">delete_right([count: int])</td>
+<td>Runs <code>Delete Right</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_right(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_to_line_end">delete_to_line_end()</td>
+<td>Runs <code>Delete To Line End</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_to_line_start">delete_to_line_start()</td>
+<td>Runs <code>Delete To Line Start</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_left_by_word">delete_left_by_word([count: int])</td>
+<td>Runs <code>Delete Left By Word</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_left_by_word(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_left_by_word_part">delete_left_by_word_part([count: int])</td>
+<td>Runs <code>Delete Left By Word Part</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_left_by_word_part(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_right_by_word">delete_right_by_word([count: int])</td>
+<td>Runs <code>Delete Right By Word</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_right_by_word(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="delete_right_by_word_part">delete_right_by_word_part([count: int])</td>
+<td>Runs <code>Delete Right By Word Part</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>delete_right_by_word_part(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="add_cursor_up">add_cursor_up([count: int])</td>
+<td>Runs <code>Add Cursor Up</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>add_cursor_up(5)</code>).</td>
+</tr>
+<tr>
+<td id="add_cursor_down">add_cursor_down([count: int])</td>
+<td>Runs <code>Add Cursor Down</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>add_cursor_down(5)</code>).</td>
+</tr>
+<tr>
+<td id="add_cursor_right">add_cursor_right([count: int])</td>
+<td>Runs <code>Add Cursor Right</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>add_cursor_right(5)</code>).</td>
+</tr>
+<tr>
+<td id="add_cursor_left">add_cursor_left([count: int])</td>
+<td>Runs <code>Add Cursor Left</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>add_cursor_left(5)</code>).</td>
+</tr>
+<tr>
+<td id="add_cursors_to_matches">add_cursors_to_matches()</td>
+<td>Runs <code>Add Cursors To Matches</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="add_cursors_to_surrounding">add_cursors_to_surrounding()</td>
+<td>Runs <code>Add Cursors To Surrounding</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="move_line_up">move_line_up([count: int])</td>
+<td>Runs <code>Move Line Up</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>move_line_up(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="move_line_down">move_line_down([count: int])</td>
+<td>Runs <code>Move Line Down</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>move_line_down(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="cancel">cancel()</td>
+<td>Runs <code>Cancel</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="toggle_search_location">toggle_search_location()</td>
+<td>Runs <code>Toggle Search Location</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="result_log_next">result_log_next([count: int])</td>
+<td>Runs <code>Next Search Result</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>result_log_next(5)</code>).</td>
+</tr>
+<tr>
+<td id="result_log_prev">result_log_prev([count: int])</td>
+<td>Runs <code>Previous Search Result</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>result_log_prev(5)</code>).</td>
+</tr>
+<tr>
+<td id="show_results_log">show_results_log()</td>
+<td>Runs <code>Show Results Log</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="result_log_send_to_search">result_log_send_to_search()</td>
+<td>Runs <code>Send To Search</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="copy">copy()</td>
+<td>Runs <code>Copy</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="cut">cut()</td>
+<td>Runs <code>Cut</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="paste">paste()</td>
+<td>Runs <code>Paste</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="undo">undo()</td>
+<td>Runs <code>Undo</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="redo">redo()</td>
+<td>Runs <code>Redo</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="select_all">select_all()</td>
+<td>Runs <code>Select All</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="select_word">select_word()</td>
+<td>Runs <code>Select Word</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="back">back([count: int])</td>
+<td>Runs <code>Back</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>back(5)</code>).</td>
+</tr>
+<tr>
+<td id="forward">forward([count: int])</td>
+<td>Runs <code>Forward</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>forward(5)</code>).</td>
+</tr>
+<tr>
+<td id="font_size_increase">font_size_increase([count: int])</td>
+<td>Runs <code>Font Size Increase</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>font_size_increase(5)</code>).</td>
+</tr>
+<tr>
+<td id="font_size_decrease">font_size_decrease([count: int])</td>
+<td>Runs <code>Font Size Decrease</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>font_size_decrease(5)</code>).</td>
+</tr>
+<tr>
+<td id="font_size_reset">font_size_reset()</td>
+<td>Runs <code>Font Size Reset</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="show_settings">show_settings()</td>
+<td>Runs <code>Show Settings</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_keymap">show_keymap()</td>
+<td>Runs <code>Show Keymap</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_theme">show_theme()</td>
+<td>Runs <code>Show Theme</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_backups">show_backups()</td>
+<td>Runs <code>Show Backups</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_file_tree">show_file_tree()</td>
+<td>Runs <code>Show File Tree</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_in_file_tree">show_in_file_tree()</td>
+<td>Runs <code>Show in File Tree</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="case_cycle">case_cycle()</td>
+<td>Runs <code>Case: Cycle</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="case_to_upper">case_to_upper()</td>
+<td>Runs <code>Case: To Upper</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="case_to_lower">case_to_lower()</td>
+<td>Runs <code>Case: To Lower</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="case_to_capitalized">case_to_capitalized()</td>
+<td>Runs <code>Case: To Capitalized</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="case_to_camel">case_to_camel()</td>
+<td>Runs <code>Case: To Camel</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="case_to_snake">case_to_snake()</td>
+<td>Runs <code>Case: To Snake</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="toggle_comment">toggle_comment()</td>
+<td>Runs <code>Toggle Comment</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="toggle_block_comment">toggle_block_comment()</td>
+<td>Runs <code>Toggle Block Comment</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="cycle_string_format">cycle_string_format()</td>
+<td>Runs <code>Cycle String Format</code>, as its key does. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="copy_line_up">copy_line_up([count: int])</td>
+<td>Runs <code>Copy Line Up</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>copy_line_up(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="copy_line_down">copy_line_down([count: int])</td>
+<td>Runs <code>Copy Line Down</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>copy_line_down(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="insert_line_below">insert_line_below([count: int])</td>
+<td>Runs <code>Insert Line Below</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>insert_line_below(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="insert_line_above">insert_line_above([count: int])</td>
+<td>Runs <code>Insert Line Above</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>insert_line_above(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="close_scope">close_scope([count: int])</td>
+<td>Runs <code>Close Scope</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>close_scope(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="indent">indent([count: int])</td>
+<td>Runs <code>Indent</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>indent(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="outdent">outdent([count: int])</td>
+<td>Runs <code>Outdent</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>outdent(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="expand_selection">expand_selection([count: int])</td>
+<td>Runs <code>Expand Selection</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>expand_selection(5)</code>).</td>
+</tr>
+<tr>
+<td id="shrink_selection">shrink_selection([count: int])</td>
+<td>Runs <code>Shrink Selection</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>shrink_selection(5)</code>).</td>
+</tr>
+<tr>
+<td id="select_line">select_line()</td>
+<td>Runs <code>Select Line</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="find_references">find_references()</td>
+<td>Runs <code>Find References</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="find_next">find_next([count: int])</td>
+<td>Runs <code>Find Next</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>find_next(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="find_prev">find_prev([count: int])</td>
+<td>Runs <code>Find Previous</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>find_prev(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="go_to_symbol">go_to_symbol()</td>
+<td>Runs <code>Go To Symbol</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_command_palette">show_command_palette()</td>
+<td>Runs <code>Show Command Palette</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_status_bar">show_status_bar()</td>
+<td>Runs <code>Show Status Bar</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="show_position_in_status_bar">show_position_in_status_bar()</td>
+<td>Runs <code>Show Position In Status Bar</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="show_cursor_syntax_type">show_cursor_syntax_type()</td>
+<td>Runs <code>Show Cursor Syntax Type</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="show_gutter">show_gutter()</td>
+<td>Runs <code>Show Gutter</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="show_file_extensions">show_file_extensions()</td>
+<td>Runs <code>Show File Extensions</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="toggle_word_wrap">toggle_word_wrap()</td>
+<td>Runs <code>Toggle Word Wrap</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="file_close">file_close()</td>
+<td>Runs <code>File Close</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="file_close_others">file_close_others()</td>
+<td>Runs <code>File Close Others</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="file_back">file_back([count: int])</td>
+<td>Runs <code>File Back</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>file_back(5)</code>).</td>
+</tr>
+<tr>
+<td id="file_forward">file_forward([count: int])</td>
+<td>Runs <code>File Forward</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>file_forward(5)</code>).</td>
+</tr>
+<tr>
+<td id="file_new_lua">file_new_lua()</td>
+<td>Runs <code>File New Lua</code>, as its key does. It's the window's: on an editor, that editor's made the active one first. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="file_new_folder">file_new_folder()</td>
+<td>Runs <code>File New Folder</code>, as its key does. It's the window's: on an editor, that editor's made the active one first. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="suggest">suggest()</td>
+<td>Runs <code>Suggest</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="editor_split">editor_split()</td>
+<td>Runs <code>Editor Split</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_switch">editor_switch()</td>
+<td>Runs <code>Editor Switch</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_switch_or_split">editor_switch_or_split()</td>
+<td>Runs <code>Editor Switch Or Split</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_first">editor_first()</td>
+<td>Runs <code>Editor First</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_second">editor_second()</td>
+<td>Runs <code>Editor Second</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_close">editor_close()</td>
+<td>Runs <code>Editor Close</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="editor_close_others">editor_close_others()</td>
+<td>Runs <code>Editor Close Others</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="restart">restart()</td>
+<td>Runs <code>Restart</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="stop">stop()</td>
+<td>Runs <code>Stop</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="start">start()</td>
+<td>Runs <code>Start</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="suspend">suspend()</td>
+<td>Runs <code>Suspend</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="start_stop">start_stop()</td>
+<td>Runs <code>Start Stop</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="restart_stop">restart_stop()</td>
+<td>Runs <code>Restart Stop</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="start_restart_stop">start_restart_stop()</td>
+<td>Runs <code>Start Restart Stop</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="reset_table">reset_table()</td>
+<td>Runs <code>Reset Table</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="toggle_autoplay">toggle_autoplay()</td>
+<td>Runs <code>Toggle Autoplay</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="save_project">save_project()</td>
+<td>Runs <code>Save Project</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="project_folder">project_folder()</td>
+<td>Runs <code>Project Folder</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="error_goto_next">error_goto_next([count: int])</td>
+<td>Runs <code>Error Goto Next</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>error_goto_next(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="error_goto_prev">error_goto_prev([count: int])</td>
+<td>Runs <code>Error Goto Prev</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>error_goto_prev(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="warning_goto_next">warning_goto_next([count: int])</td>
+<td>Runs <code>Warning Goto Next</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>warning_goto_next(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="warning_goto_prev">warning_goto_prev([count: int])</td>
+<td>Runs <code>Warning Goto Prev</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>warning_goto_prev(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="error_clear">error_clear()</td>
+<td>Runs <code>Error Clear</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="error_clear_all">error_clear_all()</td>
+<td>Runs <code>Error Clear All</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="toggle_breakpoint">toggle_breakpoint()</td>
+<td>Runs <code>Toggle Breakpoint</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="add_breakpoint">add_breakpoint()</td>
+<td>Runs <code>Add Breakpoint</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="remove_breakpoint">remove_breakpoint()</td>
+<td>Runs <code>Remove Breakpoint</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_debug">show_debug()</td>
+<td>Runs <code>Show Debug</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_analysis">show_analysis()</td>
+<td>Runs <code>Show Problems</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="suspend_here">suspend_here()</td>
+<td>Runs <code>Suspend Here</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="step_over">step_over()</td>
+<td>Runs <code>Step Over</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="step_into">step_into()</td>
+<td>Runs <code>Step Into</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="step_out">step_out()</td>
+<td>Runs <code>Step Out</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="run_to_cursor">run_to_cursor()</td>
+<td>Runs <code>Run To Cursor</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="add_watch">add_watch()</td>
+<td>Runs <code>Add Watch</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="remove_watch">remove_watch()</td>
+<td>Runs <code>Remove Watch</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="toggle_watch">toggle_watch()</td>
+<td>Runs <code>Toggle Watch</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="new_watch">new_watch()</td>
+<td>Runs <code>New Watch</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="continue">continue()</td>
+<td>Runs <code>Continue</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="frame_up">frame_up([count: int])</td>
+<td>Runs <code>Frame Up</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>frame_up(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="frame_down">frame_down([count: int])</td>
+<td>Runs <code>Frame Down</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>frame_down(5)</code>). It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="frame_home">frame_home()</td>
+<td>Runs <code>Frame Home</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="frame_end">frame_end()</td>
+<td>Runs <code>Frame End</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_help">show_help()</td>
+<td>Runs <code>Show Help</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_help_for_word">show_help_for_word()</td>
+<td>Runs <code>Show Help for Word</code>, as its key does. It's the window's: on an editor, that editor's made the active one first.</td>
+</tr>
+<tr>
+<td id="show_type">show_type()</td>
+<td>Runs <code>Show Type</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="macro_record">macro_record()</td>
+<td>Runs <code>Record Macro</code>, as its key does. It's the window's: on an editor, that editor's made the active one first. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="macro_play">macro_play()</td>
+<td>Runs <code>Play Macro</code>, as its key does. It's the window's: on an editor, that editor's made the active one first. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="macro_play_until_end">macro_play_until_end()</td>
+<td>Runs <code>Play Macro Until End</code>, as its key does. It's the window's: on an editor, that editor's made the active one first. <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="go_to_definition">go_to_definition()</td>
+<td>Runs <code>Go To Definition</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="insert_newline">insert_newline([count: int])</td>
+<td>Runs <code>Insert Newline</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>insert_newline(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="insert_tab">insert_tab([count: int])</td>
+<td>Runs <code>Insert Tab</code>, as its key does. With a count, it runs that many times, up to 10000 (<code>insert_tab(5)</code>). <em>Writes.</em></td>
+</tr>
+<tr>
+<td id="hover_value_edit">hover_value_edit()</td>
+<td>Runs <code>Hover Value Edit</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_toggle">hover_value_toggle()</td>
+<td>Runs <code>Hover Value Toggle</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_add_pin">hover_value_add_pin()</td>
+<td>Runs <code>Hover Value Add Pin</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_remove_pin">hover_value_remove_pin()</td>
+<td>Runs <code>Hover Value Remove Pin</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_toggle_pin">hover_value_toggle_pin()</td>
+<td>Runs <code>Hover Value Toggle Pin</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_next_pin">hover_value_next_pin()</td>
+<td>Runs <code>Hover Value Next Pin</code>, as its key does.</td>
+</tr>
+<tr>
+<td id="hover_value_prev_pin">hover_value_prev_pin()</td>
+<td>Runs <code>Hover Value Prev Pin</code>, as its key does.</td>
+</tr>
+</tbody>
+</table>
+
+<!-- Last update of source file -->
+
+
+              
+                
+
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        <!--
+  Copyright (c) 2016-2018 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+
+
+<!-- Application footer -->
+<footer class="md-footer">
+
+  <!-- Further information -->
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+
+        <!-- Copyright and theme information -->
+        <div class="md-footer-copyright">
+          
+          powered by
+          <a href="https://www.mkdocs.org">MkDocs</a>
+          and
+          <a href="https://squidfunk.github.io/mkdocs-material/">
+            Material for MkDocs</a>
+        </div>
+
+      <!-- Social links -->
+      
+        
+  <div class="md-footer-social">
+    
+      
+      
+        
+        
+      
+      <a href="https://www.reddit.com/r/tabletopsimulator/" target="_blank" rel="noopener" title="www.reddit.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M201.5 305.5c-13.8 0-24.9-11.1-24.9-24.6 0-13.8 11.1-24.9 24.9-24.9 13.6 0 24.6 11.1 24.6 24.9 0 13.6-11.1 24.6-24.6 24.6zM504 256c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248zm-132.3-41.2c-9.4 0-17.7 3.9-23.8 10-22.4-15.5-52.6-25.5-86.1-26.6l17.4-78.3 55.4 12.5c0 13.6 11.1 24.6 24.6 24.6 13.8 0 24.9-11.3 24.9-24.9s-11.1-24.9-24.9-24.9c-9.7 0-18 5.8-22.1 13.8l-61.2-13.6c-3-.8-6.1 1.4-6.9 4.4l-19.1 86.4c-33.2 1.4-63.1 11.3-85.5 26.8-6.1-6.4-14.7-10.2-24.1-10.2-34.9 0-46.3 46.9-14.4 62.8-1.1 5-1.7 10.2-1.7 15.5 0 52.6 59.2 95.2 132 95.2 73.1 0 132.3-42.6 132.3-95.2 0-5.3-.6-10.8-1.9-15.8 31.3-16 19.8-62.5-14.9-62.5zM302.8 331c-18.2 18.2-76.1 17.9-93.6 0-2.2-2.2-6.1-2.2-8.3 0-2.5 2.5-2.5 6.4 0 8.6 22.8 22.8 87.3 22.8 110.2 0 2.5-2.2 2.5-6.1 0-8.6-2.2-2.2-6.1-2.2-8.3 0zm7.7-75c-13.6 0-24.6 11.1-24.6 24.9 0 13.6 11.1 24.6 24.6 24.6 13.8 0 24.9-11.1 24.9-24.6 0-13.8-11-24.9-24.9-24.9z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://twitter.com/tabletopsim" target="_blank" rel="noopener" title="twitter.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://www.facebook.com/tabletopsimulator" target="_blank" rel="noopener" title="www.facebook.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+      </a>
+    
+      
+      
+        
+        
+      
+      <a href="https://www.youtube.com/user/berserkgames" target="_blank" rel="noopener" title="www.youtube.com" class="md-footer-social__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+      </a>
+    
+  </div>
+
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.fe42c31b.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.65ce87ac.min.js"></script>
+      
+    
+  </body>
+</html>
