@@ -1,4 +1,4 @@
-site_name: Tabletop Simulator API (unofficial 2.0)
+site_name: Tabletop Simulator API (Unofficial 2.0)
 theme:
   custom_dir: 'theme'
   favicon: 'img/Icon-Dice.png'
@@ -14,6 +14,10 @@ extra_css:
   - css/type_icons.css
   - css/i_icons.css
   - css/player_color_table.css
+  - css/unofficial.css
+
+hooks:
+  - fork_hooks.py
 
 markdown_extensions:
   - admonition
