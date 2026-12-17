@@ -1,4 +1,4 @@
-site_name: Tabletop Simulator API
+site_name: Tabletop Simulator API (unofficial 2.0)
 theme:
   custom_dir: 'theme'
   favicon: 'img/Icon-Dice.png'
@@ -48,7 +48,7 @@ markdown_extensions:
       permalink: true
 
 repo_name: 'GitHub Source'
-repo_url: 'https://github.com/Berserk-Games/Tabletop-Simulator-API'
+repo_url: 'https://github.com/Alver415/Tabletop-Simulator-API'
 
 
 extra:
