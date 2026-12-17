@@ -2,6 +2,8 @@
 
 Each person able to interact with objects in-game is assigned a Player Color to represent them. This is chosen when a Player picks a seat color or is assigned one by the host. Many functions refer to these Players or their hand zones, and it does so via color names. All color names are strings and are case sensitive within functions.
 
+Games support up to 16 players. Navy, Pine, Mint, Tan, Sky and Plum have no hand zones on existing tables unless a mod adds them. Grey remains the spectator color and Black the Game Master color.
+
 Each color also has an RGB value associated with it. For more information on the RGB Color standard, view the [Color section](../types.md#color).
 
 <table class="playerColorTable">
@@ -62,6 +64,36 @@ Each color also has an RGB value associated with it. For more information on the
 			<td>Pink</td>
 			<td><div style="height: 100px; width: 100px; border-style: solid; border-width: 1px; background-color: #f570ce; display: block; margin: auto;"></div></td>
 			<td>{0.96, 0.439, 0.807}</td>
+		</tr>
+		<tr>
+			<td>Navy</td>
+			<td><div style="height: 100px; width: 100px; background-color: #1F3A8B;"></div></td>
+			<td>{31 / 255, 58 / 255, 139 / 255}</td>
+		</tr>
+		<tr>
+			<td>Pine</td>
+			<td><div style="height: 100px; width: 100px; background-color: #036F4F;"></div></td>
+			<td>{3 / 255, 111 / 255, 79 / 255}</td>
+		</tr>
+		<tr>
+			<td>Mint</td>
+			<td><div style="height: 100px; width: 100px; background-color: #B4FDC0;"></div></td>
+			<td>{180 / 255, 253 / 255, 192 / 255}</td>
+		</tr>
+		<tr>
+			<td>Tan</td>
+			<td><div style="height: 100px; width: 100px; background-color: #CDAB80;"></div></td>
+			<td>{205 / 255, 171 / 255, 128 / 255}</td>
+		</tr>
+		<tr>
+			<td>Sky</td>
+			<td><div style="height: 100px; width: 100px; background-color: #4BD2FF;"></div></td>
+			<td>{75 / 255, 210 / 255, 255 / 255}</td>
+		</tr>
+		<tr>
+			<td>Plum</td>
+			<td><div style="height: 100px; width: 100px; background-color: #995380;"></div></td>
+			<td>{153 / 255, 83 / 255, 128 / 255}</td>
 		</tr>
 		<tr>
 			<td>Grey<br><i>(spectator)</i></td>

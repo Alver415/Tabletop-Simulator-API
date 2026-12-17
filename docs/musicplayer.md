@@ -4,11 +4,11 @@
 
 Variable | Description | Type
 -- | -- | :--
-loaded {: #loaded } | If all players loaded the current audioclip. Read only. | [<span class="tag boo"></span>](types.md)
+loaded {: #loaded } | Whether all players have loaded the current track. Playback can start after a 15-second wait while this is still false. Read only. | [<span class="tag boo"></span>](types.md)
 player_status {: #player_status } | The current state of the music player. Read only. <br/>Options: "Stop", "Play", "Loading", "Ready". | [<span class="tag str"></span>](types.md)
-playlistIndex {: #playlistIndex } |  <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [playlist_index](#playlist_index)_.</p>Current index of the playlist. `-1` if no playlist audioclip is playing. | [<span class="tag int"></span>](types.md)
+playlistIndex {: #playlistIndex } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [playlist_index](#playlist_index)_.</p>Current index of the playlist. `-1` if no playlist audioclip is playing. | [<span class="tag int"></span>](types.md)
 playlist_index {: #playlist_index } | Current index of the playlist. `-1` if no playlist audioclip is playing. | [<span class="tag int"></span>](types.md)
-repeat_track {: #repeat_track } | If the current audioclip should be repeated.  | [<span class="tag boo"></span>](types.md)
+repeat_track {: #repeat_track } | If the current audioclip should be repeated. | [<span class="tag boo"></span>](types.md)
 shuffle {: #shuffle } | If the playlist should play shuffled. | [<span class="tag boo"></span>](types.md)
 
 ##Function Summary
@@ -17,14 +17,14 @@ Functions that interact with the in-game music player.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-getCurrentAudioclip() | Gets the currently loaded audioclip. | [<span class="ret tab"></span>](types.md)| [:i:](#getcurrentaudioclip)
-getPlaylist() | Gets the current playlist. | [<span class="ret tab"></span>](types.md)| [:i:](#getplaylist)
-pause() | Pauses currently playing audioclip. Returns true if the music player is paused, otherwise returns false. | [<span class="ret boo"></span>](types.md)| [:i:](#pause)
+getCurrentAudioclip() | Gets the currently loaded audioclip. | [<span class="ret tab"></span>](types.md) | [:i:](#getcurrentaudioclip)
+getPlaylist() | Gets the current playlist. | [<span class="ret tab"></span>](types.md) | [:i:](#getplaylist)
+pause() | Pauses currently playing audioclip. Returns true if the music player is paused, otherwise returns false. | [<span class="ret boo"></span>](types.md) | [:i:](#pause)
 play() | Plays currently loaded audioclip. Returns true if the music player is playing, otherwise returns false. | [<span class="ret boo"></span>](types.md) | [:i:](#play)
-setCurrentAudioclip() | Sets the audioclip to be loaded. | [<span class="ret boo"></span>](types.md)| [:i:](#setcurrentaudioclip)
-setPlaylist() | Sets the current playlist. | [<span class="ret boo"></span>](types.md)| [:i:](#setplaylist)
-skipBack() | Skips to the beginning of the audioclip or if the play time is less than 3 seconds to the previous audioclip in playlist if possible. Returns true if skip was successful, otherwise returns false. | [<span class="ret boo"></span>](types.md)| [:i:](#skipback)
-skipForward() | Skips to the next audioclip in playlist if possible. Returns true if skip was successful, otherwise returns false. | [<span class="ret boo"></span>](types.md)| [:i:](#skipforward) | [<span class="ret boo"></span>](types.md)| [:i:](#setplaylist)
+setCurrentAudioclip() | Sets the audioclip to be loaded. | [<span class="ret boo"></span>](types.md) | [:i:](#setcurrentaudioclip)
+setPlaylist([<span class="tag tab"></span>](types.md) parameters) | Sets the current playlist. | [<span class="ret boo"></span>](types.md) | [:i:](#setplaylist)
+skipBack() | Skips to the beginning of the audioclip or if the play time is less than 3 seconds to the previous audioclip in playlist if possible. Returns true if skip was successful, otherwise returns false. | [<span class="ret boo"></span>](types.md) | [:i:](#skipback)
+skipForward() | Skips to the next audioclip in playlist if possible. Returns true if skip was successful, otherwise returns false. | [<span class="ret boo"></span>](types.md) | [:i:](#skipforward)
 
 ---
 
@@ -130,7 +130,7 @@ Returns `true` if the music player is/was playing, otherwise `false`.
 !!!example
     Set the current playlist to include three pieces of music.
     ``` Lua
-    MusicPlayer.setCurrentAudioclip({
+    MusicPlayer.setPlaylist({
         {
             url = "https://domain.example/path/to/clip.mp3",
             title = "Example"

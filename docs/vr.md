@@ -107,11 +107,13 @@ There are some actions deemed "Mandatory" that you will need to assign (Grab and
 * `Display Tooltips` on the same binding as Enable Movement
 
 Touchpad for context actions:
+
 * `North/South/East/West/Center Touch` on relevant Touchpad Touch
 * `North/South/East/West/Center Click` on relevant Touchpad Click
 * `Pad Click` on touchpad use as button : click
 
 Joystick for context actions:
+
 * `North/South/East/West Touch + Click` on joystick directions
 * `Center Click` & `Pad Click` on joystick click (use as button)
 * `Center Touch` on joystick touch (use as button)
@@ -141,6 +143,7 @@ bind vr_left_pad_north !vr_ui_floating
 bind vr_left_pad_east add vr_mode_ui_attachment 1 3
 ```
 This sets the left pad to:
+
 * left on the pad (west) emulates a keypress: 1 on the numeric keypad, i.e. `Scripting 1`
 * up on the pad (north) toggles whether the UI screen will be on the wall or floating in world space.
 * right on the pad (east) will cycle the UI screen attachment when it is not on the wall: floating above the table, attached to left controller, attached to right controller.

@@ -39,7 +39,7 @@ There are two special variables: `autoexec` and `bootexec`; these are text varia
 `autoexec` will be executed every time you arrive at the main menu in TTS, while `bootexec` is only executed once, when TTS first starts up.  Note that the game resets every time you go back to the main menu, so if you want to affect any settings / add bindings / etc you need to do it in `autoexec`
 
 Example `bootexec`:
-``` bash
+``` console
 # Host a game for 8 players using default server name and password
 host_game 8
 
@@ -54,7 +54,7 @@ chat_tab_system
 ```
 
 Example `autoexec`:
-``` bash
+``` console
 # Make easier to type versions of spectator_camera_ commands.
 # i.e. cam_load instead of spectator_camera_load
 alias cam_* spectator_camera_*
@@ -94,15 +94,15 @@ ui_button 3 600 -60 cam_load 3
 * `#` - At the start of a line is used for comments; the line will be ignored.
 * `:` - At the start of a line is used to specify a label, which may be skipped to with the `skip` command.
 * `{` and `}` - If you surround a variable with these then it will be evaluated during the script execution; you may add additional braces to delay evaluation.  Whenever a command being executed has braces in its parameters it will either strip one layer off (if there is more than one), or evaluate the enclosed variable (if there is only one layer); e.g. `{{hovered}}` will become `{hovered}`, whereas `{hovered}` will become the component currently under the mouse pointer.  You can see this used in the above `autoexec`.  Another example; say you wanted a binding which could add a binding to another key.  We add this line to the `autoexec`:
-``` bash
+``` console
 bind right_shift bind right_control spectator_camera_target {{{hovered}}}
 ```
 When the `autoexec` is executed and the first `bind` is called, the first layer of braces will be removed, so the command bound to right shift will be:
-``` bash
+``` console
 bind right_control spectator_camera_target {{hovered}}
 ```
 Then when you hit right shift, it will resolve so that the command bound to right control is:
-``` bash
+``` console
 spectator_camera_target {hovered}
 ```
 Now when you hit right control while hovering over the object, the hovered object will be evaulated and passed to `spectator_camera_target`.
@@ -117,7 +117,7 @@ The `wait` command will pause the script for the specified number of seconds.  I
 Finally, the `exit` command will cause the script to stop executing.
 
 Example `autoexec`:
-``` bash
+``` console
 @@ # silence script
 
 

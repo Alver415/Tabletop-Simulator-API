@@ -2,6 +2,10 @@ This page describes how our [Official Atom Plugin](atom.md) API works so that yo
 
 Communication between the editor and TTS occurs via two localhost TCP connections: one where TTS listens for messages and one where the editor listens for messages. All communication messages are JSON.
 
+## API definition
+
+This JSON file holds the API details, and should be used if you want to provide autocompletions: [tabletop-simulator-api.json](https://raw.githubusercontent.com/Berserk-Games/Tabletop-Simulator-API/master/tabletop-simulator-api.json)
+
 ##Atom as the Server
 
 The following are messages the editor plugin listens for and handles.
@@ -11,7 +15,7 @@ The following are messages the editor plugin listens for and handles.
 
 ###Pushing New Object
 
-When clicking on "Scripting Editor" in the right click contextual menu in TTS for an object that doesn't have a Lua Script yet, TTS will send a JSON message with an ID of 0 and data for the object. The Atom plugin will open a new tab for this Object. If TTS is unable to connect to an external editor, e.g. if Atom is not running, then TTS falls back to the in-game editor.
+When clicking on "Script Editor" in the right click contextual menu in TTS for an object that doesn't have a Lua Script yet, TTS will send a JSON message with an ID of 0 and data for the object. The Atom plugin will open a new tab for this Object. If TTS is unable to connect to an external editor, e.g. if Atom is not running, then TTS falls back to the in-game editor.
 
 ```JSON
 {

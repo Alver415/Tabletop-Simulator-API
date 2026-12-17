@@ -24,36 +24,37 @@ team {: #team } | [<span class="tag str"></span>](../types.md) | The team of the
 Function Name | Return | Description | &nbsp;
 -- | -- | -- | --
 attachCameraToObject([<span class="tag tab"></span>](../types.md) parameters) | [<span class="ret boo"></span>](../types.md) | Makes a Player's camera follow an Object. | [:i:](#attachcameratoobject)
-broadcast([<span class="tag str"></span>](../types.md) message, [<span class="tag col"></span>](../types.md) message_color) | [<span class="ret boo"></span>](../types.md) | Print message on Player's screen and their game chat log. | [:i:](#broadcast)
+broadcast([<span class="tag str"></span>](../types.md) message, [<span class="tag col"></span>](../types.md#color) message_color) | [<span class="ret boo"></span>](../types.md) | Print message on Player's screen and their game chat log. | [:i:](#broadcast)
 changeColor([<span class="tag str"></span>](../types.md) player_color) | [<span class="ret boo"></span>](../types.md) | Changes player to this [Player Color](colors.md). | [:i:](#changecolor)
-clearSelectedObjects() {: #clearselectedobjects data-toc-label="clearSelectedObjects()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Clears a player's current selection. |
+clearSelectedObjects() {: #clearselectedobjects data-toc-label="clearSelectedObjects()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Clears a player's current selection.
 copy([<span class="tag tab"></span>](../types.md) objects) | [<span class="ret boo"></span>](../types.md) | Makes the Player take the Copy action with the specified Objects. | [:i:](#copy)
 drawHandStash() | [<span class="ret boo"></span>](../types.md) | Draws all the cards in the players hand stash into their hand. | [:i:](#drawhandstash)
-getHandCount() {: #gethandcount data-toc-label="getHandCount()" data-toc-child-of="function-details" } | [<span class="ret int"></span>](../types.md) | Number of [hand zones](https://kb.tabletopsimulator.com/host-guides/player-hands/) owned by this color. |
+getHandCount() {: #gethandcount data-toc-label="getHandCount()" data-toc-child-of="function-details" } | [<span class="ret int"></span>](../types.md) | Number of [hand zones](https://kb.tabletopsimulator.com/host-guides/player-hands/) owned by this color.
 getHandObjects([<span class="tag int"></span>](../types.md) hand_index) | [<span class="ret tab"></span>](../types.md) | Objects that are in this [hand zone](https://kb.tabletopsimulator.com/host-guides/player-hands/). | [:i:](#gethandobjects)
-getHandTransform([<span class="tag int"></span>](../types.md) hand_index)| [<span class="ret tab"></span>](../types.md) | Returns a Table of data on this [hand zone](https://kb.tabletopsimulator.com/host-guides/player-hands/). | [:i:](#gethandtransform)
-getHoldingObjects() {: #getholdingobjects data-toc-label="getHoldingObjects()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Objects a Player is holding in their hand. |
-getHoverObject() {: #gethoverobject data-toc-label="getHoverObject()" data-toc-child-of="function-details" } | [<span class="ret obj"></span>](../types.md) | Object that the Player's pointer is hovering over. |
-getPointerPosition() {: #getpointerposition data-toc-label="getPointerPosition()" data-toc-child-of="function-details" } | [<span class="ret vec"></span>](../types.md#vector) | Player's pointer coordinates. |
-getPointerRotation() {: #getpointerrotation data-toc-label="getPointerRotation()" data-toc-child-of="function-details" } | [<span class="ret flo"></span>](../types.md) | Player's pointer rotation on Y axis. |
-getSelectedObjects() {: #getselectedobjects data-toc-label="getSelectedObjects()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Objects that the Player has selected with an area selection. |
-kick() {: #kick data-toc-label="kick()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Kicks Player out of the room. |
+getHandTransform([<span class="tag int"></span>](../types.md) hand_index) | [<span class="ret tab"></span>](../types.md) | Returns a Table of data on this [hand zone](https://kb.tabletopsimulator.com/host-guides/player-hands/). | [:i:](#gethandtransform)
+getHoldingObjects() {: #getholdingobjects data-toc-label="getHoldingObjects()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Objects a Player is holding in their hand.
+getHoverObject() {: #gethoverobject data-toc-label="getHoverObject()" data-toc-child-of="function-details" } | [<span class="ret obj"></span>](../types.md) | Object that the Player's pointer is hovering over.
+getPointerPosition() {: #getpointerposition data-toc-label="getPointerPosition()" data-toc-child-of="function-details" } | [<span class="ret vec"></span>](../types.md#vector) | Player's pointer coordinates.
+getPointerRotation() {: #getpointerrotation data-toc-label="getPointerRotation()" data-toc-child-of="function-details" } | [<span class="ret flo"></span>](../types.md) | Player's pointer rotation on Y axis.
+getSelectedObjects() {: #getselectedobjects data-toc-label="getSelectedObjects()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Objects that the Player has selected with an area selection.
+hasHandStash() {: #hashandstash data-toc-label="hasHandStash()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Whether the player's primary hand has a hand stash, which [drawHandStash()](#drawhandstash) would draw.
+kick() {: #kick data-toc-label="kick()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Kicks Player out of the room.
 lookAt([<span class="tag tab"></span>](../types.md) parameters) | [<span class="ret boo"></span>](../types.md) | Moves a Player's camera, forcing 3'rd person camera mode. | [:i:](#lookat)
-mute() {: #mute data-toc-label="mute()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Mutes or unmutes Player, preventing/allowing voice chat. |
-paste([<span class="tag vec"></span>](../types.md) position) | [<span class="ret boo"></span>](../types.md) | Makes the Player take the Paste action at the specified position | [:i:](#paste)
-pingTable([<span class="tag vec"></span>](../types.md#vector) position) {: #pingtable data-toc-label="pingTable(...)" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Emulates the player using the ping tool at the given position (tapping Tab). |
+mute() {: #mute data-toc-label="mute()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Mutes or unmutes Player, preventing/allowing voice chat.
+paste([<span class="tag vec"></span>](../types.md#vector) position) | [<span class="ret boo"></span>](../types.md) | Makes the Player take the Paste action at the specified position | [:i:](#paste)
+pingTable([<span class="tag vec"></span>](../types.md#vector) position) {: #pingtable data-toc-label="pingTable(...)" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Emulates the player using the ping tool at the given position (tapping Tab).
 print([<span class="tag str"></span>](../types.md) message, [<span class="tag col"></span>](../types.md#color) message_color) | [<span class="ret boo"></span>](../types.md) | Prints a message into the Player's game chat. | [:i:](#print)
-promote() {: #promote data-toc-label="promote()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Promotes/demotes a Player. Promoted players have access to most host privileges. |
+promote() {: #promote data-toc-label="promote()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Promotes/demotes a Player. Promoted players have access to most host privileges.
 setCameraMode([<span class="tag str"></span>](../types.md) camera_mode) | [<span class="ret boo"></span>](../types.md) | Sets the player's camera mode. Camera modes available: "ThirdPerson", "FirstPerson", "TopDown". | [:i:](#setcameramode)
 setHandStashLocation([<span class="tag vec"></span>](../types.md#vector) position, [<span class="tag int"></span>](../types.md) rotation) | [<span class="ret boo"></span>](../types.md) | Sets the location of the hand stash within the players primary hand. | [:i:](#sethandstashlocation)
 setHandTransform([<span class="tag tab"></span>](../types.md) parameters, [<span class="tag int"></span>](../types.md) hand_index) | [<span class="ret boo"></span>](../types.md) | Sets transform elements of a hand zone. | [:i:](#sethandtransform)
 setUITheme([<span class="tag str"></span>](../types.md) theme) | [<span class="ret boo"></span>](../types.md) | Sets the UI theme for the player. | [:i:](#setuitheme)
 showInfoDialog([<span class="tag str"></span>](../types.md) info) | [<span class="ret boo"></span>](../types.md) | Displays `info` string to player in the message box dialog. | [:i:](#showinfodialog)
-showConfirmDialog([<span class="tag str"></span>](../types.md) info, [<span class="tag fun"></span>](../types.md) callback) | [<span class="ret boo"></span>](../types.md) | Displays `info` string to player in the message box dialog, and executes `callback` if they click `OK`. | [:i:](#showconfirmdialog)
-showInputDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag str"></span>](../types.md) default_text, [<span class="tag fun"></span>](../types.md) callback) | [<span class="ret boo"></span>](../types.md) | Shows the text input dialog to the player, and executes `callback` if they click `OK`. | [:i:](#showinputdialog)
-showMemoDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag str"></span>](../types.md) default_text, [<span class="tag fun"></span>](../types.md) callback) | [<span class="ret boo"></span>](../types.md) | Shows the memo input dialog (large text input) to the player, and executes `callback` if they click `OK`. | [:i:](#showmemodialog)
-showOptionsDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag tab"></span>](../types.md) options, [<span class="tag int"></span>](../types.md) default_value, [<span class="tag fun"></span>](../types.md) callback) | [<span class="ret boo"></span>](../types.md) | Shows the dropdown options dialog to the player, and executes `callback` if they click `OK`. | [:i:](#showoptionsdialog)
-showColorDialog([<span class="tag col"></span>](../types.md) default_color, [<span class="tag fun"></span>](../types.md) callback) | [<span class="ret boo"></span>](../types.md) | Shows the color picker dialog to the player with optional `default_color`, and executes `callback` if they click `OK`. | [:i:](#showcolordialog)
+showConfirmDialog([<span class="tag str"></span>](../types.md) info, [<span class="tag fun"></span>](../types.md#function) callback) | [<span class="ret boo"></span>](../types.md) | Displays `info` string to player in the message box dialog, and executes `callback` if they click `OK`. | [:i:](#showconfirmdialog)
+showInputDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag str"></span>](../types.md) default_text, [<span class="tag fun"></span>](../types.md#function) callback) | [<span class="ret boo"></span>](../types.md) | Shows the text input dialog to the player, and executes `callback` if they click `OK`. | [:i:](#showinputdialog)
+showMemoDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag str"></span>](../types.md) default_text, [<span class="tag fun"></span>](../types.md#function) callback) | [<span class="ret boo"></span>](../types.md) | Shows the memo input dialog (large text input) to the player, and executes `callback` if they click `OK`. | [:i:](#showmemodialog)
+showOptionsDialog([<span class="tag str"></span>](../types.md) description, [<span class="tag tab"></span>](../types.md) options, [<span class="tag int"></span>](../types.md) default_value, [<span class="tag fun"></span>](../types.md#function) callback) | [<span class="ret boo"></span>](../types.md) | Shows the dropdown options dialog to the player, and executes `callback` if they click `OK`. | [:i:](#showoptionsdialog)
+showColorDialog([<span class="tag col"></span>](../types.md#color) current_color, [<span class="tag fun"></span>](../types.md#function) callback, [<span class="tag tab"></span>](../types.md) options) | [<span class="ret boo"></span>](../types.md) | Shows the color picker dialog to the player, opening at `current_color`, and executes `callback` if they click `OK`. | [:i:](#showcolordialog)
 
 ---
 
@@ -271,16 +272,28 @@ Player["White"].setHandTransform(params, 2)
 [<span class="ret boo"></span>](../types.md) Sets the UI theme for the player.
 
 !!!info "setUITheme(theme)"
-    * [<span class="tag str"></span>](../types.md) **theme**: A string representing a theme.
+    * [<span class="tag str"></span>](../types.md) **theme**: A 2.0 theme (tts-theme JSON with version 1, as exported from the Theme Editor), theme text from before 2.0, or an empty string to clear the game theme.
 
 !!!tip "Theme Format"
-    You can view the expected theme format by in-game going to Menu -> Configuration -> Interface -> Theme. Select a
-    theme then press "Import/Export".
+    Pass a Tabletop Simulator 2.0 theme: JSON exported from Settings > Theme Editor, using the `tts-theme` format with `version = 1`. A theme without a version is rejected.
+    Palette roles are camelCase (for example `buttonBackground`); a role this version does not know is ignored and the rest of the theme still applies.
+    Omitted colors use the declared light/dark base (light by default). Game themes apply colors and blur only;
+    styles and scenery remain the player's choice. The player's game-theme preference controls automatic application.
+    An empty string clears the game's theme.
+    Theme text from before 2.0 (`name ...`, then lines such as `button_normal #FFC0C0`) is accepted too: it's converted to
+    today's roles, as the Theme Editor's Edit JSON import converts it. Text that is neither logs a warning and returns `false`
+    without changing the player's theme.
 
 !!!example
     Set the White player's default button background to pink.
     ``` Lua
-    Player.white.setUITheme("button_normal #FFC0C0")
+    Player.white.setUITheme(JSON.encode({
+        format = "tts-theme",
+        version = 1,
+        name = "Pink Buttons",
+        base = "light",
+        appearance = { palette = { buttonBackground = "#FFC0C0FF" } }
+    }))
     ```
 
 ### showInfoDialog(...)
@@ -373,9 +386,12 @@ Player["White"].setHandTransform(params, 2)
 
 [<span class="ret boo"></span>](../types.md) Shows the color picker dialog to the player and executes the callback if they click OK.
 
-!!!info "showColorDialog(default_color, callback)"
-    * [<span class="tag colt"></span>](../types.md) **default_color**: Optional default color.
-    * [<span class="tag fun"></span>](../types.md) **callback**: Callback to execute if they click Apply.  Will be called as `callback(color, player_color)`
+!!!info "showColorDialog(current_color, callback, options)"
+    * [<span class="tag colt"></span>](../types.md) **current_color**: Optional color the dialog opens with.
+    * [<span class="tag fun"></span>](../types.md) **callback**: Callback to execute once, if they click OK. Will be called as `callback(color, player_color)`. Not called if they cancel.
+    * [<span class="tag tab"></span>](../types.md) **options**: Optional table of further options (requires `current_color`):
+        * [<span class="tag colt"></span>](../types.md) **default_color**: The color the dialog's reset returns to. Defaults to `current_color`.
+        * [<span class="tag fun"></span>](../types.md) **on_preview**: Called as `on_preview(color, player_color)` while the player tries colors before clicking OK. If the dialog then ends without OK (they cancel, another `showColorDialog` for them replaces it, or they leave), it's called once more with `current_color`, to undo the preview.
 
 !!!example
     ``` Lua
@@ -383,5 +399,21 @@ Player["White"].setHandTransform(params, 2)
         function (color, player_color)
             dice.setColorTint(color)
         end
+    )
+    ```
+
+!!!example
+    Preview the color on the die as the player picks it, and reset to white.
+    ``` Lua
+    chosen_player.showColorDialog(dice.getColorTint(),
+        function (color, player_color)
+            dice.setColorTint(color)
+        end,
+        {
+            default_color = "White",
+            on_preview = function (color, player_color)
+                dice.setColorTint(color)
+            end,
+        }
     )
     ```

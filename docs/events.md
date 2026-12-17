@@ -74,25 +74,24 @@ onObjectCollisionStay([<span class="tag obj"></span>](types.md) registered_objec
 onObjectDestroy([<span class="tag obj"></span>](types.md) object) | Called whenever an object is about to be destroyed. | [:i:](#onobjectdestroy)
 onObjectDrop([<span class="tag str"></span>](types.md) player_color, [<span class="tag obj"></span>](types.md) object) | Called when an object is dropped by a player. | [:i:](#onobjectdrop)
 onObjectEnterContainer([<span class="tag obj"></span>](types.md) container, [<span class="tag obj"></span>](types.md) object) | Called when an object enters a container. Includes decks | [:i:](#onobjectentercontainer)
-onObjectEnterScriptingZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) {: #onobjectenterscriptingzone data-toc-label="onObjectEnterScriptingZone(...)" data-toc-child-of="universal-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [onObjectEnterZone(...)](#onobjectenterzone)_.</p> Called when an object enters a _scripting_ zone. |
+onObjectEnterScriptingZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) {: #onobjectenterscriptingzone data-toc-label="onObjectEnterScriptingZone(...)" data-toc-child-of="universal-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [onObjectEnterZone(...)](#onobjectenterzone)_.</p> Called when an object enters a _scripting_ zone.
 onObjectEnterZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) | Called when an object enters a zone. | [:i:](#onobjectenterzone)
-onObjectFlick([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color, [<span class="tag vec"></span>](types.md) impulse) | Called when a player flicks an object. | [:i:](#onobjectflick)
+onObjectFlick([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color, [<span class="tag vec"></span>](types.md#vector) impulse) | Called when a player flicks an object. | [:i:](#onobjectflick)
 onObjectHover([<span class="tag str"></span>](types.md) player_color, [<span class="tag obj"></span>](types.md) object) | Called when the object being hovered over by a player's pointer (cursor) changes. | [:i:](#onobjecthover)
 onObjectLeaveContainer([<span class="tag obj"></span>](types.md) container, [<span class="tag obj"></span>](types.md) object) | Called when an object leaves a container. | [:i:](#onobjectleavecontainer)
-onObjectLeaveScriptingZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) {: #onobjectleavescriptingzone data-toc-label="onObjectLeaveScriptingZone(...)" data-toc-child-of="universal-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [onObjectLeaveZone(...)](#onobjectleavezone)_.</p> Called when an object leaves a _scripting_ zone. |
+onObjectLeaveScriptingZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) {: #onobjectleavescriptingzone data-toc-label="onObjectLeaveScriptingZone(...)" data-toc-child-of="universal-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [onObjectLeaveZone(...)](#onobjectleavezone)_.</p> Called when an object leaves a _scripting_ zone.
 onObjectLeaveZone([<span class="tag obj"></span>](types.md) zone, [<span class="tag obj"></span>](types.md) object) | Called when an object leaves a zone. | [:i:](#onobjectleavezone)
-onObjectLoopingEffect([<span class="tag obj"></span>](types.md) object, [<span class="tag int"></span>](types.md) index) | Called whenever the looping effect of an [AssetBundle](behavior/assetbundle.md) is activated. | [:i:](#onobjectloopingeffect)
-onObjectNumberTyped([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color, [<span class="tag int"></span>](types.md) number, [<span class="tag boo"></span>](types.md) alt) | Called when a player types a number whilst hovering over an object. | [:i:](#onobjectnumbertyped)
+onObjectLoopingEffect([<span class="tag obj"></span>](types.md) object, [<span class="tag int"></span>](types.md) index) | Called whenever a looping effect is selected on an AssetBundle or Assembly. Index -1 means Off. | [:i:](#onobjectloopingeffect)
 onObjectPageChange([<span class="tag obj"></span>](types.md) object) | Called when a Custom PDF object changes page. | [:i:](#onobjectpagechange)
 onObjectPeek([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color) | Called when a player peeks at an Object. | [:i:](#onobjectpeek)
 onObjectPickUp([<span class="tag str"></span>](types.md) player_color, [<span class="tag obj"></span>](types.md) object) | Called whenever a Player picks up an Object. | [:i:](#onobjectpickup)
 onObjectRandomize([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color) | Called when an Object is randomized. Like when shuffling a deck or shaking dice. | [:i:](#onobjectrandomize)
-onObjectRotate([<span class="tag obj"></span>](types.md) object, [<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color,  [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player rotates an object. | [:i:](#onobjectrotate)
+onObjectRotate([<span class="tag obj"></span>](types.md) object, [<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color, [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player rotates an object. | [:i:](#onobjectrotate)
 onObjectSearchEnd([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color) | Called when a search is finished on a container. | [:i:](#onobjectsearchend)
 onObjectSearchStart([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color) | Called when a search is started on a container. | [:i:](#onobjectsearchstart)
 onObjectSpawn([<span class="tag obj"></span>](types.md) object) | Called when an object is spawned/created. | [:i:](#onobjectspawn)
 onObjectStateChange([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) old_state_guid) | Called after an object changes state. | [:i:](#onobjectstatechange)
-onObjectTriggerEffect([<span class="tag obj"></span>](types.md) object, [<span class="tag int"></span>](types.md) index) | Called whenever the trigger effect of an [AssetBundle](behavior/assetbundle.md) is activated. | [:i:](#onobjecttriggereffect)
+onObjectTriggerEffect([<span class="tag obj"></span>](types.md) object, [<span class="tag int"></span>](types.md) index) | Called whenever a trigger effect is activated on an AssetBundle or Assembly. | [:i:](#onobjecttriggereffect)
 onPlayerAction([<span class="tag pla"></span>](types.md) player, [Action](#onplayeraction-actions) action, [<span class="tag tab"></span>](types.md) targets) | Called when a player attempts to perform an action. | [:i:](#onplayeraction)
 onPlayerChangeColor([<span class="tag str"></span>](types.md) player_color) | Called when a player changes color or selects it for the first time. It also returns `"Grey"` if they disconnect. | [:i:](#onplayerchangecolor)
 onPlayerChangeTeam([<span class="tag str"></span>](types.md) player_color, [<span class="tag str"></span>](types.md) team) | Called when a player changes team. | [:i:](#onplayerchangeteam)
@@ -100,7 +99,7 @@ onPlayerChatTyping([<span class="tag pla"></span>](types.md) player, [<span clas
 onPlayerConnect([<span class="tag pla"></span>](types.md) player) | Called when a [Player](player/instance.md) connects to a game. | [:i:](#onplayerconnect)
 onPlayerDisconnect([<span class="tag pla"></span>](types.md) player) | Called when a [Player](player/instance.md) disconnects from a game. | [:i:](#onplayerdisconnect)
 onPlayerHandChoice([<span class="tag str"></span>](types.md) player_color, [<span class="tag str"></span>](types.md) label, [<span class="tag tab"></span>](types.md) objects, [<span class="tag boo"></span>](types.md) was_confirmed) | Called when a [Player](player/instance.md) makes a choice during a hand select mode. | [:i:](#onplayerhandchoice)
-onPlayerPing([<span class="tag pla"></span>](types.md) player, [<span class="tag vec"></span>](types.md) position, [<span class="tag obj"></span>](types.md) object) | Called when a player [pings](https://kb.tabletopsimulator.com/game-tools/line-tool/#ping) a location. | [:i:](#onplayerping)
+onPlayerPing([<span class="tag pla"></span>](types.md) player, [<span class="tag vec"></span>](types.md#vector) position, [<span class="tag obj"></span>](types.md) object) | Called when a player [pings](https://kb.tabletopsimulator.com/game-tools/line-tool/#ping) a location. | [:i:](#onplayerping)
 onPlayerTurn([<span class="tag pla"></span>](types.md) player, [<span class="tag pla"></span>](types.md) previous_player) | Called at the start of a player's turn. | [:i:](#onplayerturn)
 onSave() | Called whenever a script needs to save its state. | [:i:](#onsave)
 onScriptingButtonDown([<span class="tag int"></span>](types.md) index, [<span class="tag str"></span>](types.md) player_color) | Called when a scripting button (numpad by default) is pressed. The index range that is returned is 1-10. | [:i:](#onscriptingbuttondown)
@@ -113,12 +112,17 @@ As described above, you may declare these functions in the [Global script](intro
 
 Function Name | Description | &nbsp;
 -- | -- | --
-filterObjectEnterContainer([<span class="tag obj"></span>](types.md) container, [<span class="tag obj"></span>](types.md) object) {: #filterobjectentercontainer data-toc-label="filterObjectEnterContainer(...)" data-toc-child-of="global-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [tryObjectEnterContainer(...)](#tryobjectentercontainer)_.</p> Called when an object attempts to enter a container. |
+onObjectContactEnter([<span class="tag obj"></span>](types.md) registered_object, [<span class="tag obj"></span>](types.md) other) | Called in Global for a registered object's simplified contact enter event. | [:i:](#onobjectcontactenter)
+onObjectContactExit([<span class="tag obj"></span>](types.md) registered_object, [<span class="tag obj"></span>](types.md) other) | Called in Global for a registered object's simplified contact exit event. | [:i:](#onobjectcontactexit)
+onObjectTriggerEnter([<span class="tag obj"></span>](types.md) registered_object, [<span class="tag obj"></span>](types.md) other, [<span class="tag str"></span>](types.md) node_id, [<span class="tag tab"></span>](types.md) attachment_path) | Called in Global for a registered object's simplified trigger enter event. | [:i:](#onobjecttriggerenter)
+onObjectTriggerExit([<span class="tag obj"></span>](types.md) registered_object, [<span class="tag obj"></span>](types.md) other, [<span class="tag str"></span>](types.md) node_id, [<span class="tag tab"></span>](types.md) attachment_path) | Called in Global for a registered object's simplified trigger exit event. | [:i:](#onobjecttriggerexit)
+filterObjectEnterContainer([<span class="tag obj"></span>](types.md) container, [<span class="tag obj"></span>](types.md) object) {: #filterobjectentercontainer data-toc-label="filterObjectEnterContainer(...)" data-toc-child-of="global-event-handler-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [tryObjectEnterContainer(...)](#tryobjectentercontainer)_.</p> Called when an object attempts to enter a container.
 onZoneGroupSort([<span class="tag obj"></span>](types.md) zone, [<span class="tag tab"></span>](types.md) group, [<span class="tag boo"></span>](types.md) reversed) | Called when sorting is required for a group of objects being laid out by a layout zone. | [:i:](#onzonegroupsort)
 tryObjectEnterContainer([<span class="tag obj"></span>](types.md) container, [<span class="tag obj"></span>](types.md) object) | Called when an object attempts to enter a container. | [:i:](#tryobjectentercontainer)
 tryObjectRandomize([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color) | Called when a player attempts to randomize an Object. | [:i:](#tryobjectrandomize)
-tryObjectRotate([<span class="tag obj"></span>](types.md) object, [<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color,  [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player attempts to rotate an object. | [:i:](#tryobjectrotate)
+tryObjectRotate([<span class="tag obj"></span>](types.md) object, [<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color, [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player attempts to rotate an object. | [:i:](#tryobjectrotate)
 tryObjectStateChange([<span class="tag obj"></span>](types.md) object, [<span class="tag int"></span>](types.md) new_state_index, [<span class="tag str"></span>](types.md) player_color) | Called when an object is about to change state. | [:i:](#tryobjectstatechange)
+onObjectNumberTyped([<span class="tag obj"></span>](types.md) object, [<span class="tag str"></span>](types.md) player_color, [<span class="tag int"></span>](types.md) number, [<span class="tag boo"></span>](types.md) alt) | Called when a player types a number whilst hovering over an object. | [:i:](#onobjectnumbertyped)
 
 ### Object Event Handlers {: #object-event-handlers-summary }
 
@@ -133,12 +137,14 @@ These events pertain to the script-owner Object (accessible as `self` within the
 Function Name | Description | &nbsp;
 -- | -- | --
 filterObjectEnter([<span class="tag obj"></span>](types.md) object) | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [tryObjectEnter(...)](#tryobjectenter)_.</p> Called when an object attempts to enter the script-owner Object (container). | [:i:](#tryobjectenter)
+onContactEnter([<span class="tag obj"></span>](types.md) other) | Called on the live root object when another object starts touching its solid colliders. | [:i:](#oncontactenter)
+onContactExit([<span class="tag obj"></span>](types.md) other) | Called on the live root object when another object stops touching its solid colliders. | [:i:](#oncontactexit)
 onCollisionEnter([<span class="tag tab"></span>](types.md) collision_info) | Called when an Object starts colliding with the script-owner Object. | [:i:](#oncollisionenter)
 onCollisionExit([<span class="tag tab"></span>](types.md) collision_info) | Called when an Object stops colliding with the script-owner Object. | [:i:](#oncollisionexit)
 onCollisionStay([<span class="tag tab"></span>](types.md) collision_info) | Called **every frame** that an Object is colliding with the script-owner Object. | [:i:](#oncollisionstay)
 onDestroy() | Called when the script-owner Object is about to be destroyed. | [:i:](#ondestroy)
 onDrop([<span class="tag str"></span>](types.md) player_color) | Called when a player drops the script-owner Object. | [:i:](#ondrop)
-onFlick([<span class="tag str"></span>](types.md) player_color, [<span class="tag vec"></span>](types.md) impulse) | Called when a player flicks the script-owner Object | [:i:](#onflick)
+onFlick([<span class="tag str"></span>](types.md) player_color, [<span class="tag vec"></span>](types.md#vector) impulse) | Called when a player flicks the script-owner Object | [:i:](#onflick)
 onGroupSort([<span class="tag tab"></span>](types.md) group, [<span class="tag boo"></span>](types.md) reversed) | Called when sorting is required for a group of objects being laid out by the script-owner layout zone. | [:i:](#ongroupsort)
 onHover([<span class="tag str"></span>](types.md) player_color) | Called when a player moves their pointer (cursor) over the script-owner Object. | [:i:](#onhover)
 onNumberTyped([<span class="tag str"></span>](types.md) player_color, [<span class="tag int"></span>](types.md) number, [<span class="tag boo"></span>](types.md) alt) | Called when a player types a number whilst hovering over the script-owner Object. | [:i:](#onnumbertyped)
@@ -146,13 +152,15 @@ onPageChange() | Called when the script-owner Custom PDF's page is changed. | [:
 onPeek([<span class="tag str"></span>](types.md) player_color) | Called when a player peeks at the script-owner Object. | [:i:](#onpeek)
 onPickUp([<span class="tag str"></span>](types.md) player_color) | Called when a player picks up the script-owner Object. | [:i:](#onpickup)
 onRandomize([<span class="tag str"></span>](types.md) player_color) | Called when the script-owner Object is randomized. Like when shuffling a deck or shaking dice. | [:i:](#onrandomize)
-onRotate([<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color,  [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player rotates the script-owner Object. | [:i:](#onrotate)
+onRotate([<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color, [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player rotates the script-owner Object. | [:i:](#onrotate)
 onSearchEnd([<span class="tag str"></span>](types.md) player_color) | Called when a player finishes searches the script-owner Object. | [:i:](#onsearchend)
 onSearchStart([<span class="tag str"></span>](types.md) player_color) | Called when a player starts searching the script-owner Object. | [:i:](#onsearchstart)
 onStateChange([<span class="tag str"></span>](types.md) old_state_guid) | Called when the script-owner Object spawned as a result of an Object state change. | [:i:](#onstatechange)
-tryObjectEnter([<span class="tag obj"></span>](types.md) object) | Called when another object attempts to enter the script-owner Object (container).| [:i:](#tryobjectenter)
+tryObjectEnter([<span class="tag obj"></span>](types.md) object) | Called when another object attempts to enter the script-owner Object (container). | [:i:](#tryobjectenter)
 tryRandomize([<span class="tag str"></span>](types.md) player_color) | Called when a player attempts to randomize the script-owner Object. | [:i:](#tryrandomize)
-tryRotate([<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color,  [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player attempts to rotate the script-owner Object. | [:i:](#tryrotate)
+onTriggerEnter([<span class="tag obj"></span>](types.md) other, [<span class="tag str"></span>](types.md) node_id, [<span class="tag tab"></span>](types.md) attachment_path) | Called on the live root object when another object enters one of its Assembly trigger colliders. Runs on the host; private previews never call it. | [:i:](#ontriggerenter)
+tryRotate([<span class="tag flo"></span>](types.md) spin, [<span class="tag flo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color, [<span class="tag flo"></span>](types.md) old_spin, [<span class="tag flo"></span>](types.md) old_flip) | Called when a player attempts to rotate the script-owner Object. | [:i:](#tryrotate)
+onTriggerExit([<span class="tag obj"></span>](types.md) other, [<span class="tag str"></span>](types.md) node_id, [<span class="tag tab"></span>](types.md) attachment_path) | Called on the live root object when another object leaves an Assembly trigger collider, or either the other object or volume is disabled or removed. | [:i:](#ontriggerexit)
 tryStateChange([<span class="tag int"></span>](types.md) new_state_index, [<span class="tag str"></span>](types.md) player_color) | Called when the object is about to change state. | [:i:](#trystatechange)
 
 ---
@@ -547,50 +555,17 @@ Called when an object leaves a zone.
 
 ###onObjectLoopingEffect(...)
 
-Called whenever the looping effect of an [AssetBundle](behavior/assetbundle.md) is activated.
+Called whenever a looping effect is selected on an AssetBundle or Assembly. Index -1 means Off.
 
 !!!info "onObjectLoopingEffect(object, index)"
-	* [<span class="tag obj"></span>](types.md) **object**: AssetBundle which had its loop activated.
-	* [<span class="tag int"></span>](types.md) **index**: Index number for the loop activated.
+	* [<span class="tag obj"></span>](types.md) **object**: AssetBundle or Assembly whose loop was selected.
+	* [<span class="tag int"></span>](types.md) **index**: Zero-based loop index, or -1 for Off.
 
 ``` Lua
 function onObjectLoopingEffect(object, index)
 	print("Loop " .. index .. " activated.")
 end
 ```
-
----
-
-###onObjectNumberTyped(...)
-
-Called when a player types a number whilst hovering over an object.
-
-If you wish to prevent the default behavior (e.g. drawing a card) then you may return `true` to indicate you've handled the event yourself.
-
-!!!info "onObjectNumberTyped(object, player_color, number, alt)"
-	* [<span class="tag obj"></span>](types.md) **object**: The object the player was hovering over whilst typing a number.
-	* [<span class="tag str"></span>](types.md) **player_color**: [Player Color](player/colors.md) of the player that typed the number.
-	* [<span class="tag int"></span>](types.md) **number**: The number typed.
-	* [<span class="tag boo"></span>](types.md) **alt**: Whether the Alt key is held down.
-
-!!!example
-	Print the player color, the number they entered and the type of object being hovered over:
-	``` Lua
-	function onObjectNumberTyped(object, player_color, number)
-		print(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
-	end
-	```
-
-!!!example
-	Prevent players drawing more than 2 cards at a time:
-	``` Lua
-	function onObjectNumberTyped(object, player_color, number)
-		if object.type == 'Deck' and number > 2 then
-			print("Sorry. You can only draw a maximum of 2 cards.")
-			return true
-		end
-	end
-	```
 
 ---
 
@@ -759,10 +734,10 @@ Called after an object changes state.
 
 ###onObjectTriggerEffect(...)
 
-Called whenever the trigger effect of an [AssetBundle](behavior/assetbundle.md) is activated.
+Called whenever a trigger effect is activated on an AssetBundle or Assembly.
 
 !!!info "onObjectTriggerEffect(object, index)"
-	* [<span class="tag obj"></span>](types.md) **object**: AssetBundle object which had its trigger activated.
+	* [<span class="tag obj"></span>](types.md) **object**: AssetBundle or Assembly whose trigger was activated.
 	* [<span class="tag int"></span>](types.md) **index**: Index number for the trigger activated.
 
 ``` Lua
@@ -809,6 +784,8 @@ RotateIncrementalRight | Rotate the targets incrementally, typically clockwise a
 RotateOver | Rotate the targets 180 degrees around the scene's Y-axis.
 Select | Add the targets to the player's selection.
 Under | Move the targets underneath objects below them on table.
+RevealHand | Reveal their hand to other players.
+ConcealHand | Stop revealing their hand.
 
 !!!example
 	<p id="onplayeraction-flip-example">Prevent more than 2 objects being flipped over at a time.</p>
@@ -828,19 +805,19 @@ Under | Move the targets underneath objects below them on table.
 !!!example
 	Only allow the black player (Game Master) to delete cards and decks.
 	```lua
-		function onPlayerAction(player, action, targets)
-			if action == Player.Action.Delete and player.color ~= "Black" then
-				for _, target in ipairs(targets) do
-					if target.type ~= "Card" and target.type ~= "Deck" then
-						target.destroy()
-					end
+	function onPlayerAction(player, action, targets)
+		if action == Player.Action.Delete and player.color ~= "Black" then
+			for _, target in ipairs(targets) do
+				if target.type ~= "Card" and target.type ~= "Deck" then
+					target.destroy()
 				end
-
-				return false
 			end
 
-			return true
+			return false
 		end
+
+		return true
+	end
 	```
 
 ---
@@ -1092,8 +1069,8 @@ Called **every frame**.
 	Print a message every 180 frames.
 	``` Lua
 	local frame_count = 0
-	function onFixedUpdate()
-	frame_count = frame_count + 1
+	function onUpdate()
+		frame_count = frame_count + 1
 		if frame_count >= 180 then
 			print("180 frames passed.")
 			frame_count = 0
@@ -1105,6 +1082,71 @@ Called **every frame**.
 
 
 ## Global Event Handler Details {: data-toc-sort }
+
+###onObjectContactEnter(...)
+
+Called in Global for a registered object's simplified contact enter event.
+
+```lua
+function onLoad()
+    getObjectFromGUID('abc123').registerContacts()
+end
+
+function onObjectContactEnter(registered_object, other)
+    print(other.getGUID())
+end
+```
+
+Uses the same host-only first-Enter/last-Exit behavior as [onContactEnter](#oncontactenter). Only roots explicitly registered with [registerContacts](object.md#registercontacts) forward events to Global. Register again after loading or restarting Global; local object callbacks are independent. There is no Stay event.
+
+###onObjectContactExit(...)
+
+Called in Global for a registered object's simplified contact exit event.
+
+```lua
+function onLoad()
+    getObjectFromGUID('abc123').registerContacts()
+end
+
+function onObjectContactExit(registered_object, other)
+    print(other.getGUID())
+end
+```
+
+Uses the same host-only first-Enter/last-Exit behavior as [onContactExit](#oncontactexit). Only roots explicitly registered with [registerContacts](object.md#registercontacts) forward events to Global. Register again after loading or restarting Global; local object callbacks are independent. There is no Stay event.
+
+###onObjectTriggerEnter(...)
+
+Called in Global for a registered object's simplified trigger enter event.
+
+```lua
+function onLoad()
+    getObjectFromGUID('abc123').registerTriggers()
+end
+
+function onObjectTriggerEnter(registered_object, other, node_id, attachment_path)
+    print(other.getGUID())
+end
+```
+
+Uses the same host-only first-Enter/last-Exit behavior as [onTriggerEnter](#ontriggerenter). Only roots explicitly registered with [registerTriggers](object.md#registertriggers) forward events to Global. Register again after loading or restarting Global; local object callbacks are independent. There is no Stay event.
+
+###onObjectTriggerExit(...)
+
+Called in Global for a registered object's simplified trigger exit event.
+
+```lua
+function onLoad()
+    getObjectFromGUID('abc123').registerTriggers()
+end
+
+function onObjectTriggerExit(registered_object, other, node_id, attachment_path)
+    print(other.getGUID())
+end
+```
+
+Uses the same host-only first-Enter/last-Exit behavior as [onTriggerExit](#ontriggerexit). Only roots explicitly registered with [registerTriggers](object.md#registertriggers) forward events to Global. Register again after loading or restarting Global; local object callbacks are independent. There is no Stay event.
+
 
 ###onZoneGroupSort(...)
 
@@ -1215,6 +1257,39 @@ Called before an object changes state.  Return false to prevent the state change
 
 
 
+###onObjectNumberTyped(...)
+
+Called when a player types a number whilst hovering over an object.
+
+If you wish to prevent the default behavior (e.g. drawing a card) then you may return `true` to indicate you've handled the event yourself.
+
+!!!info "onObjectNumberTyped(object, player_color, number, alt)"
+	* [<span class="tag obj"></span>](types.md) **object**: The object the player was hovering over whilst typing a number.
+	* [<span class="tag str"></span>](types.md) **player_color**: [Player Color](player/colors.md) of the player that typed the number.
+	* [<span class="tag int"></span>](types.md) **number**: The number typed.
+	* [<span class="tag boo"></span>](types.md) **alt**: Whether the Alt key is held down.
+
+!!!example
+	Print the player color, the number they entered and the type of object being hovered over:
+	``` Lua
+	function onObjectNumberTyped(object, player_color, number)
+		print(player_color .. " typed " .. number .. " whilst hovering over a " .. object.type)
+	end
+	```
+
+!!!example
+	Prevent players drawing more than 2 cards at a time:
+	``` Lua
+	function onObjectNumberTyped(object, player_color, number)
+		if object.type == 'Deck' and number > 2 then
+			print("Sorry. You can only draw a maximum of 2 cards.")
+			return true
+		end
+	end
+	```
+
+---
+
 ## Object Event Handler Details
 
 ###onCollisionEnter(...)
@@ -1309,6 +1384,58 @@ end
 
 ---
 
+
+###onContactEnter(...)
+
+Called on the live root object when another object starts touching its solid colliders.
+
+```lua
+function onContactEnter(other)
+    print(other.getGUID())
+end
+```
+
+One Enter is sent when the first collider pair touches, and one Exit after the last pair separates. Attachments count as part of their live root; their own scripts are dormant. Events run only on the host. Trigger volumes instead use [onTriggerEnter](#ontriggerenter).
+
+Exit/reenter in the same physics step is coalesced. Disabling, deleting or reparenting a collider also releases its contact. When the other object is disabled or destroyed, Exit runs before its Lua object is torn down: read its GUID inside the callback instead of retaining the object. A removed receiving object does not run its own Exit callbacks. Debugger-paused callbacks follow normal Lua queuing and may run after destruction.
+
+There is no Stay event. Adding/replacing/removing these functions at runtime affects subsequent events, without replaying existing contacts. Global scripts explicitly register each object with [registerContacts](object.md#registercontacts). Use [onCollisionEnter](#oncollisionenter) when you need the existing detailed collision information.
+
+###onContactExit(...)
+
+Called on the live root object when another object stops touching its solid colliders.
+
+```lua
+function onContactExit(other)
+    print(other.getGUID())
+end
+```
+
+One Enter is sent when the first collider pair touches, and one Exit after the last pair separates. Attachments count as part of their live root; their own scripts are dormant. Events run only on the host. Trigger volumes instead use [onTriggerEnter](#ontriggerenter).
+
+Exit/reenter in the same physics step is coalesced. Disabling, deleting or reparenting a collider also releases its contact. When the other object is disabled or destroyed, Exit runs before its Lua object is torn down: read its GUID inside the callback instead of retaining the object. A removed receiving object does not run its own Exit callbacks. Debugger-paused callbacks follow normal Lua queuing and may run after destruction.
+
+There is no Stay event. Adding/replacing/removing these functions at runtime affects subsequent events, without replaying existing contacts. Global scripts explicitly register each object with [registerContacts](object.md#registercontacts). Use [onCollisionEnter](#oncollisionenter) when you need the existing detailed collision information.
+
+###onTriggerEnter(...)
+
+Called on the live root object when another object enters one of its Assembly trigger colliders. Runs on the host; private previews never call it.
+
+The trigger collider must be enabled. One call is made per overlapping object and trigger node, even when that object has multiple colliders. Attachments use the root script because their own scripts are dormant.
+
+```lua
+function onTriggerEnter(other, node_id, attachment_path)
+    print(other.getName() .. ' entered ' .. node_id)
+end
+```
+
+`node_id` is the collider object’s stable `HierarchyId`. `attachment_path` is an array of one-based `ChildObjects` indices from the live root to that collider object; it is empty when the root itself is the collider. Imported source bindings do not change this authored path. Indices reflect the current attachment hierarchy and may change after editing it. There is no Stay event. Dynamic handler changes apply to future events without replaying existing overlaps. Global scripts explicitly register the root with [registerTriggers](object.md#registertriggers).
+
+###onTriggerExit(...)
+
+Called on the live root object when another object leaves an Assembly trigger collider, or either the other object or volume is disabled or removed.
+
+Uses the same arguments and attachment path as [onTriggerEnter](#ontriggerenter). Exit occurs after the other object’s last collider leaves the volume. Exit/reenter within the same physics step is coalesced. Destruction Exit runs while the other object is still readable; capture its GUID inside the callback. Debugger-paused callbacks follow normal Lua queuing and may run after destruction. A removed receiving object does not run its own Exit callbacks.
 
 ###onDestroy()
 

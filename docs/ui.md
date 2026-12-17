@@ -1,3 +1,5 @@
+For Visual UI documents, use [VisualUI](visualui.md). Legacy XML uses `UI` and `self.UI`.
+
 UI, a static global class AND an Object class. It is the method to interact with custom UI elements. It allows you to read/write attributes of elements defined in the XML of the UI. It also allows you to receive information from various inputs (like buttons) on-screen and on objects.
 
 !!!attention
@@ -50,11 +52,11 @@ loading {: #loading } | Indicates whether (the server) has finished loading all 
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-getAttribute([<span class="tag str"></span>](types.md) id, [<span class="tag str"></span>](types.md) attribute) | Obtains the value of a specified attribute of a UI element. | [<span class="ret var"></span>](types.md) | [:i:](#getattribute)
+getAttribute([<span class="tag str"></span>](types.md) id, [<span class="tag str"></span>](types.md) attribute) | Obtains the value of a specified attribute of a UI element. | [<span class="ret str"></span>](types.md) | [:i:](#getattribute)
 getAttributes([<span class="tag str"></span>](types.md) id) | Returns the attributes and their values of a UI element. | [<span class="ret tab"></span>](types.md) | [:i:](#getattributes)
 getCustomAssets() | Returns a table/array of [custom assets](#setcustomassets-custom-assets). | [<span class="ret tab"></span>](types.md) | [:i:](#getcustomassets)
 getValue([<span class="tag str"></span>](types.md) id) | Obtains the value between elements tags, like: `<Text>ValueToGet</Text>` | [<span class="ret str"></span>](types.md) | [:i:](#getvalue)
-getXml() {: #getxml data-toc-label="getXml()" data-toc-child-of="function-details" } | Returns the contents of the current UI formatted as XML. | [<span class="ret str"></span>](types.md) |
+getXml() {: #getxml data-toc-label="getXml()" data-toc-child-of="function-details" } | Returns the contents of the current UI formatted as XML. | [<span class="ret str"></span>](types.md)
 getXmlTable() | Returns the contents of the current UI formatted as a table. | [<span class="ret tab"></span>](types.md) | [:i:](#getxmltable)
 hide([<span class="tag str"></span>](types.md) id) | Hides the given UI element. Unlike the "active" attribute, hide triggers animations. | [<span class="ret boo"></span>](types.md) | [:i:](#hide)
 setAttribute([<span class="tag str"></span>](types.md) id, [<span class="tag str"></span>](types.md) attribute, [<span class="tag var"></span>](types.md) value) | Sets the value of a specified attribute of a UI element. | [<span class="ret boo"></span>](types.md) | [:i:](#setattribute)
@@ -416,3 +418,5 @@ self.UI.show("testElement")
 ```
 
 ---
+
+

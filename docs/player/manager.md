@@ -6,8 +6,8 @@
 
 Function Name | Return | Description | &nbsp;
 -- | -- | -- | --
-getAvailableColors() {: #getavailablecolors data-toc-label="getAvailableColors()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Returns a table of strings of every valid seat color at the current table. Returned colors are in the default order. |
-getColors() {: #getcolors data-toc-label="getColors()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Returns a table of strings of every possible seat color. Returned colors are in the default order. |
+getAvailableColors() {: #getavailablecolors data-toc-label="getAvailableColors()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Returns a table of strings of every valid seat color at the current table. Returned colors are in the default order.
+getColors() {: #getcolors data-toc-label="getColors()" data-toc-child-of="function-details" } | [<span class="ret tab"></span>](../types.md) | Returns a table of strings of every possible seat color. Returned colors are in the default order.
 getPlayers() | [<span class="ret tab"></span>](../types.md) | Returns a table of all [Player instances](instance.md). | [:i:](#getplayers)
 getSpectators() | [<span class="ret tab"></span>](../types.md) | Returns a table of all spectator (Grey) [Player instances](instance.md). | [:i:](#getspectators)
 

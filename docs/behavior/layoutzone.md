@@ -5,7 +5,7 @@ The LayoutZone behavior is present on [Layout Zones](https://kb.tabletopsimulato
 Function Name | Return | Description
 -- | -- | --
 getOptions() {: #getoptions data-toc-label="getOptions()" data-toc-child-of="functions" } | [<span class="ret tab"></span>](../types.md) | Returns the layout zones [options](#options).
-layout() {: #layout data-toc-label="layout()" data-toc-child-of="functions" } | [<span class="ret boo"></span>](../types.md) | Causes the layout zone to (re)layout.
+layout() {: #layout data-toc-label="layout()" data-toc-child-of="functions" } | [<span class="ret boo"></span>](../types.md) | Rebuilds groups from the eligible objects in the zone using [`max_objects_per_new_group`](#max_objects_per_new_group). In automatic mode, dropping an object onto a member of an existing group targets that group.
 setOptions([<span class="tag tab"></span>](../types.md) options) {: #setoptions data-toc-label="setOptions(...)" data-toc-child-of="functions" } | [<span class="ret boo"></span>](../types.md) | Sets the layout zone's [options](#options). If an option is not included in the table, then the zone's value for that option will remain unchanged.
 
 !!!example
@@ -29,8 +29,8 @@ horizontal_group_padding {: #horizontal_group_padding } | [<span class="tag flo"
 horizontal_spread {: #horizontal_spread } | [<span class="tag flo"></span>](../types.md) | How far each object in a group is moved horizontally from the previous object.
 instant_refill {: #instant_refill } | [<span class="tag boo"></span>](../types.md) | When enabled, if ever a group is picked up or removed the rest of the layout will trigger to fill in the gap
 manual_only {: #manual_only } | [<span class="tag boo"></span>](../types.md) | The zone will not automatically lay out objects: it must be triggered manually.
-max_objects_per_group {: #max_objects_per_group } | [<span class="tag int"></span>](../types.md) | Each group in the zone may not contain more than this number of objects.
-max_objects_per_new_group {: #max_objects_per_new_group } | [<span class="tag int"></span>](../types.md) | When new objects are added to a zone, they will be gathered into groups of this many objects.
+max_objects_per_group {: #max_objects_per_group } | [<span class="tag int"></span>](../types.md) | Maximum group size when adding to an existing group. At 0, objects can be added while the group fits within the available width or depth in the zone's layout direction.
+max_objects_per_new_group {: #max_objects_per_new_group } | [<span class="tag int"></span>](../types.md) | Maximum number of objects placed in each new group. At 0, the zone uses the available width or depth in its layout direction.
 meld_direction {: #meld_direction } | [<span class="tag int"></span>](../types.md) | The direction the objects within a group will expand into.
 meld_reverse_sort {: #meld_reverse_sort } | [<span class="tag boo"></span>](../types.md) | When enabled the sort order inside a group is reversed
 meld_sort {: #meld_sort } | [<span class="tag int"></span>](../types.md) | How groups are sorted internally.

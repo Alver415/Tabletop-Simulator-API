@@ -14,9 +14,9 @@ page_offset {: #page_offset } | [<span class="tag int"></span>](../types.md) | T
 Function Name | Return | Description  | &nbsp;
 -- | -- | -- | --
 clearHighlight() {: #clearhighlight data-toc-label="clearHighlight()" data-toc-child-of="function-details" } | [<span class="ret boo"></span>](../types.md) | Clears the current highlight.
-getPage([<span class="tag boo"></span>](../types.md) offsetPageNumbering)  | [<span class="ret int"></span>](../types.md) | Gets the current page of the PDF. | [:i:](#getpage)
-setHighlight([<span class="tag flo"></span>](../types.md) x1, [<span class="tag flo"></span>](../types.md) y1, [<span class="tag flo"></span>](../types.md) x2, [<span class="tag flo"></span>](../types.md) y2) | [<span class="ret boo"></span>](../types.md) | Set highlight box on current page.| [:i:](#sethighlight)
-setPage([<span class="tag int"></span>](../types.md) page, [<span class="tag boo"></span>](../types.md) offsetPageNumbering) | [<span class="ret boo"></span>](../types.md) | Set current page.| [:i:](#setpage)
+getPage([<span class="tag boo"></span>](../types.md) offsetPageNumbering) | [<span class="ret int"></span>](../types.md) | Gets the current page of the PDF. | [:i:](#getpage)
+setHighlight([<span class="tag flo"></span>](../types.md) x1, [<span class="tag flo"></span>](../types.md) y1, [<span class="tag flo"></span>](../types.md) x2, [<span class="tag flo"></span>](../types.md) y2) | [<span class="ret boo"></span>](../types.md) | Set highlight box on current page. | [:i:](#sethighlight)
+setPage([<span class="tag int"></span>](../types.md) page, [<span class="tag boo"></span>](../types.md) offsetPageNumbering) | [<span class="ret boo"></span>](../types.md) | Set current page. | [:i:](#setpage)
 
 ---
 

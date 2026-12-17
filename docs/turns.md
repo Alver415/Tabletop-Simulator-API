@@ -6,7 +6,7 @@ Example usage: `Turns.reverse_order = true`.
 
 Variable | Description | Type
 -- | -- | :--
-enable {: #enable } | Enable/disable the turns system.  | [<span class="tag boo"></span>](types.md)
+enable {: #enable } | Enable/disable the turns system. | [<span class="tag boo"></span>](types.md)
 type {: #type } | If the turn order is automatic or custom. 1=auto, 2=custom. | [<span class="tag int"></span>](types.md)
 order {: #order } | A table of strings, representing the player turn order. | [<span class="tag tab"></span>](types.md)
 reverse_order {: #reverse_order } | Enable/disable reversing turn rotation direction. | [<span class="tag boo"></span>](types.md)

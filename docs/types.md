@@ -10,11 +10,11 @@ Tag | Type | Description | Example
 [<span class="tag boo"></span>](types.md) | bool | `true` or `false` value. | `#!lua true`
 [<span class="tag str"></span>](types.md) | string | A series of characters. | `#!lua "Hello."`
 [<span class="tag tab"></span>](types.md) | table | A container with keys and values. | `#!lua {["key"]="value", true, 5}`
-[<span class="tag vec"></span>](types.md) | vector | See section [Vector](#vector) for more info. |
-[<span class="tag col"></span>](types.md) | color | See section [Color](#color) for more info. |
+[<span class="tag vec"></span>](types.md) | Vector | See section [Vector](#vector) for more info. |
+[<span class="tag col"></span>](types.md) | Color | See section [Color](#color) for more info. |
 [<span class="tag fun"></span>](types.md) | function | See section [Function](#function) for more info. |
-[<span class="tag obj"></span>](types.md) | object | An in-game physical Object. Sometimes Global. | `#!lua Global or self`
-[<span class="tag pla"></span>](types.md) | player | An in-game Player. See [Player](player/instance.md) for more info. | `#!lua Player["White"]`
+[<span class="tag obj"></span>](types.md) | Object | An in-game physical Object. Sometimes Global. | `#!lua Global or self`
+[<span class="tag pla"></span>](types.md) | Player | An in-game Player. See [Player](player/instance.md) for more info. | `#!lua Player["White"]`
 [<span class="tag var"></span>](types.md) | variable | A combination of other types. |
 
 See below for more info.

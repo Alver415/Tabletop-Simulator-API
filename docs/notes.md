@@ -9,7 +9,7 @@ Functions that interact with the in-game notebook tabs.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-addNotebookTab([<span class="tag tab"></span>](types.md) parameters) | Adds a notebook tab, returning its index. | [<span class="ret int"></span>](types.md) | [:i:](#addnotebooktab)
+addNotebookTab([<span class="tag tab"></span>](types.md) parameters) | Adds a notebook tab, returning the number of tabs after insertion. | [<span class="ret int"></span>](types.md) | [:i:](#addnotebooktab)
 editNotebookTab([<span class="tag tab"></span>](types.md) parameters) | Edit an existing Tab in the notebook. | [<span class="ret boo"></span>](types.md) | [:i:](#editnotebooktab)
 getNotebookTabs() | Returns Table containing data on all tabs in the notebook. | [<span class="ret tab"></span>](types.md) | [:i:](#getnotebooktabs)
 removeNotebookTab([<span class="tag int"></span>](types.md) index) | Remove a notebook tab. | [<span class="ret boo"></span>](types.md) | [:i:](#removenotebooktab)
@@ -19,7 +19,7 @@ Functions that interact with the on-screen notes (lower right corner of screen).
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-getNotes() {: #getnotes data-toc-label="getNotes()" data-toc-child-of="notes-function-details" } | Returns the contents of the on-screen notes section. | [<span class="ret str"></span>](types.md) |
+getNotes() {: #getnotes data-toc-label="getNotes()" data-toc-child-of="notes-function-details" } | Returns the contents of the on-screen notes section. | [<span class="ret str"></span>](types.md)
 setNotes([<span class="tag str"></span>](types.md) notes) | Replace the text in the notes window with the string. | [<span class="ret boo"></span>](types.md) | [:i:](#setnotes)
 
 ---
@@ -32,23 +32,28 @@ setNotes([<span class="tag str"></span>](types.md) notes) | Replace the text in 
 
 ####addNotebookTab(...)
 
-[<span class="ret int"></span>](types.md) Add a new notebook tab. If it failed to create a new tab, a -1 is returned instead. Indexes for notebook tabs begin at 0.
+[<span class="ret int"></span>](types.md) Adds a notebook tab, returning the number of tabs after insertion. Returns -1 if the title is missing or empty.
 
 !!!info "addNotebookTab(parameters)"
-	* [<span class="tag tab"></span>](types.md) **parameters**: A Table containing spawning parameters.
+	* [<span class="tag tab"></span>](types.md) **parameters**: A table containing settings for the new tab.
 		* [<span class="tag str"></span>](types.md) **parameters.title**: Title for the new tab.
 		* [<span class="tag str"></span>](types.md) **parameters.body**: Text to place into the body of the new tab.
-			* {>>Optional, defaults to an empty string<<}
+			* {>>Optional, defaults to an empty string.<<}
 		* [<span class="tag str"></span>](types.md) **parameters.color**: [Player Color](player/instance.md) for the new tab's color.
-			* {>>Optional, defaults to "Grey"<<}
+			* {>>Optional, defaults to "Grey".<<}
+
+!!!info "Count versus index"
+    The return value is a count (1 for the first tab), preserved for compatibility with existing mods. Both `Notes.addNotebookTab` and the legacy global `addNotebookTab` alias use this behavior. `editNotebookTab` and `removeNotebookTab` take zero-based indexes: after adding a tab, subtract 1 from the returned count, or read its `index` from `Notes.getNotebookTabs()`.
 
 ``` Lua
-parameters = {
+local count = Notes.addNotebookTab({
 	title = "New Tab",
 	body = "Body text example.",
 	color = "Grey"
-}
-Notes.addNotebookTab(parameters)
+})
+if count > 0 then
+	Notes.editNotebookTab({index = count - 1, body = "Updated body."})
+end
 ```
 
 ---

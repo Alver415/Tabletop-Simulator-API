@@ -7,9 +7,9 @@ Web request instances represent a singular in-progress, completed or failed web 
 Variable | Description | Type
 -- | -- | :--
 download_progress {: #download_progress } | Download percentage, represented as a number in the range 0-1. | [<span class="tag flo"></span>](../types.md)
-error {: #error } | <p>Reason why the request failed to complete.</p><p>If the server responds with a [HTTP status code](#response_code) that represents a HTTP error (4xx/5xx), this is _not_ considered a request error.</p> | [<span class="tag str"></span>](../types.md)
-is_error {: #is_error } | If the request failed due to an [error](#error). | [<span class="tag boo"></span>](../types.md)
-is_done {: #is_done } | If the request completed _or failed_. If the request failed, [is_error](#is_error) will be set. | [<span class="tag boo"></span>](../types.md)
+error {: #error } | <p>Reason why the request failed to complete, when [is_error](#is_error) is set.</p><p>If the server responds with a [HTTP status code](#response_code) that represents a HTTP error (4xx/5xx), this is _not_ considered a request error (`is_error` is `false`), but `error` describes the status, e.g. `HTTP/1.1 404 Not Found`.</p> | [<span class="tag str"></span>](../types.md)
+is_error {: #is_error } | If the request failed to complete, for the reason in [error](#error): it couldn't connect, the connection failed or timed out, or it was denied network permission or cancelled. A response with a [HTTP status code](#response_code) that represents a HTTP error (4xx/5xx) is _not_ a failed request. | [<span class="tag boo"></span>](../types.md)
+is_done {: #is_done } | If the request completed _or failed_. If the request failed, [is_error](#is_error) will be set. A request only progresses between frames, so handle the response in the request's callback (or with [Wait.condition](../wait.md#condition)); reading a running request over and over in one frame, as a loop waiting for it would, raises an error. | [<span class="tag boo"></span>](../types.md)
 response_code {: #response_code } | Response [HTTP status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status). | [<span class="tag number"></span>](../types.md)
 text {: #text } | Response body. | [<span class="tag str"></span>](../types.md)
 upload_progress {: #upload_progress } | Upload percentage, represented as a number from 0-1. | [<span class="tag flo"></span>](../types.md)
@@ -19,6 +19,6 @@ url {: #url } | The request's target URL. If the request was redirected, this wi
 
 Function Name | Return | Description | &nbsp;
 -- | -- | -- | --:
-dispose() {: data-toc-child-of="functions" } | | <p>**Web requests are automatically disposed of after a request completes/fails.**</p><p>You may call this method to _try_ abort a request and dispose of it early.</p> |
-getResponseHeader([<span class="tag str"></span>](../types.md) name) {: data-toc-label="getResponseHeader(...)" data-toc-child-of="functions" } | [<span class="ret str"></span>](../types.md) | Returns the value of the specified response header, or `nil` if no such header exists. |
-getResponseHeaders() {: data-toc-child-of="functions" } | [<span class="ret tab"></span>](../types.md)  | Returns the table of response headers. Keys and values are both [<span class="tag str"></span>](../types.md). |
+dispose() {: data-toc-child-of="functions" } | | <p>**Web requests are automatically disposed of after a request completes/fails.**</p><p>You may call this method to _try_ abort a request and dispose of it early.</p>
+getResponseHeader([<span class="tag str"></span>](../types.md) name) {: data-toc-label="getResponseHeader(...)" data-toc-child-of="functions" } | [<span class="ret str"></span>](../types.md) | Returns the value of the specified response header, or `nil` if no such header exists.
+getResponseHeaders() {: data-toc-child-of="functions" } | [<span class="ret tab"></span>](../types.md) | Returns the table of response headers. Keys and values are both [<span class="tag str"></span>](../types.md).

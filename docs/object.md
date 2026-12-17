@@ -28,26 +28,27 @@ property, but are unable to assign a new value to it.
 
 Variable | Description | Type
 -- | -- | :--
-alt_view_angle {: #alt_view_angle } | When non-zero, the Alt view will use the specified Euler angle to look at the object. | [<span class="tag vec"></span>](types.md)
+alt_view_angle {: #alt_view_angle } | When non-zero, the Alt view will use the specified Euler angle to look at the object. | [<span class="tag vec"></span>](types.md#vector)
+VisualUI | The object's Visual UI document, data and runtime controls. Legacy XML uses UI. | [VisualUI](visualui.md)
 angular_drag {: #angular_drag } | Angular drag. [Unity rigidbody property](https://docs.unity3d.com/2019.1/Documentation/Manual/class-Rigidbody.html). | [<span class="tag flo"></span>](types.md)
 auto_raise {: #auto_raise } | If the object should be lifted above other objects to avoid collision when held by a player. | [<span class="tag boo"></span>](types.md)
 bounciness {: #bounciness } | Bounciness, value of 0-1. [Unity physics material](https://docs.unity3d.com/2019.1/Documentation/Manual/class-PhysicMaterial.html). | [<span class="tag flo"></span>](types.md)
 drag {: #drag } | Drag. [Unity rigidbody property](https://docs.unity3d.com/2019.1/Documentation/Manual/class-Rigidbody.html). | [<span class="tag flo"></span>](types.md)
 drag_selectable {: #drag_selectable } | <p>When `false`, the object will not be selected by regular (click and drag) selection boxes that are drawn around the object.</p><p>Players may proceed to override this behavior by holding the "Shift" modifier whilst drag selecting.</p> | [<span class="tag boo"></span>](types.md)
-dynamic_friction {: #dynamic_friction } | Dynamic friction, value of 0-1. [Unity physics material](https://docs.unity3d.com/2019.1/Documentation/Manual/class-PhysicMaterial.html). | [<span class="tag flo"></span>](types.md)
+dynamic_friction {: #dynamic_friction } | Non-negative dynamic friction; values above 1 are supported. Reading uses the first physical surface without changing it. Writing changes dynamic friction throughout the compound while preserving other surface properties. [Unity physics material](https://docs.unity3d.com/2019.1/Documentation/Manual/class-PhysicMaterial.html). | [<span class="tag flo"></span>](types.md)
 gizmo_selectable {: #gizmo_selectable } | <p>When `false`, the object cannot be selected with the Gizmo tool.</p> | [<span class="tag boo"></span>](types.md)
 grid_projection {: #grid_projection } | If grid lines can appear on the Object if visible grids are turned on. | [<span class="tag boo"></span>](types.md)
 guid {: #guid } | The 6 character unique Object identifier within Tabletop Simulator. It is assigned correctly once the `spawning` member variable becomes false. | [<span class="tag str"></span>](types.md)
 held_by_color {: #held_by_color } | The Color of the Player that is holding the object. | [<span class="tag str"></span>](types.md)
 held_flip_index {: #held_flip_index } | 0-23 value. Changes when a Player hits flip or alt + rotate. | [<span class="tag int"></span>](types.md)
 held_position_offset {: #held_position_offset } | Position offset from pointer. | [<span class="tag vec"></span>](types.md#vector)
-held_reduce_force {: #held_reduce_force } | When the Object collides with something while moving this is automatically enabled and reduces the movement force. | [<span class="tag boo"></span>](types.md)
+held_reduce_force {: #held_reduce_force } | Enabled automatically while a held Object touches something, reducing the movement force. Set it to true to keep the force reduced until the game clears it: when the Object is picked up, released or spread, or while it is held without collisions. | [<span class="tag boo"></span>](types.md)
 held_rotation_offset {: #held_rotation_offset } | Rotation offset from pointer. | [<span class="tag vec"></span>](types.md#vector)
 held_spin_index {: #held_spin_index } | 0-23 value. Changes when a Player rotates the Object. | [<span class="tag int"></span>](types.md)
 hide_when_face_down {: #hide_when_face_down } | Hide the Object when face-down as if it were in a hand zone. The face is the "top" of the Object, the direction of its positive Y coordinate. Cards/decks default to `true`. | [<span class="tag boo"></span>](types.md)
 ignore_fog_of_war {: #ignore_fog_of_war } | Makes the object not be hidden by [Fog of War](https://kb.tabletopsimulator.com/game-tools/zone-tools/#fog-of-war-zone). | [<span class="tag boo"></span>](types.md)
 interactable {: #interactable } | If the object can be interacted with by Players. Other object will still be able to interact with it. | [<span class="tag boo"></span>](types.md)
-is_face_down {: #is_face_down } | If the Object is roughly face-down (like with cards). The face is the "top" of the Object, the direction of its positive Y coordinate. Read only.  | [<span class="tag boo"></span>](types.md)
+is_face_down {: #is_face_down } | If the Object is roughly face-down (like with cards). The face is the "top" of the Object, the direction of its positive Y coordinate. Read only. | [<span class="tag boo"></span>](types.md)
 loading_custom {: #loading_custom } | If the Object's custom elements (images/models/etc) are loading. Read only. | [<span class="tag boo"></span>](types.md)
 locked {: #locked } | If the object is frozen in place (preventing physics interactions). | [<span class="tag boo"></span>](types.md)
 mass {: #mass } | Mass. [Unity rigidbody property](https://docs.unity3d.com/2019.1/Documentation/Manual/class-Rigidbody.html). | [<span class="tag flo"></span>](types.md)
@@ -59,10 +60,10 @@ pick_up_position {: #pick_up_position } | The position the Object was picked up 
 pick_up_rotation {: #pick_up_rotation } | The rotation the Object was picked up at. Read only. | [<span class="tag vec"></span>](types.md#vector)
 remainder {: #remainder } | <p>If this object is a container that cannot exist with less than two contained objects (e.g. a deck), [taking out](#takeobject) the second last contained object will result in the container being destroyed. In its place the last remaining object in the container will be spawned.</p><p>This variable provides a reference to the remaining object when it is being spawned. Otherwise, it's `nil`. Read only.</p> | [<span class="tag obj"></span>](types.md)
 resting {: #resting } | If the Object is at rest. [Unity rigidbody property](https://docs.unity3d.com/2019.1/Documentation/Manual/RigidbodiesOverview.html). | [<span class="tag boo"></span>](types.md)
-script_code {: #script_code } | The Lua Script on the Object. | [<span class="tag str"></span>](types.md)
+script_code {: #script_code } | The Lua script on the Object. Lua writes use the same recursive-write check as setLuaScript. | [<span class="tag str"></span>](types.md)
 script_state {: #script_state } | The saved data on the object. See [onSave()](events.md#onsave). | [<span class="tag str"></span>](types.md)
 spawning {: #spawning } | If the Object is finished spawning. Read only. | [<span class="tag boo"></span>](types.md)
-static_friction {: #static_friction } | Static friction, value of 0-1. [Unity physics material](https://docs.unity3d.com/2019.1/Documentation/Manual/class-PhysicMaterial.html). | [<span class="tag flo"></span>](types.md)
+static_friction {: #static_friction } | Non-negative static friction; values above 1 are supported. Reading uses the first physical surface without changing it. Writing changes static friction throughout the compound while preserving other surface properties. [Unity physics material](https://docs.unity3d.com/2019.1/Documentation/Manual/class-PhysicMaterial.html). | [<span class="tag flo"></span>](types.md)
 sticky {: #sticky } | If other Objects on top of this one are also picked up when this Object is. | [<span class="tag boo"></span>](types.md)
 tag {: #tag } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [type](#type)_.</p>This object's type. Read only. | [<span class="tag str"></span>](types.md)
 tooltip {: #tooltip } | If the tooltip opens when a pointer hovers over the object. Tooltips display name and description. | [<span class="tag boo"></span>](types.md)
@@ -98,6 +99,7 @@ Counter {: #counter } | [Counter](behavior/counter.md) | "Counter" objects.
 LayoutZone {: #layoutzone } | [LayoutZone](behavior/layoutzone.md) | Layout zones.
 RPGFigurine {: #rpgfigurine } | [RPGFigurine](behavior/rpgfigurine.md) | "RPG Kit" animated figurine objects i.e. [type](#type) "rpgFigurine".
 TextTool {: #texttool } | [TextTool](behavior/texttool.md) | 3D Text objects e.g. text created with the in-game Text tool.
+Effects | [Effects](behavior/effects.md) | Named looping and trigger effects on AssetBundles and Custom Objects.
 
 ---
 
@@ -111,8 +113,8 @@ Function Name | Description | Return | &nbsp;
 addForce([<span class="tag vec"></span>](types.md#vector) vector, [<span class="tag int"></span>](types.md) force_type) | Adds force to an object in a directional Vector. | [<span class="ret boo"></span>](types.md) | [:i:](#addforce)
 addTorque([<span class="tag vec"></span>](types.md#vector) vector, [<span class="tag int"></span>](types.md) force_type) | Adds torque to an object in a rotational Vector. | [<span class="ret boo"></span>](types.md) | [:i:](#addtorque)
 getAngularVelocity() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current angular velocity. | [<span class="ret vec"></span>](types.md#vector)
-getBounds() | Returns a Vector describing the size of an object in Global terms. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#getbounds)
-getBoundsNormalized() | Returns a Vector describing the size of the merged colliders on an object in Global terms, as if it was rotated to {0,0,0}. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#getboundsnormalized)
+getBounds() | Returns a Table describing the size of an object in Global terms. | [<span class="ret tab"></span>](types.md) | [:i:](#getbounds)
+getBoundsNormalized() | Returns a Table describing the size of the merged colliders on an object in Global terms, as if it was rotated to {0,0,0}. | [<span class="ret tab"></span>](types.md) | [:i:](#getboundsnormalized)
 getPosition() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current [World Position](types.md#position). | [<span class="ret vec"></span>](types.md#vector)
 getPositionSmooth() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current smooth move target if the object is smooth moving, otherwise returns `nil`. | [<span class="ret vec"></span>](types.md#vector)
 getRotation() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current rotation. | [<span class="ret vec"></span>](types.md#vector)
@@ -121,21 +123,21 @@ getScale() | Returns a Vector of the current scale. | [<span class="ret vec"></s
 getTransformForward() | Returns a Vector of the forward direction of this object. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#gettransformforward)
 getTransformRight() | Returns a Vector of the right direction of this object. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#gettransformright)
 getTransformUp() | Returns a Vector of the up direction of this object. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#gettransformup)
-getVelocity() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current velocity. | [<span class="ret vec"></span>](types.md#vector) |
-getVisualBoundsNormalized() | Returns a Vector describing the size of the merged renderers on an object in Global terms, as if it was rotated to {0,0,0}. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#getvisualboundsnormalized)
-isSmoothMoving() {: data-toc-child-of="transform-function-details" } | Indicates if an object is traveling as part of a Smooth move. Smooth moving is performed by setPositionSmooth and setRotationSmooth. | [<span class="ret boo"></span>](types.md) |
+getVelocity() {: data-toc-child-of="transform-function-details" } | Returns a Vector of the current velocity. | [<span class="ret vec"></span>](types.md#vector)
+getVisualBoundsNormalized() | Returns a Table describing the size of the merged renderers on an object in Global terms, as if it was rotated to {0,0,0}. | [<span class="ret tab"></span>](types.md) | [:i:](#getvisualboundsnormalized)
+isSmoothMoving() {: data-toc-child-of="transform-function-details" } | Indicates if an object is traveling as part of a Smooth move. Smooth moving is performed by setPositionSmooth and setRotationSmooth. | [<span class="ret boo"></span>](types.md)
 positionToLocal([<span class="tag vec"></span>](types.md#vector) vector) | Returns a Vector after converting a world Vector (World Position) to a local Vector ([Local Position](types.md#position)). | [<span class="ret vec"></span>](types.md#vector) | [:i:](#positiontolocal)
 positionToWorld([<span class="tag vec"></span>](types.md#vector) vector) | Returns a Vector after converting a local Vector (Local Position) to a world Vector ([World Position](types.md#position)). | [<span class="ret vec"></span>](types.md#vector) | [:i:](#positiontoworld)
 rotate([<span class="tag vec"></span>](types.md#vector) vector) | Rotates Object smoothly in the direction of the given Vector. | [<span class="ret boo"></span>](types.md) | [:i:](#rotate)
 scale([<span class="tag vec"></span>](types.md#vector) vector or [<span class="tag flo"></span>](types.md)) | Scales Object by a multiple. | [<span class="ret boo"></span>](types.md) | [:i:](#scale)
-setAngularVelocity([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setAngularVelocity(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current angular velocity. | [<span class="ret boo"></span>](types.md) |
-setPosition([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setPosition(...)" data-toc-child-of="transform-function-details" } | Instantly moves an Object to the given Vector. The Vector is interpreted as [World Position](types.md#position). | [<span class="ret boo"></span>](types.md) |
+setAngularVelocity([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setAngularVelocity(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current angular velocity. | [<span class="ret boo"></span>](types.md)
+setPosition([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setPosition(...)" data-toc-child-of="transform-function-details" } | Instantly moves an Object to the given Vector. The Vector is interpreted as [World Position](types.md#position). | [<span class="ret boo"></span>](types.md)
 setPositionSmooth([<span class="tag vec"></span>](types.md#vector) vector, [<span class="tag boo"></span>](types.md) collide, [<span class="tag boo"></span>](types.md) fast) | Moves the Object smoothly to the given Vector. The Vector is interpreted as [World Position](types.md#position). | [<span class="ret boo"></span>](types.md) | [:i:](#setpositionsmooth)
-setRotation([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setRotation(...)" data-toc-child-of="transform-function-details" } | Instantly rotates an Object to the given Vector. | [<span class="ret boo"></span>](types.md) |
+setRotation([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setRotation(...)" data-toc-child-of="transform-function-details" } | Instantly rotates an Object to the given Vector. | [<span class="ret boo"></span>](types.md)
 setRotationSmooth([<span class="tag vec"></span>](types.md#vector) vector, [<span class="tag boo"></span>](types.md) collide, [<span class="tag boo"></span>](types.md) fast) | Rotates the Object smoothly to the given Vector. | [<span class="ret boo"></span>](types.md) | [:i:](#setrotationsmooth)
-setScale([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setScale(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current scale. | [<span class="ret boo"></span>](types.md) |
-setVelocity([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setVelocity(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current velocity. | [<span class="ret boo"></span>](types.md) |
-translate([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="translate(...)" data-toc-child-of="transform-function-details" } | Smoothly moves Object by the given Vector offset. | [<span class="ret boo"></span>](types.md) |
+setScale([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setScale(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current scale. | [<span class="ret boo"></span>](types.md)
+setVelocity([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="setVelocity(...)" data-toc-child-of="transform-function-details" } | Sets a Vector as the current velocity. | [<span class="ret boo"></span>](types.md)
+translate([<span class="tag vec"></span>](types.md#vector) vector) {: data-toc-label="translate(...)" data-toc-child-of="transform-function-details" } | Smoothly moves Object by the given Vector offset. | [<span class="ret boo"></span>](types.md)
 
 
 ### Tag Functions
@@ -149,7 +151,7 @@ hasAnyTag() {: data-toc-label="hasAnyTag()" data-toc-child-of="tag-function-deta
 hasMatchingTag([<span class="tag obj"></span>](types.md) other) {: data-toc-label="hasMatchingTag(...)" data-toc-child-of="tag-function-details" } | Returns whether the object and the specified `other` object share at least one tag in common. | [<span class="ret boo"></span>](types.md)
 hasTag([<span class="tag str"></span>](types.md) tag) {: data-toc-label="hasTag(...)" data-toc-child-of="tag-function-details" } | Returns whether the object has the specified tag. | [<span class="ret boo"></span>](types.md)
 removeTag([<span class="tag str"></span>](types.md) tag) {: data-toc-label="removeTag(...)" data-toc-child-of="tag-function-details" } | Removes the specified tag from the object. | [<span class="ret boo"></span>](types.md)
-setTags([<span class="tag tab"></span>](types.md) tags) {: data-toc-label="setTags(...)" data-toc-child-of="tag-function-details" } | Replaces all tags on the object with those contained in the specified table (containing [<span class="tag str"></span>](types.md)). | [<span class="ret boo"></span>](types.md) |
+setTags([<span class="tag tab"></span>](types.md) tags) {: data-toc-label="setTags(...)" data-toc-child-of="tag-function-details" } | Replaces all tags on the object with those contained in the specified table (containing [<span class="tag str"></span>](types.md)). | [<span class="ret boo"></span>](types.md)
 
 If you want to create your own system in which object tags govern the interactions, the canonical logic is that if the system has no tags it interacts with everything, but if it has any tags then it only interacts with objects which share one of them.  i.e. (assuming the system is represented by an in-game object):
 ```lua
@@ -165,8 +167,8 @@ These functions allow for the creation/editing/removal of functional buttons and
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-clearButtons() {: data-toc-label="clearButtons()" data-toc-child-of="ui-function-details" } | Removes all scripted buttons. | [<span class="ret boo"></span>](types.md) |
-clearInputs() {: data-toc-label="clearInputs()" data-toc-child-of="ui-function-details" } | Removes all scripted inputs. | [<span class="ret boo"></span>](types.md) |
+clearButtons() {: data-toc-label="clearButtons()" data-toc-child-of="ui-function-details" } | Immediately removes all scripted buttons and clears their indices. | [<span class="ret boo"></span>](types.md)
+clearInputs() {: data-toc-label="clearInputs()" data-toc-child-of="ui-function-details" } | Removes all scripted inputs. | [<span class="ret boo"></span>](types.md)
 createButton([<span class="tag tab"></span>](types.md) parameters) | Creates a scripted button attached to the Object. | [<span class="ret boo"></span>](types.md) | [:i:](#createbutton)
 createInput([<span class="tag tab"></span>](types.md) parameters) | Creates a scripted input attached to the Object. | [<span class="ret boo"></span>](types.md) | [:i:](#createinput)
 editButton([<span class="tag tab"></span>](types.md) parameters) | Modify an existing button. | [<span class="ret boo"></span>](types.md) | [:i:](#editbutton)
@@ -179,34 +181,37 @@ removeInput([<span class="tag int"></span>](types.md) index) | Removes a specifi
 #### Custom UI
 Custom UI gives you a wide variety of element types, not just buttons and inputs, to place onto an Object. It is an extension of the UI class, and details on its use can be found [on the UI page](ui.md).
 
+Visual UI documents created in UI Builder use `object.VisualUI`, documented on the [VisualUI page](visualui.md). `object.UI` continues to control Legacy XML.
+
 
 ### Get Functions
 These functions obtain information from an object.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-getAttachments() {: data-toc-label="getAttachments()" data-toc-child-of="get-function-details" } | Returns a table in the same format as [getObjects()](#getobjects) for containers. | [<span class="ret tab"></span>](types.md) |
-getColorTint() {: data-toc-label="getColorTint()" data-toc-child-of="get-function-details" } | Color tint. | [<span class="ret col"></span>](types.md#color) |
+getBehavior() | Returns an object's gameplay settings independently of its appearance. | [<span class="ret tab"></span>](types.md) | [:i:](#getbehavior)
+getAttachments() {: data-toc-label="getAttachments()" data-toc-child-of="get-function-details" } | Returns a table in the same format as [getObjects()](#getobjects) for containers. | [<span class="ret tab"></span>](types.md)
+getColorTint() {: data-toc-label="getColorTint()" data-toc-child-of="get-function-details" } | Color tint. | [<span class="ret col"></span>](types.md#color)
 getCustomObject() | Returns a Table with the Custom Object information of a Custom Object. | [<span class="ret tab"></span>](types.md) | [:i:](#getcustomobject)
-getData() {: data-toc-label="getData()" data-toc-child-of="get-function-details" } | Returns a table data structure representation of the object. Works with [spawnObjectData(...)](base.md#spawnobjectdata). | [<span class="ret tab"></span>](types.md) |
+getData() {: data-toc-label="getData()" data-toc-child-of="get-function-details" } | Returns a table data structure representation of the object. Works with [spawnObjectData(...)](base.md#spawnobjectdata). | [<span class="ret tab"></span>](types.md)
 getDescription() {: data-toc-label="getDescription()" data-toc-child-of="get-function-details" } | Description, also shows as part of Object's tooltip. | [<span class="ret str"></span>](types.md)
 getFogOfWarReveal() | Settings impacting [Fog of War](https://kb.tabletopsimulator.com/game-tools/zone-tools/#fog-of-war-zone) being revealed. | [<span class="ret tab"></span>](types.md) | [:i:](#getfogofwarreveal)
-getGMNotes() {: data-toc-label="getGMNotes()" data-toc-child-of="get-function-details" } | Game Master Notes only visible for [Player Color](player/colors.md) Black. | [<span class="ret str"></span>](types.md) |
-getGUID() {: data-toc-label="getGUID()" data-toc-child-of="get-function-details" } | String of the Object's unique identifier. | [<span class="ret str"></span>](types.md) |
+getGMNotes() {: data-toc-label="getGMNotes()" data-toc-child-of="get-function-details" } | Game Master Notes only visible for [Player Color](player/colors.md) Black. | [<span class="ret str"></span>](types.md)
+getGUID() {: data-toc-label="getGUID()" data-toc-child-of="get-function-details" } | String of the Object's unique identifier. | [<span class="ret str"></span>](types.md)
 getJoints() | Returns information on any joints attached to this object. | [<span class="ret tab"></span>](types.md) | [:i:](#getjoints)
-getJSON([<span class="tag boo"></span>](types.md) indented) {: data-toc-label="getJSON(...)" data-toc-child-of="get-function-details" } | <p>Returns a JSON string representation of the object. Works with [spawnObjectJSON(...)](base.md#spawnobjectjson).</p><p>`indented` is optional and defaults to `true`.</p> | [<span class="ret str"></span>](types.md) |
-getLock() {: data-toc-label="getLock()" data-toc-child-of="get-function-details" } | If the Object is locked. | [<span class="ret boo"></span>](types.md) |
-getName() {: data-toc-label="getName()" data-toc-child-of="get-function-details" } | Name, also shows as part of Object's tooltip. | [<span class="ret str"></span>](types.md) |
-getObjects() | Returns data describing the objects contained within in the zone/bag/deck. | [<span class="ret var"></span>](types.md) | [:i:](#getobjects)
-getQuantity() {: data-toc-label="getQuantity()" data-toc-child-of="get-function-details" } | Returns the number of objects contained within (if the Object is a bag, deck or stack), otherwise -1. | [<span class="ret int"></span>](types.md) |
+getJSON([<span class="tag boo"></span>](types.md) indented) {: data-toc-label="getJSON(...)" data-toc-child-of="get-function-details" } | <p>Returns a JSON string representation of the object. Works with [spawnObjectJSON(...)](base.md#spawnobjectjson).</p><p>`indented` is optional and defaults to `true`.</p> | [<span class="ret str"></span>](types.md)
+getLock() {: data-toc-label="getLock()" data-toc-child-of="get-function-details" } | If the Object is locked. | [<span class="ret boo"></span>](types.md)
+getName() {: data-toc-label="getName()" data-toc-child-of="get-function-details" } | Name, also shows as part of Object's tooltip. | [<span class="ret str"></span>](types.md)
+getObjects([<span class="tag boo"></span>](types.md) ignore_tags) | Returns data describing the objects contained within in the zone/bag/deck. | [<span class="ret var"></span>](types.md) | [:i:](#getobjects)
+getQuantity() {: data-toc-label="getQuantity()" data-toc-child-of="get-function-details" } | Returns the number of objects contained within (if the Object is a bag, deck or stack), otherwise -1. | [<span class="ret int"></span>](types.md)
 getRotationValue() | Returns the current rotationValue. Rotation values are used to give value to different rotations (like dice). | [<span class="ret var"></span>](types.md) | [:i:](#getrotationvalue)
 getRotationValues() | Returns a Table of rotation values. Rotation values are used to give value to different rotations (like dice). | [<span class="ret tab"></span>](types.md) | [:i:](#getrotationvalues)
 getSelectingPlayers() {: data-toc-label="getSelectingPlayers()" data-toc-child-of="get-function-details" } | Returns a table of the player colors currently selecting the object. | [<span class="ret tab"></span>](types.md)
-getStateId() {: data-toc-label="getStateId()" data-toc-child-of="get-function-details" } | Current [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) ID (index) an object is in. Returns -1 if there are no other states. State ids (indexes) start at 1. | [<span class="ret int"></span>](types.md) |
+getStateId() {: data-toc-label="getStateId()" data-toc-child-of="get-function-details" } | Current [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) ID (index) an object is in. Returns -1 if there are no other states. State ids (indexes) start at 1. | [<span class="ret int"></span>](types.md)
 getStates() | Returns a Table of information on the [states](https://kb.tabletopsimulator.com/host-guides/creating-states/) of an Object. | [<span class="ret tab"></span>](types.md) | [:i:](#getstates)
 getValue() | Returns the Object's value. This represents something different depending on the Object's [type](#type). | [<span class="ret var"></span>](types.md) | [:i:](#getvalue)
 getZones() | Returns a list of zones that the object is currently occupying. | [<span class="ret tab"></span>](types.md) | [:i:](#getzones)
-isDestroyed() {: data-toc-label="isDestroyed()" data-toc-child-of="get-function-details" } | Returns true if the Object is (or will be) destroyed. | [<span class="ret boo"></span>](types.md) |
+isDestroyed() {: data-toc-label="isDestroyed()" data-toc-child-of="get-function-details" } | Returns true if the Object is (or will be) destroyed. | [<span class="ret boo"></span>](types.md)
 
 
 
@@ -215,16 +220,17 @@ These functions apply action to an object. They take some property in order to w
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-setColorTint([<span class="tag col"></span>](types.md#color) Color) {: data-toc-label="setColorTint(...)" data-toc-child-of="set-function-details" } | Sets the Color tint. | [<span class="ret boo"></span>](types.md) |
+setBehavior([<span class="tag tab"></span>](types.md) parameters) | Changes gameplay settings without replacing the object or its appearance. | [<span class="ret boo"></span>](types.md) | [:i:](#setbehaviorparameters)
+setColorTint([<span class="tag col"></span>](types.md#color) Color) {: data-toc-label="setColorTint(...)" data-toc-child-of="set-function-details" } | Sets the Color tint. | [<span class="ret boo"></span>](types.md)
 setCustomObject([<span class="tag tab"></span>](types.md) parameters) | Sets a custom Object's properties. | [<span class="ret boo"></span>](types.md) | [:i:](#setcustomobject)
 setDescription([<span class="tag str"></span>](types.md) description) {: data-toc-label="setDescription(...)" data-toc-child-of="set-function-details" } | Sets a description for an Object. Shows in tooltip after delay. | [<span class="ret boo"></span>](types.md)
 setFogOfWarReveal([<span class="tag tab"></span>](types.md) fog_settings) | Establish the settings and enable/disable an Object's revealing of [Fog of War](https://kb.tabletopsimulator.com/game-tools/zone-tools/#fog-of-war-zone). | [<span class="ret boo"></span>](types.md) | [:i:](#setfogofwarreveal)
-setGMNotes([<span class="tag str"></span>](types.md) notes) {: data-toc-label="setGMNotes(...)" data-toc-child-of="set-function-details" } | Sets Game Master Notes only visible for [Player Color](player/colors.md) Black. | [<span class="ret boo"></span>](types.md) |
-setLock([<span class="tag boo"></span>](types.md) lock) {: data-toc-label="setLock(...)" data-toc-child-of="set-function-details" } | Sets if an object is locked in place. | [<span class="ret boo"></span>](types.md) |
+setGMNotes([<span class="tag str"></span>](types.md) notes) {: data-toc-label="setGMNotes(...)" data-toc-child-of="set-function-details" } | Sets Game Master Notes only visible for [Player Color](player/colors.md) Black. | [<span class="ret boo"></span>](types.md)
+setLock([<span class="tag boo"></span>](types.md) lock) {: data-toc-label="setLock(...)" data-toc-child-of="set-function-details" } | Sets if an object is locked in place. | [<span class="ret boo"></span>](types.md)
 setName([<span class="tag str"></span>](types.md) name) {: data-toc-label="setName(...)" data-toc-child-of="set-function-details" } | Sets a name for an Object. Shows in tooltip. | [<span class="ret boo"></span>](types.md)
-setRotationValue([<span class="tag var"></span>](types.md) rotation_value) | Sets the Object's rotation value i.e. physically rotates the object. | | [:i:](#setrotationvalue)
+setRotationValue([<span class="tag var"></span>](types.md) rotation_value) | Sets the Object's rotation value i.e. physically rotates the object. | [<span class="ret boo"></span>](types.md) | [:i:](#setrotationvalue)
 setRotationValues([<span class="tag tab"></span>](types.md) rotation_values) | Sets rotation values of an object. Rotation values are used to give value to different rotations (like dice). | [<span class="ret boo"></span>](types.md) | [:i:](#setrotationvalues)
-setState([<span class="tag int"></span>](types.md) state_id) {: data-toc-label="setState(...)" data-toc-child-of="set-function-details" } | Sets [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) of an Object. State ids (indexes) start at 1. | [<span class="ret obj"></span>](types.md) |
+setState([<span class="tag int"></span>](types.md) state_id) {: data-toc-label="setState(...)" data-toc-child-of="set-function-details" } | Sets [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) of an Object. State ids (indexes) start at 1. | [<span class="ret obj"></span>](types.md)
 setValue([<span class="tag var"></span>](types.md) value) | Sets the Object's value. This represents something different depending on the Object's [type](#type). | [<span class="ret boo"></span>](types.md) | [:i:](#setvalue)
 
 
@@ -233,34 +239,38 @@ These functions perform general actions on objects.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-addAttachment([<span class="tag obj"></span>](types.md) Object) {: data-toc-label="addAttachment(...)" data-toc-child-of="action-function-details" } | The Object supplied as param is destroyed and becomes a dummy Object child. | [<span class="ret boo"></span>](types.md)
-addContextMenuItem([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md) callback, [<span class="tag boo"></span>](types.md) keep_open) | Adds a menu item to the objects right-click context menu. | [<span class="ret boo"></span>](types.md) | [:i:](#addcontextmenuitem)
+registerContacts() | Registers this object for Global onObjectContactEnter/onObjectContactExit events. | [<span class="ret boo"></span>](types.md) | [:i:](#registercontacts)
+unregisterContacts() | Stops forwarding this object's simplified contact events to Global. Object-local callbacks are unaffected. | [<span class="ret boo"></span>](types.md) | [:i:](#unregistercontacts)
+registerTriggers() | Registers this object for Global onObjectTriggerEnter/onObjectTriggerExit events. | [<span class="ret boo"></span>](types.md) | [:i:](#registertriggers)
+unregisterTriggers() | Stops forwarding this object's simplified trigger events to Global. Object-local callbacks are unaffected. | [<span class="ret boo"></span>](types.md) | [:i:](#unregistertriggers)
+addAttachment([<span class="tag obj"></span>](types.md) object) {: data-toc-label="addAttachment(...)" data-toc-child-of="action-function-details" } | The Object supplied as param is destroyed and becomes a dummy Object child. | [<span class="ret boo"></span>](types.md)
+addContextMenuItem([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md#function) callback, [<span class="tag boo"></span>](types.md) keep_open, [<span class="tag str"></span>](types.md) icon) | Adds a menu item to the objects right-click context menu. | [<span class="ret boo"></span>](types.md) | [:i:](#addcontextmenuitem)
 addToPlayerSelection([<span class="tag str"></span>](types.md) player_color) {: data-toc-label="addToPlayerSelection(...)" data-toc-child-of="action-function-details" } | Adds object to player's selection. | [<span class="ret boo"></span>](types.md)
-clearContextMenu() {: data-toc-label="clearContextMenu()" data-toc-child-of="action-function-details" } | Clears all menu items added by function [addContextMenuItem(...)](#addcontextmenuitem). | [<span class="ret boo"></span>](types.md) |
-clone([<span class="tag tab"></span>](types.md) parameters) | Copy/Paste this Object, returning a reference to the new Object. | [<span class="ret obj"></span>](types.md) | [:i:](#clone)
-cut([<span class="tag int"></span>](types.md) count) | Cuts (splits) a deck at the given card count. | [<span class="ret tab"></span>](types.md) | [:i:](#cut)
+clearContextMenu() {: data-toc-label="clearContextMenu()" data-toc-child-of="action-function-details" } | Clears all menu items added by function [addContextMenuItem(...)](#addcontextmenuitem). | [<span class="ret boo"></span>](types.md)
+clone([<span class="tag tab"></span>](types.md) parameters) | Copy/Paste this Object, returning a reference to the new Object. Cloning a hierarchy containing a script writer requires host approval for that setup. | [<span class="ret obj"></span>](types.md) | [:i:](#clone)
+cut([<span class="tag int"></span>](types.md) count) | Cuts (splits) a deck at the given card count, returning the piles or nil. With no count, cuts in half and returns a success boolean. | [<span class="ret tab"></span>](types.md) | [:i:](#cut)
 deal([<span class="tag int"></span>](types.md) number, [<span class="tag str"></span>](types.md) player_color, [<span class="tag int"></span>](types.md) index, [<span class="tag boo"></span>](types.md) deal_from_bottom) | Deals Objects. Will deal from decks/bags/stacks/individual items. | [<span class="ret boo"></span>](types.md) | [:i:](#deal)
 dealToColorWithOffset([<span class="tag vec"></span>](types.md#vector) offset, [<span class="tag boo"></span>](types.md) flip, [<span class="tag str"></span>](types.md) player_color) | Deals from a deck to a position relative to the hand zone. | [<span class="ret obj"></span>](types.md) | [:i:](#dealtocolorwithoffset)
 destroyAttachment([<span class="tag int"></span>](types.md) index) {: data-toc-label="destroyAttachment(...)" data-toc-child-of="action-function-details" } | Destroys an attachment with the given index. | [<span class="ret boo"></span>](types.md)
 destroyAttachments() {: data-toc-label="destroyAttachments()" data-toc-child-of="action-function-details" } | Destroys all attachments. | [<span class="ret boo"></span>](types.md)
-destruct() {: data-toc-label="destruct()" data-toc-child-of="action-function-details" } | Destroys Object. Allows for `self.destruct()`. | [<span class="ret boo"></span>](types.md) |
-drop() {: data-toc-label="drop()" data-toc-child-of="action-function-details" } | Forces an Object, if held by a player, to be dropped. | [<span class="ret boo"></span>](types.md) |
-flip() {: data-toc-label="flip()" data-toc-child-of="action-function-details" } | Flips Object over. | [<span class="ret boo"></span>](types.md) |
-highlightOff([<span class="tag col"></span>](types.md#color) color) {: data-toc-label="highlightOff(...)" data-toc-child-of="action-function-details" } | Removes a highlight from around an Object. | [<span class="ret boo"></span>](types.md) |
-highlightOn([<span class="tag col"></span>](types.md#color) color, [<span class="tag flo"></span>](types.md) duration) {: data-toc-label="highlightOn(...)" data-toc-child-of="action-function-details" } | Creates a highlight around an Object. `duration` is optional and specified in seconds, when omitted the Object remains highlighted. | [<span class="ret boo"></span>](types.md) |
+destruct() {: data-toc-label="destruct()" data-toc-child-of="action-function-details" } | Destroys Object. Allows for `self.destruct()`. | [<span class="ret boo"></span>](types.md)
+drop() {: data-toc-label="drop()" data-toc-child-of="action-function-details" } | Forces an Object, if held by a player, to be dropped. | [<span class="ret boo"></span>](types.md)
+flip() {: data-toc-label="flip()" data-toc-child-of="action-function-details" } | Flips Object over. | [<span class="ret boo"></span>](types.md)
+highlightOff([<span class="tag tab"></span>](types.md) players) {: data-toc-label="highlightOff(...)" data-toc-child-of="action-function-details" } | Removes a highlight from around an Object. An optional player-color list limits the removal to those players; omitted or nil means all players. A color in its place (the older `highlightOff(color)` form) is ignored, as are any further arguments, and removes the highlight for all players. | [<span class="ret boo"></span>](types.md)
+highlightOn([<span class="tag col"></span>](types.md#color) color, [<span class="tag flo"></span>](types.md) duration, [<span class="tag tab"></span>](types.md) players) {: data-toc-label="highlightOn(...)" data-toc-child-of="action-function-details" } | Creates a highlight around an Object. `duration` is optional and specified in seconds; when omitted the Object remains highlighted. An optional `players` list limits visibility to those player colors. The list may also be passed directly after `color` when duration is omitted. | [<span class="ret boo"></span>](types.md)
 jointTo([<span class="tag obj"></span>](types.md) object, [<span class="tag tab"></span>](types.md) parameters) | Joints objects together, in the same way the Joint tool does. | [<span class="ret boo"></span>](types.md) | [:i:](#jointto)
 moveToHandStash() | Moves a card in hand into the player's hand stash. | [<span class="ret boo"></span>](types.md) | [:i:](#movetohandstash)
 putObject([<span class="tag obj"></span>](types.md) put_object, [<span class="tag int"></span>](types.md) index) | Places an object into a container (chip stacks/bags/decks). | [<span class="ret obj"></span>](types.md) | [:i:](#putobject)
-randomize([<span class="tag str"></span>](types.md) color) {: data-toc-label="randomize(...)" data-toc-child-of="action-function-details" } | Shuffles deck/bag, rolls dice/coin, lifts other objects into the air. Same as pressing ++R++ by default. If the optional parameter `color` is used, this function will trigger `onObjectRandomized()`, passing that player color. | [<span class="ret boo"></span>](types.md) |
+randomize([<span class="tag str"></span>](types.md) color) {: data-toc-label="randomize(...)" data-toc-child-of="action-function-details" } | Shuffles deck/bag, rolls dice/coin, lifts other objects into the air. Same as pressing ++R++ by default. If the optional parameter `color` is used, this function will trigger `onObjectRandomized()`, passing that player color. | [<span class="ret boo"></span>](types.md)
 registerCollisions([<span class="tag boo"></span>](types.md) stay) | Registers this object for Global collision events. | [<span class="ret boo"></span>](types.md) | [:i:](#registercollisions)
 reload() | Returns Object reference of itself after it respawns itself. | [<span class="ret obj"></span>](types.md) | [:i:](#reload)
 removeAttachment([<span class="tag int"></span>](types.md) index) {: data-toc-label="removeAttachment(...)" data-toc-child-of="action-function-details" } | Removes a child with the given index. Use [getAttachments()](#getattachments) to find out the index property. | [<span class="ret obj"></span>](types.md)
 removeAttachments() {: data-toc-label="removeAttachments()" data-toc-child-of="action-function-details" } | Detaches the children of this Object. Returns a table of object references | [<span class="ret tab"></span>](types.md)
 removeFromPlayerSelection([<span class="tag str"></span>](types.md) player_color) {: data-toc-label="removeFromPlayerSelection(...)" data-toc-child-of="action-function-details" } | Removes object from player's selection. | [<span class="ret boo"></span>](types.md)
-reset() {: data-toc-label="reset()" data-toc-child-of="action-function-details" } | Resets this Object. Resetting a Deck brings all the Cards back into it. Resetting a Bag clears its contents (works for both Loot and Infinite Bags). | [<span class="ret boo"></span>](types.md) |
-roll() {: data-toc-label="roll()" data-toc-child-of="action-function-details" } | Rolls dice/coins. | [<span class="ret boo"></span>](types.md) |
-shuffle() {: data-toc-label="shuffle()" data-toc-child-of="action-function-details" } | Shuffles/shakes up contents of a deck or bag. | [<span class="ret boo"></span>](types.md) |
-shuffleStates() {: data-toc-label="shuffleStates()" data-toc-child-of="action-function-details" } | Returns an Object reference to a new [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) after randomly selecting and changing to one. | [<span class="ret obj"></span>](types.md) |
+reset() {: data-toc-label="reset()" data-toc-child-of="action-function-details" } | Resets this Object. Resetting a Deck brings all the Cards back into it. Resetting a Bag clears its contents (works for both Loot and Infinite Bags). | [<span class="ret boo"></span>](types.md)
+roll() {: data-toc-label="roll()" data-toc-child-of="action-function-details" } | Rolls dice/coins. | [<span class="ret boo"></span>](types.md)
+shuffle() {: data-toc-label="shuffle()" data-toc-child-of="action-function-details" } | Shuffles/shakes up contents of a deck or bag. | [<span class="ret boo"></span>](types.md)
+shuffleStates() {: data-toc-label="shuffleStates()" data-toc-child-of="action-function-details" } | Returns an Object reference to a new [state](https://kb.tabletopsimulator.com/host-guides/creating-states/) after randomly selecting and changing to one. | [<span class="ret obj"></span>](types.md)
 split([<span class="tag int"></span>](types.md) piles) | Splits a deck, as evenly as possible, into a number of piles. | [<span class="ret tab"></span>](types.md) | [:i:](#split)
 spread([<span class="tag flo"></span>](types.md) distance) | Uses the spread action on a deck. | [<span class="ret tab"></span>](types.md) | [:i:](#spread)
 takeObject([<span class="tag tab"></span>](types.md) parameters) | Takes an object out of a container (bag/deck/chip stack), returning a reference to the object that was taken out. | [<span class="ret obj"></span>](types.md) | [:i:](#takeobject)
@@ -279,6 +289,8 @@ getComponent([<span class="tag str"></span>](types.md) name) {: #getcomponent da
 getComponentInChildren([<span class="tag str"></span>](types.md) name) {: #getcomponentinchildren data-toc-label="getComponentInChildren(...)" data-toc-child-of="component-function-details" } | [Component](components/component.md) | Returns a Component matching the specified `name`. Found by searching the Components of the Object and its [children](#getchildren) recursively (depth first).
 getComponents([<span class="tag str"></span>](types.md) name) {: #getcomponents data-toc-label="getComponents(...)" data-toc-child-of="component-function-details" } | [<span class="ret tab"></span>](types.md) | Returns the Object's list of Components. `name` is optional, when specified only Components with specified `name` will be included.
 getComponentsInChildren([<span class="tag str"></span>](types.md) name) {: #getcomponentsinchildren data-toc-label="getComponentsInChildren(...)" data-toc-child-of="component-function-details" } | [<span class="ret tab"></span>](types.md) | Returns a list of Components found by searching the Object and its [children](#getchildren) recursively (depth first). `name` is optional, when specified only Components with specified `name` will be included.
+getMaterials() {: #getmaterials data-toc-label="getMaterials()" data-toc-child-of="component-function-details" } | [<span class="ret tab"></span>](types.md) | Returns the Object's list of Materials.
+getMaterialsInChildren() {: #getmaterialsinchildren data-toc-label="getMaterialsInChildren()" data-toc-child-of="component-function-details" } | [<span class="ret tab"></span>](types.md) | Returns a list of Materials found by searching the Object and its [children](#getchildren) recursively (depth first).
 
 
 ### Hide Functions
@@ -305,16 +317,16 @@ Function Name | Description | Return | &nbsp;
 addDecal([<span class="tag tab"></span>](types.md) parameters) | Add a Decal onto an object or the game world. | [<span class="ret boo"></span>](types.md) | [:i:](#adddecal)
 call([<span class="tag str"></span>](types.md) func_name, [<span class="tag tab"></span>](types.md) func_params) | Used to call a Lua function on another entity. | [<span class="ret var"></span>](types.md) | [:i:](#call)
 getDecals() | Returns information on all decals attached to this object or the world. | [<span class="ret tab"></span>](types.md) | [:i:](#getdecals)
-getLuaScript() {: data-toc-label="getLuaScript()" data-toc-child-of="global-function-details" } | Get a Lua script as a string from the entity. | [<span class="ret str"></span>](types.md) |
+getLuaScript() {: data-toc-label="getLuaScript()" data-toc-child-of="global-function-details" } | Get a Lua script as a string from the entity. | [<span class="ret str"></span>](types.md)
 getSnapPoints() | Returns a table representing a list of snap points. | [<span class="ret tab"></span>](types.md) | [:i:](#getsnappoints)
-getTable([<span class="tag str"></span>](types.md) table_name) {: data-toc-label="getTable(...)" data-toc-child-of="global-function-details" } | Data value of a variable in another Object's script. Can only return a table. | [<span class="ret tab"></span>](types.md) |
-getVar([<span class="tag str"></span>](types.md) var_name) {: data-toc-label="getVar(...)" data-toc-child-of="global-function-details" } | Data value of a variable in another entity's script. Cannot return a table. | [<span class="ret var"></span>](types.md) |
-getVectorLines() {: data-toc-label="getVectorLines()" data-toc-child-of="global-function-details" } | Returns Table of data representing the current Vector Lines on this entity. See [setVectorLines](#setvectorlines) for table format.| [<span class="ret tab"></span>](types.md) |
+getTable([<span class="tag str"></span>](types.md) table_name) {: data-toc-label="getTable(...)" data-toc-child-of="global-function-details" } | Data value of a variable in another Object's script. Returns nil if the script is stopped by the script-write guard. | [<span class="ret tab"></span>](types.md)
+getVar([<span class="tag str"></span>](types.md) var_name) {: data-toc-label="getVar(...)" data-toc-child-of="global-function-details" } | Data value of a variable in another entity's script. Cannot return a table. Returns nil if the script is stopped by the script-write guard. | [<span class="ret var"></span>](types.md)
+getVectorLines() {: data-toc-label="getVectorLines()" data-toc-child-of="global-function-details" } | Returns Table of data representing the current Vector Lines on this entity. See [setVectorLines](#setvectorlines) for table format. | [<span class="ret tab"></span>](types.md)
 setDecals([<span class="tag tab"></span>](types.md) parameters) | Sets which decals are on an object. This removes other decals already present, and can remove all decals as well. | [<span class="ret boo"></span>](types.md) | [:i:](#setdecals)
-setLuaScript([<span class="tag str"></span>](types.md) script) {: data-toc-label="setLuaScript(...)" data-toc-child-of="global-function-details" } | Input a string as an entity's Lua script. Generally only used after spawning a new Object. | [<span class="ret boo"></span>](types.md) |
+setLuaScript([<span class="tag str"></span>](types.md) script) {: data-toc-label="setLuaScript(...)" data-toc-child-of="global-function-details" } | Input a string as an entity's Lua script. Lua can install ordinary gameplay code. Installing changed executable code that writes scripts requires host approval for that setup, including on newly spawned pieces. The host can review a blocked setup in Permissions and reload the original game. On Global, the script is saved with the game and runs when Global's scripts next start (when the game loads, or Play after Stop); until then the running script is unchanged. | [<span class="ret boo"></span>](types.md)
 setSnapPoints([<span class="tag tab"></span>](types.md) snap_points) | Replaces existing snap points with the specified list of snap points. | [<span class="ret boo"></span>](types.md) | [:i:](#setsnappoints)
-setTable([<span class="tag str"></span>](types.md) func_name, [<span class="tag tab"></span>](types.md) data) {: data-toc-label="setTable(...)" data-toc-child-of="global-function-details" } | Creates/updates a variable in another entity's script. Only used for tables. | [<span class="ret boo"></span>](types.md) |
-setVar([<span class="tag str"></span>](types.md) func_name, [<span class="tag var"></span>](types.md) data) {: data-toc-label="setVar(...)" data-toc-child-of="global-function-details" } | Creates/updates a variable in another entity's script. Cannot set a table. | [<span class="ret boo"></span>](types.md) |
+setTable([<span class="tag str"></span>](types.md) table_name, [<span class="tag tab"></span>](types.md) table) {: data-toc-label="setTable(...)" data-toc-child-of="global-function-details" } | Creates/updates a variable in another entity's script. Only used for tables. | [<span class="ret boo"></span>](types.md)
+setVar([<span class="tag str"></span>](types.md) var_name, [<span class="tag var"></span>](types.md) value) {: data-toc-label="setVar(...)" data-toc-child-of="global-function-details" } | Creates/updates a variable in another entity's script. Cannot set a table. | [<span class="ret boo"></span>](types.md)
 setVectorLines([<span class="tag tab"></span>](types.md) parameters) | Spawns Vector Lines from a list of parameters on this entity. | [<span class="ret boo"></span>](types.md) | [:i:](#setvectorlines)
 
 
@@ -371,7 +383,7 @@ setVectorLines([<span class="tag tab"></span>](types.md) parameters) | Spawns Ve
 -- Example returned Table
 {
 	center = {x=0, y=3, z=0, 0, 3, 0},
-	size = {x=5, y=5, z=5}, 5, 5, 5},
+	size = {x=5, y=5, z=5, 5, 5, 5},
 	offset = {x=0, y=-1, z=0, 0, -1, 0}
 }
 ```
@@ -392,7 +404,7 @@ setVectorLines([<span class="tag tab"></span>](types.md) parameters) | Spawns Ve
 -- Example returned Table
 {
 	center = {x=0, y=3, z=0, 0, 3, 0},
-	size = {x=5, y=5, z=5}, 5, 5, 5},
+	size = {x=5, y=5, z=5, 5, 5, 5},
 	offset = {x=0, y=-1, z=0, 0, -1, 0}
 }
 ```
@@ -485,7 +497,7 @@ end
 -- Example returned Table
 {
 	center = {x=0, y=3, z=0, 0, 3, 0},
-	size = {x=5, y=5, z=5}, 5, 5, 5},
+	size = {x=5, y=5, z=5, 5, 5, 5},
 	offset = {x=0, y=-1, z=0, 0, -1, 0}
 }
 ```
@@ -560,7 +572,9 @@ self.scale(2)
 !!!info "setPositionSmooth(vector, collide, fast)"
 	* [<span class="tag vec"></span>](types.md) **vector**: A positional Vector.
 	* [<span class="tag boo"></span>](types.md) **collide**: If the Object will collide with other Objects while moving.
+		* {>>Optional, defaults to false.<<}
 	* [<span class="tag boo"></span>](types.md) **fast**: If the Object is moved quickly.
+		* {>>Optional, defaults to false.<<}
 
 ---
 
@@ -572,7 +586,9 @@ self.scale(2)
 !!!info "setRotationSmooth(vector, collide, fast)"
 	* [<span class="tag vec"></span>](types.md) **vector**: A rotational Vector.
 	* [<span class="tag boo"></span>](types.md) **collide**: If the Object will collide with other Objects while rotating.
+		* {>>Optional, defaults to false.<<}
 	* [<span class="tag boo"></span>](types.md) **fast**: If the Object is rotated quickly.
+		* {>>Optional, defaults to false.<<}
 
 ---
 
@@ -588,7 +604,7 @@ self.scale(2)
 	* Buttons can not be clicked if there is another object between the pointer and the button. This does not include the Object the button is attached to.
 	* Buttons are placed relative to the Object they are attached to.
 	* The maximum font size is capped at 1000.
-	* The minimum width/height is 60. Any lower number (besides 0) will appear to be 60. This prevents visual glitches involving the corner rounding.
+	* The button and its click area use the requested dimensions, rounded down to whole panel pixels (3 Lua units per pixel). Rounded corners do not increase the size.
 	* A button width/height of 0 will cause the button not to be drawn, but its label will be. This can be a way to attach text to an Object.
 	* You cannot assign an index to a button. It is given one automatically.
 
@@ -613,7 +629,7 @@ self.scale(2)
 			* {>>Optional, defaults to 100.<<}
 		* [<span class="tag col"></span>](types.md#color) **parameters.color**: A Color for the clickable button.
 			* {>>Optional, defaults to {r=1, g=1, b=1}.<<}
-		* [<span class="tag col"></span>](types.md#color) **parameters.font_color**: A Color for the label text.
+		* [<span class="tag col"></span>](types.md#color) **parameters.font_color**: A Color for the label text. A partly transparent button fades its caption too. A fully transparent, sized button keeps its caption visible unless it has a visible hover or press color. A zero-size transparent button or a transparent button with a reveal color draws its resting caption at 1% opacity, as in v14.
 			* {>>Optional, defaults to {r=0, g=0, b=0}.<<}
 		* [<span class="tag col"></span>](types.md#color) **parameters.hover_color**: A Color for the background during mouse-over.
 			* {>>Optional.<<}
@@ -776,6 +792,8 @@ end
 		* [<span class="tag col"></span>](types.md#color) **parameters.hover_color**: A Color for the background during mouse-over.
 		* [<span class="tag col"></span>](types.md#color) **parameters.press_color**: A Color for the background when clicked.
 		* [<span class="tag str"></span>](types.md) **parameters.tooltip**: Text of a popup of text, similar to how an Object's name is displayed on mouseover.
+		* [<span class="tag boo"></span>](types.md) **parameters.use_player_theme**: Use the local player theme when no colors are authored. False preserves the original appearance. Omission retains the existing value.
+			* {>>Optional<<}
 
 ``` Lua
 self.editButton({index=0, label="New Label"})
@@ -835,7 +853,7 @@ self.editInput({index=0, value="New Value"})
 
 [<span class="ret tab"></span>](types.md) Returns a Table of all buttons on this Object. The Table contains parameters tables with the same keys as seen in the [createButton](#createbutton) section, except each Table of parameters also contains an __index__ entry. This is used to identify each button, used by [editButton](#editbutton) and [removeButton](#removebutton).
 
-Indexes start at 0.
+Button indices start at 0. Buttons removed with [removeButton](#removebutton) remain in this table at their original indices for the rest of the frame. The next frame reflects the removals. An object with no buttons returns `nil`. Calling `clearButtons()` empties the list immediately.
 
 ---
 
@@ -853,7 +871,7 @@ Indexes start at 0.
 
 [<span class="ret boo"></span>](types.md) Removes a specific button. Indexes start at 0. The first button on any given Object has an index of 0, the next button on it has an index of 1, etc. Each Object has its own indexes.
 
-Removing an index instantly causes all other higher indexes to shift down 1.
+The button stops accepting clicks immediately. For the rest of that frame, `getButtons()`, `editButton()` and `removeButton()` still use the original button indices. Use those indices when removing several buttons in one call. On the next frame, the remaining buttons are numbered consecutively from 0.
 
 !!!info "removeButton(index)"
 	* [<span class="tag int"></span>](types.md) **index**: Button index to remove.
@@ -1278,25 +1296,58 @@ The Object will be elevated (smooth moved upward), smoothly rotated to the rotat
 
 [<span class="ret boo"></span>](types.md) Adds a menu item to the objects right-click context menu.
 
-!!!info "addContextMenuItem(label, callback, keep_open)"
+!!!info "addContextMenuItem(label, callback, keep_open, icon)"
 	* [<span class="tag str"></span>](types.md) **label**: Label for the menu item.
 	* [<span class="tag fun"></span>](types.md) **callback**: Execute if menu item is selected.  Called as `callback(player_color, object_position, object)`
         * [<span class="tag str"></span>](types.md) **player_color** [Player Color](player/colors.md) who selected the menu item.
 		* [<span class="tag vec"></span>](types.md) **object_position** Position of object.
-		* [<span class="tag str"></span>](types.md) **object** Object in question.
+		* [<span class="tag obj"></span>](types.md) **object** Object in question.
 	* [<span class="tag boo"></span>](types.md) **keep_open**: Keep context menu open after menu
      item was selected.
         * {>>Optional, Default: keep_open = false. Close context menu after selection.<<}
+	* [<span class="tag str"></span>](types.md) **icon**: Optional name from the bundled [Material Design Icons catalogue](https://pictogrammers.com/library/mdi/), for example `dice-6` or `cards-outline`. Names are case-insensitive; underscores and the `mdi-` prefix are also accepted. Omitted, empty or unknown names show the action without an icon. The online catalogue may include newer icons that are not bundled yet. Icon names do not download images.
 
 ``` Lua
 function onLoad()
     self.addContextMenuItem("doStuff", itemAction)
+    -- Optional icon from the bundled Material Design Icons catalogue:
+    self.addContextMenuItem("Roll", itemAction, false, "dice-6")
 end
 
 function itemAction(player_color, position, object)
     log({player_color, position, object})
 end
 ```
+
+
+Alternatively, pass one **entry table** to `self.addContextMenuItem(entry)`:
+
+* **label**: Required nonempty string (up to 1024 characters).
+* **callback**: A Lua function with the same arguments as the positional form above.
+* **children**: An ordered array of entry tables. Every entry has exactly one of `callback` or `children`; a submenu must contain at least one entry. Submenus may contain further submenus.
+* **icon**: Optional bundled icon name, with the same rules as above.
+* **checked**: Optional boolean on actions. When supplied, displays the script's current selection state. Clicking an action does not change this value or other entries automatically.
+* **keep_open**: Optional boolean. Default false; children inherit their parent's value unless overridden.
+
+```lua
+function onLoad()
+    self.addContextMenuItem({
+        label = "Stance",
+        icon = "shield",
+        children = {
+            { label = "Attack", callback = attack, checked = false },
+            { label = "Defend", callback = defend, checked = true }
+        }
+    })
+end
+
+function attack(player_color) print("Attack selected by " .. player_color) end
+function defend(player_color) print("Defend selected by " .. player_color) end
+```
+
+Definitions are snapshots: to change labels, checks or children, call `self.clearContextMenu()` and register the updated entries. Changes appear when the menu is reopened. Register entries in `onLoad` to restore them after loading or rewinding. The host replicates menu metadata to clients and late joiners; Lua callbacks run on the host.
+
+Each registration supports up to 256 entries and eight levels including its root. Cycles, sparse children arrays, unknown fields and invalid types raise a Lua error naming the offending entry before anything is registered. Existing entries remain intact. Old positional calls can be mixed with table entries.
 
 ---
 
@@ -1320,6 +1371,8 @@ end
 [<span class="ret tab"></span>](types.md) Cuts (splits) a deck down to a given card. In other words, it counts down from the top of the deck and makes a new deck of that size and puts the remaining cards in the other pile.
 
 After the cut, the resulting decks much each have at least 2 cards. This means the parameter used must be between **2** and **totalNumberOfCards - 2**.
+
+When a count is supplied, returns the resulting piles, or `nil` if the deck cannot be cut. With no count, cuts in half and returns a success boolean instead.
 
 !!!important
 	New decks take a frame to be created. This means trying to act on them immediately will not work. Use a coroutine or timer to add a delay.
@@ -1453,14 +1506,14 @@ See [Wait.collect](wait.md#collect) for an example of using the hand stash.
 
 !!! info "putObject(put_object, index)"
 	  * [<span class="tag obj"></span>](types.md) **put_object**: An Object to place into the container.
-	  * [<span class="tag int"></span>](types.md) **index**: Target index inside the container.
+	  * [<span class="tag int"></span>](types.md) **index**: Zero-based insertion index inside a bag or deck: `0` is the first position, `1` is the second. This differs from one-based Lua table positions. Omit it (or use `-1`) for the container's default placement. Infinite bags and chip stacks ignore this parameter.
 		* {>>Optional<<}
 
 !!! info "Returned Object"
     The container is returned as the Object reference. Either this is the container/deck/stack the other Object was placed into, or the deck/stack that was formed by the putObject action.
 
 !!! info "Putting Cards into Decks"
-    When you call this `putObject()` to put a card into a deck, the card goes into the end of the deck which is closest to it in Y elevation. So, if both the card and the deck are resting on the table, the card will be put at the bottom of the deck. if the card is hovering above the deck, it will be put at the top."
+    When you omit `index` (or use `-1`) to put a card into a deck, the card goes into the end of the deck which is closest to it in Y elevation. So, if both the card and the deck are resting on the table, the card will be put at the bottom of the deck. If the card is hovering above the deck, it will be put at the top.
 
 ``` Lua
 -- Example of a script on a bag that places Object into itself
@@ -1470,6 +1523,34 @@ self.putObject(obj)
 
 ---
 
+
+#### registerContacts()
+
+[<span class="ret boo"></span>](types.md) Registers this object for Global onObjectContactEnter/onObjectContactExit events.
+
+Call in `onLoad` to observe this object's solid contacts, including attached colliders. A local object script is not required. Returns `true` on the host for a live object. Registration is not saved; register again after loading or restarting Global (the Scripting window's Play keeps it). Repeated calls are harmless.
+
+Global receives [onObjectContactEnter](events.md#onobjectcontactenter) and [onObjectContactExit](events.md#onobjectcontactexit). Object-local callbacks need no registration. There is no Stay event, and registration does not replay existing overlaps.
+
+#### unregisterContacts()
+
+[<span class="ret boo"></span>](types.md) Stops forwarding this object's simplified contact events to Global. Object-local callbacks are unaffected.
+
+Returns `true` if a registration was removed. Does not generate an Exit event.
+
+#### registerTriggers()
+
+[<span class="ret boo"></span>](types.md) Registers this object for Global onObjectTriggerEnter/onObjectTriggerExit events.
+
+Call in `onLoad` to observe this object's Custom Object trigger volumes (including attachments). A local object script is not required. Returns `true` on the host for a live object. Registration is not saved; register again after loading or restarting Global (the Scripting window's Play keeps it). Repeated calls are harmless.
+
+Global receives [onObjectTriggerEnter](events.md#onobjecttriggerenter) and [onObjectTriggerExit](events.md#onobjecttriggerexit). Object-local callbacks need no registration. There is no Stay event, and registration does not replay existing overlaps.
+
+#### unregisterTriggers()
+
+[<span class="ret boo"></span>](types.md) Stops forwarding this object's simplified trigger events to Global. Object-local callbacks are unaffected.
+
+Returns `true` if a registration was removed. Does not generate an Exit event.
 
 #### registerCollisions(...)
 
@@ -1484,7 +1565,9 @@ self.putObject(obj)
 
 #### reload()
 
-[<span class="ret obj"></span>](types.md) Returns Object reference of itself after it respawns itself. This function causes the Object to be deleted and respawned instantly to refresh it, so its old Object reference will no longer be valid.
+[<span class="ret obj"></span>](types.md) Returns Object reference of itself after it respawns itself. This function causes the Object to be deleted and respawned instantly to refresh it, so its old Object reference will no longer be valid. Calling reload() again on the old reference returns nil.
+
+A running script can refresh its own unchanged program on a single piece. When the host approves a script replacing its own code, that script can reload the same Object to run the approved replacement. Editing the code again invalidates this permission. Script-writing programs in the Object's contents, attachments or alternate states require separate approval. If a later operation is blocked before the replacement starts, the original script is restored so the host can review and retry the setup in Permissions.
 
 Most often this is used after using [setCustomObject(...)](#setcustomobject) to modify a custom object.
 
@@ -1570,7 +1653,7 @@ Certain interactions (e.g. physics) will not be able to take place until the obj
 			* {>>If rotation is used, flip's Bool will be ignored.<<}
 		* [<span class="tag str"></span>](types.md) **parameters.guid**: GUID of the Object to take.
 			* {>>Optional, no default. Only use index or guid, never both.<<}
-		* [<span class="tag int"></span>](types.md) **parameters.index**: Index of the Object to take.
+		* [<span class="tag int"></span>](types.md) **parameters.index**: Zero-based index of the Object to take: `0` is the first object, `1` is the second. Use the object's `index` from `getObjects()`, not its one-based Lua table position.
 			* {>>Optional, no default. Only use index or guid, never both.<<}
 		* [<span class="tag boo"></span>](types.md) **parameters.top**: If an object is taken from the top (vs bottom).
 			* {>>Optional, defaults to true.<<}
@@ -1802,6 +1885,9 @@ end
 !!!tip
 	Since `.call()` can only pass a single parameter, it's often necessary to bundle multiple variables into a single table to pass all of them at once.
 
+!!!tip
+	To keep a table that `.call()` returns, pass a table as `func_param`, even an empty one: `settings = Global.call("getSettings", {})`. You get your own copy, which can't contain functions. Otherwise the table still belongs to the other script: you can read it, but storing it, or a table inside it, in your own tables or variables raises an error, and anything you change in it changes the original.
+
 ---
 
 #### getDecals()
@@ -1978,6 +2064,9 @@ All properties are optional. When a property is omitted, it will be given the co
 
 > This function can also be used on the game world itself using Global.
 
+Returns `false` without replacing existing lines if a line has missing/empty points,
+non-finite positions, rotation or color, or a negative/non-finite thickness.
+
 !!!info "setVectorLines(parameters)"
 	* [<span class="tag tab"></span>](types.md) **parameters**: The table containing each "line's" data. Each contiguous line has its own sub-table.
 		* [<span class="tag tab"></span>](types.md) **points**: Table containing [Vector positions](types.md#vector) for each "point" on the line.
@@ -2010,3 +2099,31 @@ end
 
 
 ---
+
+### Behavior Function Details {: data-toc-sort }
+
+#### getBehavior()
+
+Returns `interaction` (`Generic`, `Figurine`, `Dice`, `Coin`, or `Board`), `container` (`None`, `Bag`, or `InfiniteBag`), `stackable`, and `impact_material` (`Default`, `None`, `Plastic`, `Wood`, `Metal`, `Cardboard`, `Glass`, or `Felt`). Older objects report their original defaults. Cards, decks, and specialized scripted objects return nil.
+
+Stackable objects only merge with matching object definitions; appearance, hierarchy, scripts and settings must match. Child objects contribute appearance and colliders; the root owns gameplay and inventory.
+#### setBehavior(parameters)
+
+Accepts any fields returned by `getBehavior()`. Omitted fields keep their current values. Enum names are case insensitive. A container cannot also be stackable. Empty a bag before changing its container mode, stop searching its contents, and separate a stack before disabling stacking. Returns false for unsupported objects or invalid changes. Existing GUIDs, assets, hierarchy, scripts, physics settings and AssetBundle effects are preserved.
+
+!!!info "setBehavior(parameters)"
+	* [<span class="tag tab"></span>](types.md) **parameters**: Gameplay settings to change. Omitted fields retain their current values.
+		* [<span class="tag str"></span>](types.md) **parameters.interaction**: Generic, Figurine, Dice, Coin or Board; case insensitive.
+			* {>>Optional<<}
+		* [<span class="tag str"></span>](types.md) **parameters.container**: None, Bag or InfiniteBag; case insensitive.
+			* {>>Optional<<}
+		* [<span class="tag boo"></span>](types.md) **parameters.stackable**: Whether matching copies can stack. Containers cannot be stackable.
+			* {>>Optional<<}
+		* [<span class="tag str"></span>](types.md) **parameters.impact_material**: Default, None, Plastic, Wood, Metal, Cardboard, Glass or Felt; case insensitive.
+			* {>>Optional<<}
+
+```lua
+self.setBehavior({container = 'Bag', stackable = false, impact_material = 'Wood'})
+```
+
+No automatic migration occurs for old saves. Their legacy behavior remains authoritative until explicitly edited. Existing `setCustomObject` type/stackable parameters also update an explicit behavior; `getCustomObject().type` describes container first, then stacking, then interaction. Use `getBehavior()` to inspect combinations.

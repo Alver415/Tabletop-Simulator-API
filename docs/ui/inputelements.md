@@ -48,7 +48,8 @@ Attribute Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 -- | -- | -- | --
 onValueChanged | Each time the text is changed, a Lua function with this name will be triggered. | string | *(none)*
 onEndEdit | When the input box is deselected, a Lua function with this name will be triggered. | string | *(none)*
-text | The string in the text box, if any. Is the value sent to onValueChanged's or onEndEdit's function. | string | *(none)*
+onSubmit | When Return or Enter is pressed in the input box, a Lua function with this name will be triggered, after onEndEdit's. Not for the `MultiLineNewLine` lineType, where Return adds a line. | string | *(none)*
+text | The string in the text box, if any. Is the value sent to onValueChanged's, onEndEdit's or onSubmit's function. | string | *(none)*
 placeholder | A string that is semi-visible when there is no text in the input. | string | *(none)*
 interactable |  | [<span class="tag boo"></span>](attributes.md#attribute-types) | `true`
 colors |  | [<span class="tag xmlcb"></span>](attributes.md#attribute-types) | `#FFFFFF|#FFFFFF|#C8C8C8|rgba(0.78,0.78,0.78,0.5)`
@@ -63,7 +64,7 @@ textColor |  | [<span class="tag xmlco"></span>](attributes.md#attribute-types) 
 characterLimit |  | int | `0` (no limit)
 
 !!!note
-    The text typed into an XML input field can't be obtained outside of the automatically passed arguments to `onValueChanged` / `onEndEdit`.
+    The text typed into an XML input field can't be obtained outside of the automatically passed arguments to `onValueChanged` / `onEndEdit` / `onSubmit`.
 
 !!!example
     ```xml

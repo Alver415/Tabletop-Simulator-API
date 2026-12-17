@@ -17,18 +17,13 @@ Check [Manipulation examples](#manipulation-examples) for more detailed usage.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-Color([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b) | Return a color with specified (r, g, b) components. | [<span class="ret col"></span>](types.md) | [:i:](#colornew)
-Color([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b, [<span class="tag flo"></span>](types.md) a) | Return a color with specified (r, g, b, a) components. | [<span class="ret col"></span>](types.md) | [:i:](#colornew)
-Color([<span class="tag tab"></span>](types.md) t) | Return a color with r&#47;g&#47;b&#47;a <!-- (Not work in 12.3.5) or 1&#47;2&#47;3&#47;4 --> components from source table<!-- (r&#47;g&#47;b&#47;a first)-->. | [<span class="ret col"></span>](types.md) | [:i:](#colornew)
-Color.new(...) | Same as Color(...). | [<span class="ret col"></span>](types.md) | [:i:](#colornew)
-Color.fromString([<span class="tag str"></span>](types.md) colorStr) | Return a color from a color string ('Red', 'Green' etc), capitalization ignored. | [<span class="ret col"></span>](types.md) | [:i:](#colorfromstring)
+Color([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b) | Return a color with specified (r, g, b) components. | [<span class="ret col"></span>](types.md#color) | [:i:](#colornew)
+Color([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b, [<span class="tag flo"></span>](types.md) a) | Return a color with specified (r, g, b, a) components. | [<span class="ret col"></span>](types.md#color) | [:i:](#colornew)
+Color([<span class="tag tab"></span>](types.md) t) | Return a color with r&#47;g&#47;b&#47;a <!-- (Not work in 12.3.5) or 1&#47;2&#47;3&#47;4 --> components from source table<!-- (r&#47;g&#47;b&#47;a first)-->. | [<span class="ret col"></span>](types.md#color) | [:i:](#colornew)
+Color.new(...) | Same as Color(...). | [<span class="ret col"></span>](types.md#color) | [:i:](#colornew)
+Color.fromString([<span class="tag str"></span>](types.md) colorStr) | Return a color from a color string ('Red', 'Green' etc), capitalization ignored. | [<span class="ret col"></span>](types.md#color) | [:i:](#colorfromstring)
 Color.Blue | Shorthand for Color.fromString('Blue'), works for all [Player](player/colors.md) and [added colors](#coloradd), capitalization ignored. Also return the color name. | [<span class="ret col"></span>](types.md)[<span class="ret str"></span>](types.md) | [:i:](#colorblue)
-
-<!--
-This function exist but in version 12.3.5 she is not working.
-
-Color.fromHex([<span class="tag str"></span>](types.md) hexStr) | Return a color from a hex representation string ('#ff112233', 'ff1122'), hash sign and alpha are optional. | [<span class="ret col"></span>](types.md)
--->
+Color.fromHex([<span class="tag str"></span>](types.md) hexStr) | Return a color from a hex representation string ('#ff112233', 'ff1122'), hash sign and alpha are optional. | [<span class="ret col"></span>](types.md#color)
 
 
 ###Constructors examples
@@ -51,10 +46,10 @@ In addition to accessing color components by their numeric indices (1, 2, 3, 4) 
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-setAt([<span class="tag str"></span>](types.md) k, [<span class="tag flo"></span>](types.md) value) | Sets a component to value and returns self. | [<span class="ret sel"></span>](types.md#vector)  | [:i:](#setat)
-set([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b, [<span class="tag flo"></span>](types.md) a) | Sets `r`, `g`, `b`, `a` components to given values and returns self, alpha is optional| [<span class="ret sel"></span>](types.md#vector) | [:i:](#set)
+setAt([<span class="tag str"></span>](types.md) k, [<span class="tag flo"></span>](types.md) value) | Sets a component to value and returns self. | [<span class="ret sel"></span>](types.md) | [:i:](#setat)
+set([<span class="tag flo"></span>](types.md) r, [<span class="tag flo"></span>](types.md) g, [<span class="tag flo"></span>](types.md) b, [<span class="tag flo"></span>](types.md) a) | Sets `r`, `g`, `b`, `a` components to given values and returns self, alpha is optional | [<span class="ret sel"></span>](types.md) | [:i:](#set)
 get() | Returns `r`, `g`, `b`, `a` components as four separate values. | [<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md) | [:i:](#get)
-copy() | Returns a separate Color with identical component values. | [<span class="ret col"></span>](types.md#vector) | [:i:](#copy)
+copy() | Returns a separate Color with identical component values. | [<span class="ret col"></span>](types.md#color) | [:i:](#copy)
 
 !!!tip
     Before `Color` was introduced, color tables contained separate values under 1, 2, 3, 4 and r, g, b, a keys, with letter keys taking precedence when they were different. This is no longer the case, and using letter and numerical keys is equivalent. However, when iterating over Color components you have to use `pairs` and only letter keys will be read there.
@@ -84,12 +79,18 @@ end
 
 ##Arithmetics summary
 
-Color also allows you to use arithmetic operators to performs basic operations:
+Color also allows you to use arithmetic operators to perform basic operations.
+Multiplication and division return a new Color, clamp RGB to [0, 1], and preserve alpha.
+Multiplication accepts a number on either side; division requires a Color on the left
+and a nonzero number on the right. Other operand types raise an error.
 
 Operator | Description | Return | &nbsp;
 -- | -- | -- | --
 [<span class="tag col"></span>](types.md) one == [<span class="tag col"></span>](types.md) two | Return true if both colors identical or within a small margin of each other, false otherwise. See also [color:equals()](#equals). | [<span class="tag boo"></span>](types.md)
-tostring([<span class="tag col"></span>](types.md) col) | Return a string description of a color. | [<span class="tag str"></span>](types.md)
+tostring([<span class="tag col"></span>](types.md#color) col) | Return a string description of a color. | [<span class="tag str"></span>](types.md)
+[<span class="tag col"></span>](types.md) one * [<span class="tag flo"></span>](types.md) factor | Returns a new Color with RGB multiplied by the factor and clamped to [0, 1], preserving alpha. | [<span class="ret col"></span>](types.md#color)
+[<span class="tag flo"></span>](types.md) factor * [<span class="tag col"></span>](types.md) one | Returns a new Color with RGB multiplied by the factor and clamped to [0, 1], preserving alpha. | [<span class="ret col"></span>](types.md#color)
+[<span class="tag col"></span>](types.md) one / [<span class="tag flo"></span>](types.md) factor | Returns a new Color with RGB divided by the nonzero factor and clamped to [0, 1], preserving alpha. | [<span class="ret col"></span>](types.md#color)
 
 ###Arithmetics examples
 
@@ -97,6 +98,9 @@ tostring([<span class="tag col"></span>](types.md) col) | Return a string descri
 function onLoad()
 	local col = Color({r = 0.118, g = 0.53, b = 1})
     print(col == Color.blue) --> true
+    local tint = Color(0.2, 0.4, 0.8, 0.5)
+    local dim = tint / 2 -- Color(0.1, 0.2, 0.4, 0.5)
+    local bright = 2 * tint -- Color(0.4, 0.8, 1, 0.5); RGB is clamped
 
     -- Color : Blue { r = 0.118, g = 0.53, b = 1, a = 1}
     tostring(Color(0.118, 0.53, 1))
@@ -116,15 +120,15 @@ Method Name | Description | Return | &nbsp;
 -- | -- | -- | --:
 col:toHex([<span class="tag boo"></span>](types.md) includeAlpha) | Returns a hex string for `col`, boolean parameter `includeAlpha`. | [<span class="ret str"></span>](types.md) | [:i:](#tohex)
 col:toString([<span class="tag flo"></span>](types.md) tolerance) | Returns a color string if matching this instance, nil otherwise, optional numeric `tolerance` param. | [<span class="ret str"></span>](types.md) | [:i:](#tostring)
-col:equals([<span class="tag col"></span>](types.md) otherCol, [<span class="tag flo"></span>](types.md) num) | Returns true if `otherCol` same as `col`, false otherwise, optional numeric tolerance param. | [<span class="ret boo"></span>](types.md) | [:i:](#equals)
-col:lerp([<span class="tag col"></span>](types.md) otherCol, [<span class="tag flo"></span>](types.md) num) | Return a color some part of the way between `col` and `otherCol`, numeric arg [0, 1] is the fraction. | [<span class="ret col"></span>](types.md) | [:i:](#lerp)
+col:equals([<span class="tag col"></span>](types.md#color) otherCol, [<span class="tag flo"></span>](types.md) num) | Returns true if `otherCol` same as `col`, false otherwise, optional numeric tolerance param. | [<span class="ret boo"></span>](types.md) | [:i:](#equals)
+col:lerp([<span class="tag col"></span>](types.md#color) otherCol, [<span class="tag flo"></span>](types.md) num) | Return a color some part of the way between `col` and `otherCol`, numeric arg [0, 1] is the fraction. | [<span class="ret col"></span>](types.md#color) | [:i:](#lerp)
 col:dump([<span class="tag str"></span>](types.md) prefix) | Return a string description of a color with an optional `prefix`. | [<span class="ret str"></span>](types.md)<br>[<span class="ret flo"></span>](types.md) | [:i:](#dump)
 
 ###Other methods
 Method Name | Description | Return | &nbsp;
 -- | -- | -- | --:
 Color.list | Returns a table of all color strings. | [<span class="ret tab"></span>](types.md) | [:i:](#colorlist)
-Color.Add([<span class="tag str"></span>](types.md) name, [<span class="tag col"></span>](types.md) yourColor) | Add your own color definition to the class. | [<span class="ret nil"></span>](types.md) | [:i:](#coloradd)
+Color.Add([<span class="tag str"></span>](types.md) name, [<span class="tag col"></span>](types.md#color) yourColor) | Add or replace a color definition in this script. Names are case-insensitive; replacing a color does not add a duplicate to Color.list or change player seat colors. | [<span class="ret nil"></span>](types.md) | [:i:](#coloradd)
 
 ---
 
@@ -220,9 +224,13 @@ Providing a nil value makes it ignore that argument.
 
 !!!info "set(r, g, b, a)"
     * [<span class="tag flo"></span>](types.md) **r**: New value of Red component.
+        * {>>Optional<<}
     * [<span class="tag flo"></span>](types.md) **g**: New value of Green component.
+        * {>>Optional<<}
     * [<span class="tag flo"></span>](types.md) **b**: New value of Blue component.
+        * {>>Optional<<}
     * [<span class="tag flo"></span>](types.md) **a**: New value of Alpha component.
+        * {>>Optional<<}
 
 ``` Lua
 col = Color.black
@@ -361,7 +369,7 @@ data = {
 
 ####Color.Add(...)
 
-[<span class="ret nil"></span>](types.md) Add your own color definition to the class.
+[<span class="ret nil"></span>](types.md) Add or replace a color definition in this script. Names are case-insensitive; replacing a color does not add a duplicate to Color.list or change player seat colors.
 
 !!!info "dump(name, yourColor)"
     * [<span class="tag str"></span>](types.md) **name**: The name of the color.

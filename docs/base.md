@@ -9,28 +9,28 @@ General functions which work within any script.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-addContextMenuItem([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md) toRunFunc, [<span class="tag boo"></span>](types.md) keep_open, [<span class="tag boo"></span>](types.md) require_table) | Adds a menu item to the Global right-click context menu. Global menu is shown when player right-clicks on empty space or table. | [<span class="ret boo"></span>](types.md) | [:i:](#addcontextmenuitem)
-clearContextMenu() {: data-toc-label="clearContextMenu()" data-toc-child-of="global-function-details" } | Clears all menu items added by function [addContextMenuItem(...)](#addcontextmenuitem). | [<span class="ret boo"></span>](types.md) |
-chooseInHand([<span class="tag str"></span>](types.md) label, [<span class="tag int"></span>](types.md) min_selected_count, [<span class="tag int"></span>](types.md) min_selected_count, [<span class="tag str"></span>](types.md) prompt, [<span class="tag tab"></span>](types.md) player_colors) | Start hand select mode. | [<span class="ret tab"></span>](types.md) | [:i:](#chooseinhand)
-chooseInHandOrCancel([<span class="tag str"></span>](types.md) label, [<span class="tag int"></span>](types.md) min_selected_count, [<span class="tag int"></span>](types.md) min_selected_count, [<span class="tag str"></span>](types.md) prompt, [<span class="tag tab"></span>](types.md) player_colors) | Start hand select mode with additional Cancel button. | [<span class="ret tab"></span>](types.md) | [:i:](#chooseinhandorcancel)
+addContextMenuItem([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md#function) toRunFunc, [<span class="tag boo"></span>](types.md) keep_open, [<span class="tag boo"></span>](types.md) require_table, [<span class="tag str"></span>](types.md) icon) | Adds a menu item to the Global right-click context menu. Global menu is shown when player right-clicks on empty space or table. | [<span class="ret boo"></span>](types.md) | [:i:](#addcontextmenuitem)
+clearContextMenu() {: data-toc-label="clearContextMenu()" data-toc-child-of="global-function-details" } | Clears all menu items added by function [addContextMenuItem(...)](#addcontextmenuitem). | [<span class="ret boo"></span>](types.md)
+chooseInHand([<span class="tag str"></span>](types.md) label, [<span class="tag int"></span>](types.md) min_selection_count, [<span class="tag int"></span>](types.md) max_selection_count, [<span class="tag str"></span>](types.md) prompt, [<span class="tag tab"></span>](types.md) player_colors) | Start hand select mode. | [<span class="ret tab"></span>](types.md) | [:i:](#chooseinhand)
+chooseInHandOrCancel([<span class="tag str"></span>](types.md) label, [<span class="tag int"></span>](types.md) min_selection_count, [<span class="tag int"></span>](types.md) max_selection_count, [<span class="tag str"></span>](types.md) prompt, [<span class="tag tab"></span>](types.md) player_colors) | Start hand select mode with additional Cancel button. | [<span class="ret tab"></span>](types.md) | [:i:](#chooseinhandorcancel)
 clearChooseInHand([<span class="tag tab"></span>](types.md) player_colors) | Clear hand select mode. | [<span class="ret tab"></span>](types.md) | [:i:](#clearchooseinhand)
 currentChooseInHand([<span class="tag str"></span>](types.md) player_color) | Get label of current hand select mode for given player. | [<span class="ret str"></span>](types.md) | [:i:](#currentchooseinhand)
 copy([<span class="tag tab"></span>](types.md) object_list) | Copy a list of Objects to the clipboard. Works with [paste(...)](#paste). | [<span class="ret boo"></span>](types.md) | [:i:](#copy)
 destroyObject([<span class="tag obj"></span>](types.md) obj) | Destroy an Object. | [<span class="ret boo"></span>](types.md) | [:i:](#destroyobject)
-flipTable() {: #fliptable data-toc-label="flipTable()" data-toc-child-of="global-function-details" } | Flip the table. | [<span class="ret boo"></span>](types.md) |
-getAllObjects() {: #getallobjects data-toc-label="getAllObjects()" data-toc-child-of="global-function-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [getObjects()](#getobjects)_.</p>Returns a Table of all [Objects](object.md) in the game _except hand zones_. | [<span class="ret tab"></span>](types.md) |
+flipTable() {: #fliptable data-toc-label="flipTable()" data-toc-child-of="global-function-details" } | Flip the table. | [<span class="ret boo"></span>](types.md)
+getAllObjects() {: #getallobjects data-toc-label="getAllObjects()" data-toc-child-of="global-function-details" } | <p>[<span class="tag deprecated"></span>](intro.md#deprecated) _Use [getObjects()](#getobjects)_.</p>Returns a Table of all [Objects](object.md) in the game _except hand zones_. | [<span class="ret tab"></span>](types.md)
 getObjectFromGUID([<span class="tag str"></span>](types.md) guid) | Returns Object by its GUID. Will return `nil` if this GUID doesn't currently exist. | [<span class="ret obj"></span>](types.md) | [:i:](#getobjectfromguid)
 getObjects() | Returns a Table of all [Objects](object.md) in the game. | [<span class="ret tab"></span>](types.md) | [:i:](#getobjects)
 getObjectsWithTag([<span class="tag str"></span>](types.md) tag) | Returns Table of all [Objects](object.md) which have the specified tag attached. | [<span class="ret tab"></span>](types.md) | [:i:](#getobjectswithtag)
 getObjectsWithAnyTags([<span class="tag tab"></span>](types.md) tags) | Returns Table of all [Objects](object.md) which have at least one of the specified tags attached. | [<span class="ret tab"></span>](types.md) | [:i:](#getobjectswithanytags)
 getObjectsWithAllTags([<span class="tag tab"></span>](types.md) tags) | Returns Table of all [Objects](object.md) which have all of the specified tags attached. | [<span class="ret tab"></span>](types.md) | [:i:](#getobjectswithalltags)
-getSeatedPlayers() {: #getseatedplayers data-toc-label="getSeatedPlayers()" data-toc-child-of="global-function-details" } | Returns a Table of the [Player Colors](player/colors.md) strings of seated players. | [<span class="ret tab"></span>](types.md) |
+getSeatedPlayers() {: #getseatedplayers data-toc-label="getSeatedPlayers()" data-toc-child-of="global-function-details" } | Returns a Table of the [Player Colors](player/colors.md) strings of seated players. | [<span class="ret tab"></span>](types.md)
 group([<span class="tag tab"></span>](types.md) objects) | Groups objects together, like how the ++G++ key does for players. | [<span class="ret tab"></span>](types.md) | [:i:](#group)
-paste([<span class="tag tab"></span>](types.md) parameters) | Pastes Objects in-game that were copied to the in-game clipboard. Works with [copy(...)](#copy). | [<span class="ret tab"></span>](types.md) | [:i:](#paste)
-setLookingForPlayers([<span class="tag boo"></span>](types.md) lfp) {: #setlookingforplayers data-toc-label="setLookingForPlayers(...)" data-toc-child-of="global-function-details" } | Enables/disables looking for group. This is visible in the server browsers, indicating if you are recruiting for a game. | [<span class="ret boo"></span>](types.md) |
+paste([<span class="tag tab"></span>](types.md) parameters) | Pastes Objects in-game that were copied to the in-game clipboard. A batch containing a script writer requires host approval for that setup before any pieces are placed. Works with [copy(...)](#copy). | [<span class="ret tab"></span>](types.md) | [:i:](#paste)
+setLookingForPlayers([<span class="tag boo"></span>](types.md) lfp) {: #setlookingforplayers data-toc-label="setLookingForPlayers(...)" data-toc-child-of="global-function-details" } | Enables/disables looking for group. This is visible in the server browsers, indicating if you are recruiting for a game. Enabling it starts a request for the game's player count (its Number of Players, else the table's player seats), which ends by itself once those players have sat down; it has no effect on a game other players cannot find. | [<span class="ret boo"></span>](types.md)
 spawnObject([<span class="tag tab"></span>](types.md) parameters) | Spawns an object. | [<span class="ret obj"></span>](types.md) | [:i:](#spawnobject)
-spawnObjectData([<span class="tag tab"></span>](types.md) parameters) | Spawns an object from a data table. | [<span class="ret obj"></span>](types.md) | [:i:](#spawnobjectdata)
-spawnObjectJSON([<span class="tag tab"></span>](types.md) parameters) | Spawns an object from a JSON string. | [<span class="ret obj"></span>](types.md) | [:i:](#spawnobjectjson)
+spawnObjectData([<span class="tag tab"></span>](types.md) parameters) | Spawns an object from a data table. Spawning a copy containing executable script writers requires host approval for that setup. | [<span class="ret obj"></span>](types.md) | [:i:](#spawnobjectdata)
+spawnObjectJSON([<span class="tag tab"></span>](types.md) parameters) | Spawns an object from a JSON string. Spawning a copy containing executable script writers requires host approval for that setup. | [<span class="ret obj"></span>](types.md) | [:i:](#spawnobjectjson)
 startLuaCoroutine([<span class="tag obj"></span>](types.md) function_owner, [<span class="tag str"></span>](types.md) function_name) | Start a coroutine. | [<span class="ret boo"></span>](types.md) | [:i:](#startluacoroutine)
 stringColorToRGB([<span class="tag str"></span>](types.md) player_color) | Converts a [Player Color](player/colors.md) string into a Color Table for tinting. | [<span class="ret col"></span>](types.md#color) | [:i:](#stringcolortorgb)
 
@@ -39,15 +39,15 @@ Rewind states are stored periodically. If a store happens **in the middle of a c
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-storeRewindState([<span class="tag fun"></span>](types.md) and_then, [<span class="tag boo"></span>](types.md) block_further_stores) | Stores a rewind state. | [<span class="ret boo"></span>](types.md) | [:i:](#storerewindstate)
+storeRewindState([<span class="tag fun"></span>](types.md#function) and_then, [<span class="tag boo"></span>](types.md) block_further_stores) | Stores a rewind state. | [<span class="ret boo"></span>](types.md) | [:i:](#storerewindstate)
 allowRewindStore() | Clears the block on storing rewind states. | [<span class="ret boo"></span>](types.md) | [:i:](#allowrewindstore)
 
 ####Hotkey Functions
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-addHotkey([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md) toRunFunc, [<span class="tag boo"></span>](types.md) trigger_on_key_up)  | Adds a bindable hotkey to the game. | [<span class="ret boo"></span>](types.md) | [:i:](#addhotkey)
-clearHotkeys() {: #clearhotkeys data-toc-label="clearHotkeys()" data-toc-child-of="hotkey-function-details" } | Clears all hotkeys previously added via [addHotkey(...)](#addhotkey). | [<span class="ret boo"></span>](types.md) |
-showHotkeyConfig() {: #showhotkeyconfig data-toc-label="showHotkeyConfig()" data-toc-child-of="hotkey-function-details" } | Shows the hotkey configuration window under Options->Game Keys. | [<span class="ret boo"></span>](types.md) |
+addHotkey([<span class="tag str"></span>](types.md) label, [<span class="tag fun"></span>](types.md#function) toRunFunc, [<span class="tag boo"></span>](types.md) trigger_on_key_up) | Adds a bindable hotkey to the game. | [<span class="ret boo"></span>](types.md) | [:i:](#addhotkey)
+clearHotkeys() {: #clearhotkeys data-toc-label="clearHotkeys()" data-toc-child-of="hotkey-function-details" } | Clears all hotkeys previously added via [addHotkey(...)](#addhotkey). | [<span class="ret boo"></span>](types.md)
+showHotkeyConfig() {: #showhotkeyconfig data-toc-label="showHotkeyConfig()" data-toc-child-of="hotkey-function-details" } | Shows the hotkey configuration window under Options->Game Keys. | [<span class="ret boo"></span>](types.md)
 
 ###Message Functions
 Functions which handle sending and displaying data.
@@ -62,7 +62,14 @@ logStyle([<span class="tag str"></span>](types.md) tag, [<span class="tag col"><
 print([<span class="tag str"></span>](types.md) message) | Prints a string into chat that only the host is able to see. Used for debugging scripts. | [<span class="ret nil"></span>](types.md) | [:i:](#print)
 printToAll([<span class="tag str"></span>](types.md) message, [<span class="tag col"></span>](types.md#color) message_tint) | Print a message into the chat of all connected players. | [<span class="ret boo"></span>](types.md) | [:i:](#printtoall)
 printToColor([<span class="tag str"></span>](types.md) message, [<span class="tag str"></span>](types.md) player_color, [<span class="tag col"></span>](types.md#color) message_tint) | Print a message to a specific [Player Color](player/colors.md). | [<span class="ret boo"></span>](types.md) | [:i:](#printtocolor)
-sendExternalMessage([<span class="tag tab"></span>](types.md) data) {: #sendexternalmessage data-toc-label="sendExternalMessage(...)" data-toc-child-of="message-function-details" } | Send a table to your external script editor, most likely Atom. This is for custom editor functionality. | [<span class="ret boo"></span>](types.md) |
+sendExternalMessage([<span class="tag tab"></span>](types.md) data) {: #sendexternalmessage data-toc-label="sendExternalMessage(...)" data-toc-child-of="message-function-details" } | Send a table to your external script editor, most likely Atom. This is for custom editor functionality. | [<span class="ret boo"></span>](types.md)
+
+###Class Functions
+Classes for your scripts: their fields, methods and parents, checked as they're used.
+
+Function Name | Description | Return | &nbsp;
+-- | -- | -- | --
+class([<span class="tag str"></span>](types.md) declaration) | Declare a class: its parents, its fields and its methods, written in a long string. Call the class to make an instance. | [<span class="ret tab"></span>](types.md) | [:i:](#class)
 
 
 ---
@@ -71,11 +78,52 @@ sendExternalMessage([<span class="tag tab"></span>](types.md) data) {: #sendexte
 
 ###Global Function Details {: data-toc-sort }
 
+####class(...)
+
+[<span class="ret tab"></span>](types.md) [<span class="ret tab"></span>](types.md) Declare a class: its parents, its fields and its methods, written in a long string. Call the class to make an instance.
+
+!!!info "class(declaration)"
+	* [<span class="tag str"></span>](types.md) **declaration**: The class's declaration: its parents first (`: Parent, ...`), then a member a line.
+
+``` Lua
+-- A class: its declaration a long string, a member a line.
+Animal = class[[
+    name: string                  -- a field and its type
+    legs := 4                     -- a field and its value: its type is the value's
+    tint: Color = Color(1, 0, 0)  -- both
+    speak: (self -> string)       -- a method: a function whose first parameter is self
+]]
+function Animal:speak() return self.name .. " makes a noise" end
+
+-- A class with parents: them first, after a colon.
+Duck = class[[ : Animal
+    quack: (self -> string)
+]]
+function Duck:quack() return self.name .. " quacks!" end
+
+-- An instance: the class called with a table of its fields.
+local donald = Duck{ name = "Donald" }
+print(donald:quack(), donald.legs)
+```
+
+A member is `name: T` (any type a cast can name), `name := value` (its type the value's) or `name: T = value`. A value is a literal: a number, a string, `true`, `false`, `nil`, `{}`, `Vector(x, y, z)` or `Color(r, g, b)`. A method is declared by its type, `name: (self, ... -> ...)`, and defined as any function is, `function Duck:quack() ... end`; the Scripting window tells of one nothing defines.
+
+An instance starts each field it isn't given, and its class doesn't give a value, at its value, or else at its type's default: `0` for a number, `""` for a string, `false` for a boolean, a new empty table for a list or a table, and `Vector(0, 0, 0)` or `Color(0, 0, 0)`. A type that can be nil (`string?`) has its other type's default; any other (`any`, an Object, a function, another class) starts as `nil`. A type alias is read from any of the mod's scripts.
+
+A parent is a class declared with `class[[...]]` too, named as the script has it: its global, a local, or a local another module's class is required into (`local Base = require("animal")`). Its fields and methods are its children's; where two parents have the same one, the first parent's is used. A class is exact: the Scripting window's type check tells of a field an instance is given that the class and its parents don't declare, and of one given a value of another type. Nothing is checked as the script runs. A class is named by the variable it's assigned to. Assigned to a global, it's that script's global, as any is: Global's (with the modules it requires), or one object's; another object's script can't call it, though the Scripting window's casts can name it as a type anywhere.
+
+`Dog.__class` tells of a class, and of its instances: its `name`, its `parents`, and its `fields`, its parents' too, each with its `name`, its `type` as written and `resolved` (each type alias in it replaced by its type), its `default`, the class it's `from`, and whether it's a `method`. It's made afresh each time it's read.
+
+`class` is the game's only in a script that declares a class (`Name = class[[...]]`, `local Name = class[[...]]` or `M.Name = class[[...]]`) and names `class` nowhere else; in any other it's `nil`, so a script with its own `class` keeps it. It's the same for every host: the Scripting window's Type Annotations setting changes only what the type check reads.
+
+---
+
+
 ####addContextMenuItem(...)
 
 [<span class="ret boo"></span>](types.md) Adds a menu item to the Global right-click context menu. Global menu is shown when player right-clicks on empty space or table.
 
-!!!info "addContextMenuItem(label, toRunFunc, keep_open, require_table)"
+!!!info "addContextMenuItem(label, toRunFunc, keep_open, require_table, icon)"
 	* [<span class="tag str"></span>](types.md) **label**: Label for the menu item.
 	* [<span class="tag fun"></span>](types.md) **toRunFunc**: Execute if menu item is selected.
         * [<span class="tag str"></span>](types.md) **player_color** [Player Color](player/colors.md) who selected the menu item.
@@ -83,18 +131,53 @@ sendExternalMessage([<span class="tag tab"></span>](types.md) data) {: #sendexte
 	* [<span class="tag boo"></span>](types.md) **keep_open**: Keep context menu open after menu
      item was selected.
         * {>>Optional, Default: keep_open = false. Close context menu after selection.<<}
-	* [<span class="tag boo"></span>](types.md) **require_table**: Show added menu item when right-clicked on empty space or table.
+	* [<span class="tag boo"></span>](types.md) **require_table**: Require a surface position; hide the action when right-clicking empty space.
 		* {>>Optional, Default: require_table = false. Show when right-clicked on empty space or table <<}
+	* [<span class="tag str"></span>](types.md) **icon**: Optional name from the bundled [Material Design Icons catalogue](https://pictogrammers.com/library/mdi/), for example `dice-6` or `cards-outline`. Names are case-insensitive; underscores and the `mdi-` prefix are also accepted. Omitted, empty or unknown names show the action without an icon. The online catalogue may include newer icons that are not bundled yet. Icon names do not download images.
 
 ``` Lua
 function onLoad()
     addContextMenuItem("doStuff", itemAction)
+    -- Optional icon from the bundled Material Design Icons catalogue:
+    addContextMenuItem("Roll", itemAction, false, false, "dice-6")
 end
 
 function itemAction(player_color, menu_position)
     print(player_color)
 end
 ```
+
+
+Alternatively, pass one **entry table** to `addContextMenuItem(entry)`:
+
+* **label**: Required nonempty string (up to 1024 characters).
+* **callback**: A Lua function with the same arguments as the positional form above.
+* **children**: An ordered array of entry tables. Every entry has exactly one of `callback` or `children`; a submenu must contain at least one entry. Submenus may contain further submenus.
+* **icon**: Optional bundled icon name, with the same rules as above.
+* **checked**: Optional boolean on actions. When supplied, displays the script's current selection state. Clicking an action does not change this value or other entries automatically.
+* **keep_open**: Optional boolean. Default false; children inherit their parent's value unless overridden.
+
+The global form also accepts `require_table`: true requires a surface position for that entry and every descendant. Default false.
+
+```lua
+function onLoad()
+    addContextMenuItem({
+        label = "Stance",
+        icon = "shield",
+        children = {
+            { label = "Attack", callback = attack, checked = false },
+            { label = "Defend", callback = defend, checked = true }
+        }
+    })
+end
+
+function attack(player_color) print("Attack selected by " .. player_color) end
+function defend(player_color) print("Defend selected by " .. player_color) end
+```
+
+Definitions are snapshots: to change labels, checks or children, call `clearContextMenu()` and register the updated entries. Changes appear when the menu is reopened. Register entries in `onLoad` to restore them after loading or rewinding. The host replicates menu metadata to clients and late joiners; Lua callbacks run on the host.
+
+Each registration supports up to 256 entries and eight levels including its root. Cycles, sparse children arrays, unknown fields and invalid types raise a Lua error naming the offending entry before anything is registered. Existing entries remain intact. Old positional calls can be mixed with table entries.
 
 ---
 
@@ -234,11 +317,11 @@ Not all objects CAN be grouped. If the ++G++ key won't work on them, neither wil
 	``` Lua
 	function onLoad()
 		local objects = {
-				-- IMPORTANT: To get the example to work, you need to replace ###### with a real GUID of the object.
-				getObjectFromGUID("######"), -- card
-				getObjectFromGUID("######"), -- card
-				getObjectFromGUID("######"), -- checker
-				getObjectFromGUID("######"), -- checker
+			-- IMPORTANT: To get the example to work, you need to replace ###### with a real GUID of the object.
+			getObjectFromGUID("######"), -- card
+			getObjectFromGUID("######"), -- card
+			getObjectFromGUID("######"), -- checker
+			getObjectFromGUID("######"), -- checker
 		}
 		local objGroupedList = group(objects)
 		log(objGroupedList)
@@ -257,7 +340,7 @@ Not all objects CAN be grouped. If the ++G++ key won't work on them, neither wil
 
 ####paste(...)
 
-[<span class="ret tab"></span>](types.md) Pastes Objects in-game that were copied to the in-game clipboard. Works with [copy(...)](#copy).
+[<span class="ret tab"></span>](types.md) Pastes Objects in-game that were copied to the in-game clipboard. A batch containing a script writer requires host approval for that setup before any pieces are placed. Works with [copy(...)](#copy).
 
 !!!info "paste(parameters)"
 	* [<span class="tag tab"></span>](types.md) **parameters**: A Table containing instructions of where to spawn the Objects.
@@ -417,7 +500,7 @@ the object has finished spawning.
 
 ####spawnObjectJSON(...)
 
-[<span class="ret obj"></span>](types.md) Spawns an object from a JSON string.
+[<span class="ret obj"></span>](types.md) Spawns an object from a JSON string. Spawning a copy containing executable script writers requires host approval for that setup.
 
 This API gives you complete control over all persistent properties that an object has.
 
@@ -515,6 +598,8 @@ end
 
 ---
 
+### Rewind State Function Details {: data-toc-sort }
+
 ####stringColorToRGB(...)
 
 [<span class="ret col"></span>](types.md) Converts a [Player Color](player/colors.md) string into a Color Table for tinting.
@@ -527,8 +612,6 @@ printToAll("Blue message", stringColorToRGB("Blue"))
 ```
 
 ---
-
-### Rewind State Function Details {: data-toc-sort }
 
 ####storeRewindState(...)
 
@@ -558,6 +641,8 @@ If the game has changed since the last rewind state was store, a new rewind stat
 
 ---
 
+### Hotkey Function Details {: data-toc-sort }
+
 ####allowRewindStore()
 
 [<span class="ret boo"></span>](types.md) Clears the block on automatically storing rewind states.  You should always call this after you call `storeRewindState`, once you have completed whatever sweeping changes you are making.
@@ -565,7 +650,7 @@ If the game has changed since the last rewind state was store, a new rewind stat
 
 ---
 
-### Hotkey Function Details {: data-toc-sort }
+###Message Function Details {: data-toc-sort }
 
 ####addHotkey(...)
 
@@ -603,8 +688,6 @@ hotkey, the hotkey callback and the default shuffle behavior will both be execut
 
 ---
 
-###Message Function Details {: data-toc-sort }
-
 ####broadcastToAll(...)
 
 [<span class="ret boo"></span>](types.md) Print an on-screen message to all Players.
@@ -612,6 +695,7 @@ hotkey, the hotkey callback and the default shuffle behavior will both be execut
 !!!info "broadcastToAll(message, message_tint)"
 	* [<span class="tag str"></span>](types.md) **message**: Message to display on-screen.
 	* [<span class="tag col"></span>](types.md#color) **message_tint**: A Table containing the RGB color tint for the text.
+		* {>>Optional, defaults to white.<<}
 
 ``` Lua
 msg = "Hello all."
@@ -630,6 +714,7 @@ broadcastToAll(msg, rgb)
 	* [<span class="tag str"></span>](types.md) **message**: Message to display on-screen.
 	* [<span class="tag str"></span>](types.md) **player_color**: [Player Color](player/colors.md) to receive the message.
 	* [<span class="tag col"></span>](types.md#color) **message_tint**: RGB color tint for the text.
+		* {>>Optional, defaults to white.<<}
 
 ``` Lua
 msg = "Hello White."
@@ -759,6 +844,7 @@ In some circumstances log strings have newlines inserted e.g. between the `label
 !!!info "printToAll(message, message_tint)"
 	* [<span class="tag str"></span>](types.md) **message**: Message to place into players' in-game chats.
 	* [<span class="tag col"></span>](types.md#color) **message_tint**: RGB values for the text's color tint.
+		* {>>Optional, defaults to white.<<}
 
 ``` Lua
 printToAll("Hello World!", {r=1,g=0,b=0})
@@ -766,6 +852,8 @@ printToAll("Hello World!", {r=1,g=0,b=0})
 
 ---
 
+
+###Hand Select Mode Function Details {: data-toc-sort }
 
 ####printToColor(...)
 
@@ -775,6 +863,7 @@ printToAll("Hello World!", {r=1,g=0,b=0})
 	* [<span class="tag str"></span>](types.md) **message**: Message to place into the player's in-game chat.
 	* [<span class="tag str"></span>](types.md) **player_color**: [Player Color](player/colors.md) of the player that will receive the message.
 	* [<span class="tag col"></span>](types.md#color) **message_tint**: RGB values for the text's color tint.
+		* {>>Optional, defaults to white.<<}
 
 ``` Lua
 printToColor("Hello Red.", "Red", {r=1,g=0,b=0})
@@ -782,8 +871,6 @@ printToColor("Hello Red.", "Red", {r=1,g=0,b=0})
 
 ---
 
-
-###Hand Select Mode Function Details {: data-toc-sort }
 
 ####chooseInHand(...)
 
@@ -827,6 +914,8 @@ See [Wait.collect](wait.md#collect) for an example.
 
 ---
 
+
+###Class Function Details {: data-toc-sort }
 
 ####currentChooseInHand(...)
 

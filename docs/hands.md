@@ -6,9 +6,9 @@ The static global `Hands` class allows you to control the behavior of Hand Zones
 
 Variable | Description | Type | &nbsp;
 -- | -- | -- | --
-enable {: #enable } | Whether hand zones are enabled i.e. hold objects. | [<span class="tag boo"></span>](types.md) |
-disable_unused {: #disable_unused } | Whether hands zones belonging to a color without a seated player should be disabled. | [<span class="tag boo"></span>](types.md) |
-hiding  | Determines which hand contents are hidden from which players. | [<span class="tag int"></span>](types.md) | [:i:](#hiding)
+enable {: #enable } | Whether hand zones are enabled i.e. hold objects. | [<span class="tag boo"></span>](types.md)
+disable_unused {: #disable_unused } | Whether hands zones belonging to a color without a seated player should be disabled. | [<span class="tag boo"></span>](types.md)
+hiding | Determines which hand contents are hidden from which players. | [<span class="tag int"></span>](types.md) | [:i:](#hiding)
 
 ##Member Variable Details
 
@@ -34,6 +34,6 @@ Value | Description
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-getHands() | Returns a table of all Hand Zone Objects in the game. | [<span class="ret tab">](types.md) | &nbsp;
+getHands() | Returns a table of all Hand Zone Objects in the game. | [<span class="ret tab">](types.md)
 
 ---

@@ -88,6 +88,7 @@ nav:
       - LayoutZone: behavior/layoutzone.md
       - RPGFigurine: behavior/rpgfigurine.md
       - TextTool: behavior/texttool.md
+      - Effects: behavior/effects.md
     - Object Components:
       - Introduction: components/introduction.md
       - GameObject: components/gameobject.md
@@ -96,6 +97,7 @@ nav:
       - Examples: components/examples.md
     - Backgrounds: backgrounds.md
     - Color: color.md
+    - Debug: debug.md
     - Grid: grid.md
     - Hands: hands.md
     - Info: info.md
@@ -116,6 +118,7 @@ nav:
     - Timer: timer.md
     - Turns: turns.md
     - UI: ui.md
+    - VisualUI: visualui.md
     - Vector: vector.md
     - Wait: wait.md
     - Web Request:
@@ -128,3 +131,8 @@ nav:
     - Input Elements: ui/inputelements.md
     - Layout/Grouping: ui/layoutgrouping.md
     - Defaults: ui/defaults.md
+  - User Actions:
+    - Overview: macros/overview.md
+    - Editors: macros/editor.md
+    - Editor Actions: macros/actions.md
+    - Files and User Actions: macros/files.md

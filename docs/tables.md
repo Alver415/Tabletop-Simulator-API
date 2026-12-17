@@ -4,10 +4,10 @@
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-getCustomURL() {: #getcustomurl data-toc-label="getCustomURL()" data-toc-child-of="function-details" } | Returns the image URL of the current [Custom Table](https://kb.tabletopsimulator.com/host-guides/tables/#custom-table), or `nil` if the current table is not a Custom Table. | [<span class="ret str"></span>](types.md) | &nbsp;
-getTable() {: #gettable data-toc-label="getTable()" data-toc-child-of="function-details" } | Returns the current Table's [name](object.md#name) i.e. equivalent to `getTableObject().name`. | [<span class="ret str"></span>](types.md) | &nbsp;
-getTableObject() {: #gettableobject data-toc-label="getTableObject()" data-toc-child-of="function-details" } | Returns the current Table object. | [<span class="ret obj"></span>](types.md) | &nbsp;
-setCustomURL([<span class="tag str"></span>](types.md) url) {: #setcustomurl data-toc-label="setCustomURL(...)" data-toc-child-of="function-details" } | Sets the image URL for the current [Custom Table](https://kb.tabletopsimulator.com/host-guides/tables/#custom-table). Has no effect if the current Table is not a Custom Table. | [<span class="ret boo"></span>](types.md) | &nbsp;
+getCustomURL() {: #getcustomurl data-toc-label="getCustomURL()" data-toc-child-of="function-details" } | Returns the image URL of the current [Custom Table](https://kb.tabletopsimulator.com/host-guides/tables/#custom-table), or `nil` if the current table is not a Custom Table. | [<span class="ret str"></span>](types.md)
+getTable() {: #gettable data-toc-label="getTable()" data-toc-child-of="function-details" } | Returns the current Table's [name](object.md#name) i.e. equivalent to `getTableObject().name`. | [<span class="ret str"></span>](types.md)
+getTableObject() {: #gettableobject data-toc-label="getTableObject()" data-toc-child-of="function-details" } | Returns the current Table object. | [<span class="ret obj"></span>](types.md)
+setCustomURL([<span class="tag str"></span>](types.md) url) {: #setcustomurl data-toc-label="setCustomURL(...)" data-toc-child-of="function-details" } | Sets the image URL for the current [Custom Table](https://kb.tabletopsimulator.com/host-guides/tables/#custom-table). Has no effect if the current Table is not a Custom Table. | [<span class="ret boo"></span>](types.md)
 setTable([<span class="tag str"></span>](types.md) name) | Replaces the current Table with the Table matching the specified `name`. | [<span class="ret boo"></span>](types.md) | [:i:](#settable)
 
 ## Table Names

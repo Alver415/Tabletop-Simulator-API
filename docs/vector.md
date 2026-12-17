@@ -19,12 +19,12 @@ Check [Manipulation examples](#manipulation-examples) for more detailed usage.
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-Vector([<span class="tag flo"></span>](types.md) x, [<span class="tag flo"></span>](types.md) y, [<span class="tag flo"></span>](types.md) z) | Return a vector with specified (x, y, z) components. | [<span class="ret vec"></span>](types.md)
-Vector([<span class="tag tab"></span>](types.md) v) | Return a vector with x&#47;y&#47;z or 1&#47;2&#47;3 components from source table (x&#47;y&#47;z first). | [<span class="ret vec"></span>](types.md)
-Vector.new(...) | Same as Vector(...). | [<span class="ret vec"></span>](types.md)
-Vector.min([<span class="tag vec"></span>](types.md) vec1, [<span class="tag vec"></span>](types.md) vec2) | Returns a vector that is made from the smallest components of two vectors. | [<span class="ret vec"></span>](types.md) | [:i:](#vectormin)
-Vector.max([<span class="tag vec"></span>](types.md) vec1, [<span class="tag vec"></span>](types.md) vec2) | Returns a vector that is made from the largest components of two vectors. | [<span class="ret vec"></span>](types.md) | [:i:](#vectormax)
-Vector.between([<span class="tag vec"></span>](types.md) vec1, [<span class="tag vec"></span>](types.md) vec2) | Return a vector pointing from vec1 to vec2. | [<span class="ret vec"></span>](types.md) | [:i:](#vectorbetween)
+Vector([<span class="tag flo"></span>](types.md) x, [<span class="tag flo"></span>](types.md) y, [<span class="tag flo"></span>](types.md) z) | Return a vector with specified (x, y, z) components. | [<span class="ret vec"></span>](types.md#vector)
+Vector([<span class="tag tab"></span>](types.md) v) | Return a vector with x&#47;y&#47;z or 1&#47;2&#47;3 components from source table (x&#47;y&#47;z first). | [<span class="ret vec"></span>](types.md#vector)
+Vector.new(...) | Same as Vector(...). | [<span class="ret vec"></span>](types.md#vector)
+Vector.min([<span class="tag vec"></span>](types.md#vector) vec1, [<span class="tag vec"></span>](types.md#vector) vec2) | Returns a vector that is made from the smallest components of two vectors. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#vectormin)
+Vector.max([<span class="tag vec"></span>](types.md#vector) vec1, [<span class="tag vec"></span>](types.md#vector) vec2) | Returns a vector that is made from the largest components of two vectors. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#vectormax)
+Vector.between([<span class="tag vec"></span>](types.md#vector) vec1, [<span class="tag vec"></span>](types.md#vector) vec2) | Return a vector pointing from vec1 to vec2. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#vectorbetween)
 
 
 ###Constructors examples
@@ -48,8 +48,8 @@ In addition to accessing vector components by their numeric indices (1, 2, 3) an
 
 Function Name | Description | Return | &nbsp;
 -- | -- | -- | --
-setAt([<span class="tag str"></span>](types.md) k, [<span class="tag flo"></span>](types.md) value) | Sets a component to value and returns self. | [<span class="ret sel"></span>](types.md#vector)  | [:i:](#setat)
-set([<span class="tag flo"></span>](types.md) x, [<span class="tag flo"></span>](types.md) y, [<span class="tag flo"></span>](types.md) z) | Sets `x`, `y`, `z` components to given values and returns self. | [<span class="ret sel"></span>](types.md#vector) | [:i:](#set)
+setAt([<span class="tag str"></span>](types.md) k, [<span class="tag flo"></span>](types.md) value) | Sets a component to value and returns self. | [<span class="ret sel"></span>](types.md) | [:i:](#setat)
+set([<span class="tag flo"></span>](types.md) x, [<span class="tag flo"></span>](types.md) y, [<span class="tag flo"></span>](types.md) z) | Sets `x`, `y`, `z` components to given values and returns self. | [<span class="ret sel"></span>](types.md) | [:i:](#set)
 get() | Returns `x`, `y`, `z` components as three separate values. | [<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md) | [:i:](#get)
 copy() | Returns a separate Vector with identical component values. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#copy)
 
@@ -80,14 +80,21 @@ end
 
 ##Arithmetics summary
 
-Vector also allows you to use arithmetic operators to performs basic operations:
+Vector also allows you to use arithmetic operators to perform basic operations.
+Division returns a new Vector without changing either operand. Divide a Vector by a
+nonzero number or by another Vector whose components are all nonzero. A number on
+the left of division, other operand types, and zero divisors raise an error.
 
 Operator | Description | Return | &nbsp;
 -- | -- | -- | --
-[<span class="tag vec"></span>](types.md) one + [<span class="tag vec"></span>](types.md) two | Returns a new Vector that is a sum of `one` and `two` | [<span class="ret vec"></span>](types.md#vector) 
-[<span class="tag vec"></span>](types.md) one - [<span class="tag vec"></span>](types.md) two | Returns a new Vector that is a difference of `one` and `two` | [<span class="ret vec"></span>](types.md#vector) 
-[<span class="tag vec"></span>](types.md) one * [<span class="tag flo"></span>](types.md) factor | Returns a new Vector that is `one` with each component multiplied by the factor. | [<span class="ret vec"></span>](types.md#vector) 
+[<span class="tag vec"></span>](types.md) one + [<span class="tag vec"></span>](types.md) two | Returns a new Vector that is a sum of `one` and `two` | [<span class="ret vec"></span>](types.md#vector)
+[<span class="tag vec"></span>](types.md) one - [<span class="tag vec"></span>](types.md) two | Returns a new Vector that is a difference of `one` and `two` | [<span class="ret vec"></span>](types.md#vector)
+[<span class="tag vec"></span>](types.md) one * [<span class="tag flo"></span>](types.md) factor | Returns a new Vector that is `one` with each component multiplied by the factor. | [<span class="ret vec"></span>](types.md#vector)
+[<span class="tag flo"></span>](types.md) factor * [<span class="tag vec"></span>](types.md) one | Returns a new Vector that is `one` with each component multiplied by the factor, the factor first. | [<span class="ret vec"></span>](types.md#vector)
+[<span class="tag vec"></span>](types.md) one * [<span class="tag vec"></span>](types.md) two | Returns a new Vector that is `one` with each component multiplied by the same component of `two`. | [<span class="ret vec"></span>](types.md#vector)
 [<span class="tag vec"></span>](types.md) one == [<span class="tag vec"></span>](types.md) two | Returns a boolean whether `one` and `two` are very similar to each other (less than ~0.03 difference in magnitude) | [<span class="ret boo"></span>](types.md)
+[<span class="tag vec"></span>](types.md) one / [<span class="tag flo"></span>](types.md) divisor | Returns a new Vector with each component divided by the nonzero divisor. | [<span class="ret vec"></span>](types.md#vector)
+[<span class="tag vec"></span>](types.md) one / [<span class="tag vec"></span>](types.md) two | Returns a new Vector with each component divided by the corresponding component of two. No divisor component may be zero. | [<span class="ret vec"></span>](types.md#vector)
 
 ###Arithmetics examples
 
@@ -98,6 +105,9 @@ function onLoad()
     vec:sub(Vector(1, 0, 1)) --> vec is now {3, 4, 3}
     
     local another = vec + Vector(-1, -2, -1) --> another is {2, 2, 2}, vec remains unchanged
+    local half = another / 2 --> {1, 1, 1}
+    local each = another / Vector(1, 2, 4) --> {2, 1, 0.5}
+    local reciprocal = another:reciprocal() --> {0.5, 0.5, 0.5}
 
     print(another:equals(Vector(1, 2, 3))) --> false
     print(another == Vector(2, 2, 2)) --> true
@@ -116,38 +126,39 @@ end
 
 Method Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-vec:add([<span class="tag vec"></span>](types.md) otherVec) | Adds components of otherVec to self. | [<span class="ret sel"></span>](types.md) | [:i:](#add)
-vec:sub([<span class="tag vec"></span>](types.md) otherVec) | Subtracts components of otherVec from self. | [<span class="ret sel"></span>](types.md) | [:i:](#sub)
-vec:scale([<span class="tag vec"></span>](types.md) otherVec) | Multiplies self-components by corresponding components from otherVec. | [<span class="ret sel"></span>](types.md) | [:i:](#scale)
+vec:add([<span class="tag vec"></span>](types.md#vector) otherVec) | Adds components of otherVec to self. | [<span class="ret sel"></span>](types.md) | [:i:](#add)
+vec:sub([<span class="tag vec"></span>](types.md#vector) otherVec) | Subtracts components of otherVec from self. | [<span class="ret sel"></span>](types.md) | [:i:](#sub)
+vec:scale([<span class="tag vec"></span>](types.md#vector) otherVec) | Multiplies self-components by corresponding components from otherVec. | [<span class="ret sel"></span>](types.md) | [:i:](#scale)
 vec:scale([<span class="tag flo"></span>](types.md) num) | Multiplies self-components by a numeric factor. | [<span class="ret sel"></span>](types.md) | [:i:](#scale)
 vec:clamp([<span class="tag flo"></span>](types.md) num) | If self-magnitude is higher than provided limit, scale self-down to match it. | [<span class="ret sel"></span>](types.md) | [:i:](#clamp)
 vec:normalize() | Makes self-have a magnitude of 1. | [<span class="ret sel"></span>](types.md) | [:i:](#normalize)
-vec:project([<span class="tag vec"></span>](types.md) otherVec) | Make self into projection on another vector. | [<span class="ret sel"></span>](types.md) | [:i:](#project)
-vec:projectOnPlane([<span class="tag vec"></span>](types.md) otherVec) | Project self on a plane defined through a normal vector arg. | [<span class="ret sel"></span>](types.md) | [:i:](#projectonplane)
-vec:reflect([<span class="tag vec"></span>](types.md) otherVec) | Reflect self over a plane defined through a normal vector arg. | [<span class="ret sel"></span>](types.md) | [:i:](#reflect)
+vec:project([<span class="tag vec"></span>](types.md#vector) otherVec) | Make self into projection on another vector. | [<span class="ret sel"></span>](types.md) | [:i:](#project)
+vec:projectOnPlane([<span class="tag vec"></span>](types.md#vector) otherVec) | Project self on a plane defined through a normal vector arg. | [<span class="ret sel"></span>](types.md) | [:i:](#projectonplane)
+vec:reflect([<span class="tag vec"></span>](types.md#vector) otherVec) | Reflect self over a plane defined through a normal vector arg. | [<span class="ret sel"></span>](types.md) | [:i:](#reflect)
 vec:inverse() | Multiply self-components by -1. | [<span class="ret sel"></span>](types.md) | [:i:](#inverse)
-vec:moveTowards([<span class="tag vec"></span>](types.md) otherVec, [<span class="tag flo"></span>](types.md) num) | Move self towards another vector, but only up to a provided distance limit. | [<span class="ret sel"></span>](types.md) | [:i:](#movetowards)
-vec:rotateTowards([<span class="tag vec"></span>](types.md) target, [<span class="tag flo"></span>](types.md) maxAngle) | Rotate self towards another vector, but only up to a provided angle limit. | [<span class="ret sel"></span>](types.md) | [:i:](#rotatetowards)
-vec:rotateTowardsUnit([<span class="tag vec"></span>](types.md) target, [<span class="tag flo"></span>](types.md) maxAngle) | Same as rotateTowards, but only works correctly if `target` Vector is normalized. Less expensive than `rotateTowards`. | [<span class="ret sel"></span>](types.md) | [:i:](#rotatetowardsunit)
+vec:moveTowards([<span class="tag vec"></span>](types.md#vector) otherVec, [<span class="tag flo"></span>](types.md) num) | Move self towards another vector, but only up to a provided distance limit. | [<span class="ret sel"></span>](types.md) | [:i:](#movetowards)
+vec:rotateTowards([<span class="tag vec"></span>](types.md#vector) target, [<span class="tag flo"></span>](types.md) maxAngle) | Rotate self towards another vector, but only up to a provided angle limit. | [<span class="ret sel"></span>](types.md) | [:i:](#rotatetowards)
+vec:rotateTowardsUnit([<span class="tag vec"></span>](types.md#vector) target, [<span class="tag flo"></span>](types.md) maxAngle) | Same as rotateTowards, but only works correctly if `target` Vector is normalized. Less expensive than `rotateTowards`. | [<span class="ret sel"></span>](types.md) | [:i:](#rotatetowardsunit)
 vec:rotateOver([<span class="tag str"></span>](types.md) axis, [<span class="tag flo"></span>](types.md) angle) | Rotate a Vector `angle` degrees over given `axis` (can be `'x'`, `'y'`, `'z'`). | [<span class="ret sel"></span>](types.md) | [:i:](#rotateover)
 
 ###Methods not modifying self
 
 Method Name | Description | Return | &nbsp;
 -- | -- | -- | --:
-vec1:dot([<span class="tag vec"></span>](types.md) vec2) | Return a dot product of two vectors. | [<span class="ret flo"></span>](types.md) | [:i:](#dot)
+vec1:dot([<span class="tag vec"></span>](types.md#vector) vec2) | Return a dot product of two vectors. | [<span class="ret flo"></span>](types.md) | [:i:](#dot)
 vec:magnitude() | Returns the length of this vector. | [<span class="ret flo"></span>](types.md) | [:i:](#magnitude)
 vec:sqrMagnitude() | Returns the squared length of this vector. | [<span class="ret flo"></span>](types.md) | [:i:](#sqrmagnitude)
-p1:distance([<span class="tag vec"></span>](types.md) p2) | Returns distance between two points. | [<span class="ret flo"></span>](types.md) | [:i:](#distance)
-p1:sqrDistance([<span class="tag vec"></span>](types.md) p2) | Returns squared distance between two points. | [<span class="ret flo"></span>](types.md) | [:i:](#sqrdistance)
-vec1:equals([<span class="tag vec"></span>](types.md) vec2, [<span class="tag flo"></span>](types.md) margin) | Returns true if two vectors are approximately equal. The `margin` argument is optional and defaults to tolerating a difference of ~0.03 in both vector magnitude. | [<span class="ret boo"></span>](types.md) | [:i:](#equals)
+p1:distance([<span class="tag vec"></span>](types.md#vector) p2) | Returns distance between two points. | [<span class="ret flo"></span>](types.md) | [:i:](#distance)
+p1:sqrDistance([<span class="tag vec"></span>](types.md#vector) p2) | Returns squared distance between two points. | [<span class="ret flo"></span>](types.md) | [:i:](#sqrdistance)
+vec1:equals([<span class="tag vec"></span>](types.md#vector) vec2, [<span class="tag flo"></span>](types.md) margin) | Returns true if two vectors are approximately equal. The `margin` argument is optional and defaults to tolerating a difference of ~0.03 in both vector magnitude. | [<span class="ret boo"></span>](types.md) | [:i:](#equals)
 vec:string([<span class="tag str"></span>](types.md) prefix) | Return string describing self, optional string prefix. | [<span class="ret str"></span>](types.md)<br>[<span class="ret flo"></span>](types.md) | [:i:](#string)
-vec1:angle([<span class="tag vec"></span>](types.md) vec2) | Return an angle between two vectors, in degrees [0, 180]. | [<span class="ret flo"></span>](types.md) | [:i:](#angle)
-vec1:cross([<span class="tag vec"></span>](types.md) vec2) | Return a cross-product vector of two vectors. | [<span class="ret vec"></span>](types.md) | [:i:](#cross)
-p1:lerp([<span class="tag vec"></span>](types.md) p2, [<span class="tag flo"></span>](types.md) t) | Linearly interpolates between two points. Numeric arg [0, 1] is the fraction. | [<span class="ret vec"></span>](types.md) | [:i:](#lerp)
-vec:normalized() | Return a new vector that is normalized (length 1) version of self. | [<span class="ret vec"></span>](types.md) | [:i:](#normalized)
+vec1:angle([<span class="tag vec"></span>](types.md#vector) vec2) | Return an angle between two vectors, in degrees [0, 180]. | [<span class="ret flo"></span>](types.md) | [:i:](#angle)
+vec1:cross([<span class="tag vec"></span>](types.md#vector) vec2) | Return a cross-product vector of two vectors. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#cross)
+p1:lerp([<span class="tag vec"></span>](types.md#vector) p2, [<span class="tag flo"></span>](types.md) t) | Linearly interpolates between two points. Numeric arg [0, 1] is the fraction. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#lerp)
+vec:normalized() | Return a new vector that is normalized (length 1) version of self. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#normalized)
 vec:orthoNormalize() | Return three normalized vectors perpendicular to each other, first one being in the same dir as self. Return `base`, `normal`, `binormal` vectors. | [<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br> | [:i:](#orthonormalize)
-vec:orthoNormalize([<span class="tag vec"></span>](types.md) binormalPlanar) | Same as vec:orthoNormalize(), but second vector is guranteed to be on a self-binormalPlanar plane. | [<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br> | [:i:](#orthonormalize)
+vec:orthoNormalize([<span class="tag vec"></span>](types.md#vector) binormalPlanar) | Same as vec:orthoNormalize(), but second vector is guranteed to be on a self-binormalPlanar plane. | [<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br>[<span class="ret vec"></span>](types.md)<br> | [:i:](#orthonormalize)
+vec:reciprocal() | Returns a new Vector with each component replaced by its reciprocal. Raises an error if any component is zero. | [<span class="ret vec"></span>](types.md#vector) | [:i:](#reciprocal)
 vec:heading() | Returns an angle (In degrees) of rotation of Vector over all axis (`'x'`, `'y'`, `'z'`). | [<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md)<br>[<span class="ret flo"></span>](types.md) | [:i:](#heading)
 vec:heading([<span class="tag str"></span>](types.md) axis) | Returns an angle (In degrees) of rotation of Vector over a given `axis` (can be `'x'`, `'y'`, `'z'`). | [<span class="ret flo"></span>](types.md) | [:i:](#heading)
 
@@ -223,8 +234,11 @@ Providing a nil value makes it ignore that argument.
 
 !!!info "set(x, y, z)"
     * [<span class="tag flo"></span>](types.md) **x**: New value of X component.
+        * {>>Optional<<}
     * [<span class="tag flo"></span>](types.md) **y**: New value of Y component.
+        * {>>Optional<<}
     * [<span class="tag flo"></span>](types.md) **z**: New value of Z component.
+        * {>>Optional<<}
 
 ``` Lua
 vec = Vector(1, 2, 3)
@@ -672,6 +686,15 @@ print(angle) --> 26.57
 ```
 
 ---
+
+####reciprocal()
+
+[<span class="ret vec"></span>](types.md) Returns a new Vector containing `1/x`, `1/y`, and `1/z`, leaving self unchanged. Raises an error if any component is zero.
+
+```lua
+local vec = Vector(2, -4, 0.5)
+local inverse = vec:reciprocal() -- Vector(0.5, -0.25, 2)
+```
 
 ##Manipulation examples
 

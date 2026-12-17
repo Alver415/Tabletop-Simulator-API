@@ -100,6 +100,14 @@ You can also use setCustomObject along with [reload()](object.md#reload) to modi
         * [<span class="tag str"></span>](types.md) **image**: The path/URL for the [custom figurine](https://kb.tabletopsimulator.com/custom-content/custom-figurine/).
         * [<span class="tag str"></span>](types.md) **image_secondary**: The path/URL for the custom figurine's back.
             * {>>Optional, defaults to "image".<<}
+        * [<span class="tag flo"></span>](types.md) **image_scalar**: Size multiplier for the figurine image and its card collider, independent of the base. `1` is the default size. Pass it to `setCustomObject()` before `reload()`; `getCustomObject()` returns the current value.
+
+```lua
+local custom = figurine.getCustomObject()
+custom.image_scalar = 1.5
+figurine.setCustomObject(custom)
+figurine = figurine.reload()
+```
 
 ##Custom Model
 
@@ -169,6 +177,7 @@ You can also use setCustomObject along with [reload()](object.md#reload) to modi
 !!!info "Custom Parameters"
     * [<span class="tag tab"></span>](types.md) **parameters**: A Table of parameters which determine the properties of the Object.
         * [<span class="tag str"></span>](types.md) **image**: The path/URL for the [custom token](https://kb.tabletopsimulator.com/custom-content/custom-token/) image.
+        * [<span class="tag str"></span>](types.md) **image_secondary**: Optional back image (also accepted as **image_bottom**). If blank, the front image is used. Prepare matching artwork beforehand; only **image** determines the token's shape, dimensions and collider.
         * [<span class="tag flo"></span>](types.md) **thickness**: How thick the token is.
             * {>>Optional, defaults to 0.2.<<}
         * [<span class="tag flo"></span>](types.md) **merge_distance**: How accurately the token shape will trace image edge (in pixels).
